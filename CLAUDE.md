@@ -375,7 +375,8 @@ dengan tokoh yang sama seperti Pohon Madu. Dibuat dulu sebagai artifact Claude, 
 
 ## Status & yang sedang dibahas
 
-- Rilis terakhir di `main`: **versi 38** = **Ata Taktik versi 8** (Mode Sulit + Menara Tantangan setelah tamat). Game lain tidak berubah.
+- Rilis terakhir di `main`: **versi 39** = aplikasi **Titip Doa** (`titip-doa/`, pengingat doa titipan umroh). Game tidak berubah.
+- Versi 38 = **Ata Taktik versi 8** (Mode Sulit + Menara Tantangan setelah tamat). Game lain tidak berubah.
 - Versi 37 = **Ata Taktik versi 7** (Bab 4 Gunung Kabut, Perkemahan, Misi Sampingan, Bab 5 Terowongan
   Sarang Emas + Papot, Bab 6 Pohon Madu Legendaris + Tamat; dari `pratinjau-v37` & `pratinjau-v38`). Game lain tidak berubah.
 - Versi 36 = **Ata Taktik versi 4** (Bab 3 Rawa Bulan + tim maksimal 4).
@@ -435,6 +436,24 @@ dengan tokoh yang sama seperti Pohon Madu. Dibuat dulu sebagai artifact Claude, 
   `Minshawy_Teacher_128kbps` (ada suara anak menirukan), `Alafasy_128kbps`,
   `Abdul_Basit_Murattal_192kbps`, `Muhammad_Ayyoub_128kbps`, `Minshawy_Murattal_128kbps`.
 - Ide wilayah berikutnya: studi kasus moral (mis. menolong teman yang dibully).
+
+## Aplikasi: Titip Doa (`titip-doa/`)
+
+Link: https://radmahardika.github.io/Game-Aca/titip-doa/ · dipindah dari repo `radmahardika/simulasi` (mockup di
+`concept/titip-doa/` sana). Untuk **pemilik repo** (umroh Desember 2026): mencatat titipan doa teman & keluarga lalu membacakannya
+di tempat mustajab. Web statis tanpa build: `index.html`, `app.js`, `style.css`, `sw.js` (offline, cache `titipdoa-vN` — naikkan
+saat ada perubahan), `manifest.webmanifest`, ikon.
+
+- **Privasi (wajib):** nama & doa titipan **tidak boleh masuk repo**. Data hanya di `localStorage` kunci `titipdoa.v1`
+  (`{v:1, meta:{mulai, selesai, pengirim, template}, tempat:[{id,em,nama,ket}], pengingat:[{id,jam,label}],
+  items:[{id,nama,nasab,doa,kat[],dari,hp,dibuat,reads:{tempatId:ts},kabar}]}`). Titipan dari pengguna dikirim sebagai file
+  JSON `{v:1, items:[...]}` (di luar repo) → Atur → Pulihkan, atau tempel JSON di kotak "Tempel dari WA". Impor menggabungkan
+  (id yang sudah ada dilewati).
+- Isi doa **bahasa Indonesia saja** (permintaan pengguna, tanpa teks Arab); `nasab` = nama lengkap bin/binti, tampil di kartu baca.
+- Halaman: Titipan (progres, filter kategori, cari) · Tempat (progres per tempat → mode baca layar gelap, A−/A+, geser kartu,
+  wake lock) · Pengingat (tanggal, jam harian → unduh `.ics` untuk Kalender HP; web app tidak bisa membunyikan alarm sendiri) ·
+  Atur (templat pesan, cadangan). Kabar WA: `wa.me`, digabung per penitip (`dari || nama`).
+- Tes: buka `titip-doa/index.html` (file:// cukup; service worker hanya di http), `window.__titipdoa` = {parseWA, tebakKategori, pesanKabar}.
 
 ## Struktur kode
 

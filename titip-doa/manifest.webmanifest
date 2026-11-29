@@ -1,0 +1,16 @@
+{
+  "name": "Titip Doa",
+  "short_name": "Titip Doa",
+  "description": "Pengingat doa titipan teman untuk dibacakan saat umroh",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F0E4",
+  "theme_color": "#1E5B46",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

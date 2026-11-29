@@ -65,6 +65,15 @@ Miqat **Qarnul Manazil** (Taif) → perjalanan Taif–Makkah (larangan ihram) �
 Multazam, Maqam Ibrahim, zamzam) → **sa'i 7 kali** → tahallul → rapor. Bisa main sebagai jamaah pria atau wanita,
 grafis Halus/Ringan. Mohon bacaan doa dicek pembimbing.
 
+## Aplikasi: Titip Doa 📿
+
+Folder `titip-doa/` → `https://radmahardika.github.io/Game-Aca/titip-doa/`
+
+Pengingat doa titipan teman untuk dibacakan saat umroh (untuk orang tua, bukan game anak). Tempel pesan WhatsApp → nama, doa
+& kategori dipisah otomatis; mode baca huruf besar per tempat mustajab (Multazam, Hijir Ismail, Shafa–Marwah, dll) dengan tanda
+sudah dibacakan; pengingat lewat Kalender HP (.ics); kabar WhatsApp ke penitip (digabung per penitip). **Semua titipan hanya
+tersimpan di HP** (localStorage), tidak ada di repo; cadangan lewat Atur → Simpan cadangan / Pulihkan.
+
 ## Game kedelapan: Ata dan Madu Legendaris: Taktik ⚔️
 
 Folder `ata-taktik/` → `https://radmahardika.github.io/Game-Aca/ata-taktik/`
