@@ -73,7 +73,6 @@ function inisial(n) {
 }
 function warna(n) { let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; }
 const av = (n, cls = '') => `<div class="av ${cls}" style="background:${warna(n)}">${esc(inisial(n))}</div>`;
-const tagKat = id => { const k = KAT[id] || KAT.hajat; return `<span class="tag" style="background:${k.bg};color:${k.fg}">${k.em} ${k.label}</span>`; };
 const tempatById = id => S.tempat.find(t => t.id === id);
 const dibaca = it => Object.keys(it.reads || {}).filter(id => tempatById(id));
 const tgl = ts => new Date(ts).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
@@ -239,8 +238,7 @@ function vTitipan() {
     <button class="btn gold" data-act="tambah" style="max-width:280px;margin:0 auto">+ Tambah titipan</button></div>`;
 
   const ada = new Set(items.flatMap(i => i.kat));
-  const chips = [['semua', `Semua ${items.length}`], ['belum', `Belum ${items.length - sudah}`], ['sudah', `Sudah ${sudah}`],
-    ...KATEGORI.filter(k => ada.has(k.id)).map(k => [k.id, `${k.em} ${k.label}`])];
+  const chips = [['semua', `Semua ${items.length}`], ['belum', `Belum ${items.length - sudah}`], ['sudah', `Sudah ${sudah}`]];
 
   const q = ui.q.toLowerCase();
   let list = items.filter(i => {
@@ -267,7 +265,7 @@ function itemRow(i) {
   return `<button class="item" data-item="${i.id}">
     ${av(i.nama)}
     <div class="it"><b>${esc(i.nama)}</b><p>${esc(i.doa)}</p>
-      <div class="tags">${i.kat.map(tagKat).join('')}${i.dari ? `<span class="tag">dari ${esc(i.dari)}</span>` : ''}${r.length ? `<span class="done">✓ ${esc(tempatTxt)}</span>` : ''}</div></div>
+      <div class="tags">${i.dari ? `<span class="tag">dari ${esc(i.dari)}</span>` : ''}${r.length ? `<span class="done">✓ ${esc(tempatTxt)}</span>` : ''}</div></div>
     <div class="ck${r.length ? (i.kabar ? ' y' : ' y') : ''}">${r.length ? '✓' : ''}</div>
   </button>`;
 }
@@ -409,7 +407,7 @@ function renderDraft() {
     draft.map((d, k) => `<div class="pc">
       <div class="row">${av(d.nama || '?', 's')}<input value="${esc(d.nama)}" data-dn="${k}" placeholder="Nama"><button class="rm" data-drm="${k}" aria-label="Buang">✕</button></div>
       <textarea data-dd="${k}" rows="2" placeholder="Isi doa">${esc(d.doa)}</textarea>
-      <div class="tags">${d.kat.map(tagKat).join('')}${d.dari ? `<span class="tag">dari ${esc(d.dari)}</span>` : ''}</div>
+      <div class="tags">${d.dari ? `<span class="tag">dari ${esc(d.dari)}</span>` : ''}</div>
     </div>`).join('') +
     `<button class="btn" data-act="simpanDraft" style="margin-top:12px">Simpan ${draft.length} titipan</button>`;
   el.querySelectorAll('textarea').forEach(autoGrow);
@@ -420,15 +418,12 @@ function formItem(i) {
   return `<label class="f">Nama panggilan</label><input class="in" id="fNama" value="${esc(i.nama)}" placeholder="mis. Budi / Ibu Siti (almh)">
     <label class="f">Nama lengkap bin/binti <span style="font-weight:500">(opsional, dibaca saat berdoa)</span></label><textarea class="in" id="fNasab" rows="2" style="min-height:50px" placeholder="mis. Budi Santoso bin Ahmad">${esc(i.nasab || '')}</textarea>
     <label class="f">Doa yang dititipkan</label><textarea class="in" id="fDoa" placeholder="mis. Semoga lulus S2 dan dapat pekerjaan yang berkah">${esc(i.doa)}</textarea>
-    <label class="f">Kategori <span style="font-weight:500">(boleh lebih dari satu)</span></label>
-    <div class="kats" id="fKat">${KATEGORI.map(k => `<button type="button" data-k="${k.id}"${i.kat.includes(k.id) ? ' class="on"' : ''}>${k.em} ${k.label}</button>`).join('')}</div>
     <div class="btns"><div style="flex:1"><label class="f">Dititip lewat (opsional)</label><input class="in" id="fDari" value="${esc(i.dari)}" placeholder="mis. Mama"></div>
     <div style="flex:1"><label class="f">No. WA (opsional)</label><input class="in" id="fHp" inputmode="tel" value="${esc(i.hp || '')}" placeholder="08…"></div></div>`;
 }
 function bacaForm() {
   const nama = $('#fNama').value.trim(), doa = $('#fDoa').value.trim();
-  let kat = [...document.querySelectorAll('#fKat .on')].map(b => b.dataset.k);
-  if (!kat.length) kat = tebakKategori(nama + ' ' + doa);
+  const kat = tebakKategori(nama + ' ' + doa);
   return { nama, nasab: $('#fNasab').value.trim(), doa, kat, dari: $('#fDari').value.trim(), hp: $('#fHp').value.trim() };
 }
 
@@ -436,7 +431,7 @@ function sheetItem(id) {
   const i = S.items.find(x => x.id === id); if (!i) return;
   openSheet(`<div class="shead">${av(i.nama)}<h2>${esc(i.nama)}</h2><button class="x" data-close>✕</button></div>
     <div class="box">${i.nasab ? `<p class="note" style="margin:0 0 8px;white-space:pre-wrap;font-weight:700;color:var(--grn3)">${esc(i.nasab)}</p>` : ''}<p style="font-size:16px;line-height:1.55;white-space:pre-wrap">${esc(i.doa)}</p>
-      <div class="tags">${i.kat.map(tagKat).join('')}${i.dari ? `<span class="tag">dari ${esc(i.dari)}</span>` : ''}<span class="tag">dicatat ${tgl(i.dibuat)}</span></div></div>
+      <div class="tags">${i.dari ? `<span class="tag">dari ${esc(i.dari)}</span>` : ''}<span class="tag">dicatat ${tgl(i.dibuat)}</span></div></div>
     <div class="box"><h3>Sudah dibacakan di</h3><p class="note" style="margin:0 0 4px">Ketuk untuk menandai / membatalkan.</p>
       ${S.tempat.map(t => { const r = i.reads && i.reads[t.id]; return `<button class="placeck" data-toggle="${i.id}|${t.id}">
         <span class="ic">${esc(t.em)}</span><span class="t">${esc(t.nama)}${r ? `<small>${new Date(r).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small>` : ''}</span>
@@ -508,7 +503,7 @@ function renderBaca() {
       <div class="for">Doa untuk</div>
       <h2>${esc(i.nama)}</h2>
       ${i.nasab ? `<div class="nasab">${esc(i.nasab)}</div>` : ''}
-      <div class="meta">${i.kat.map(k => KAT[k] ? KAT[k].em + ' ' + KAT[k].label : '').join(' · ')}${i.dari ? ` · dititip lewat ${esc(i.dari)}` : ''}</div>
+      ${i.dari ? `<div class="meta">dititip lewat ${esc(i.dari)}</div>` : ''}
       <div class="doa">${esc(i.doa)}</div>
       <div class="amin">Aamiin, ya Rabbal ‘alamin</div>
     </div>
@@ -671,7 +666,6 @@ document.addEventListener('click', async e => {
     if (i.reads[tid]) delete i.reads[tid]; else i.reads[tid] = Date.now();
     save(); return sheetItem(iid);
   }
-  if (b.closest('#fKat') && d.k) return b.classList.toggle('on');
   if (d.drm !== undefined) { draft.splice(+d.drm, 1); return renderDraft(); }
   if (d.pdel) { S.pengingat = S.pengingat.filter(p => p.id !== d.pdel); save(); return render(); }
   if (d.tdel) {

@@ -375,7 +375,8 @@ dengan tokoh yang sama seperti Pohon Madu. Dibuat dulu sebagai artifact Claude, 
 
 ## Status & yang sedang dibahas
 
-- Rilis terakhir di `main`: **versi 39** = aplikasi **Titip Doa** (`titip-doa/`, pengingat doa titipan umroh). Game tidak berubah.
+- Rilis terakhir di `main`: **versi 40** = Titip Doa tanpa label kategori. Game tidak berubah.
+- Versi 39 = aplikasi **Titip Doa** (`titip-doa/`, pengingat doa titipan umroh). Game tidak berubah.
 - Versi 38 = **Ata Taktik versi 8** (Mode Sulit + Menara Tantangan setelah tamat). Game lain tidak berubah.
 - Versi 37 = **Ata Taktik versi 7** (Bab 4 Gunung Kabut, Perkemahan, Misi Sampingan, Bab 5 Terowongan
   Sarang Emas + Papot, Bab 6 Pohon Madu Legendaris + Tamat; dari `pratinjau-v37` & `pratinjau-v38`). Game lain tidak berubah.
@@ -449,7 +450,8 @@ saat ada perubahan), `manifest.webmanifest`, ikon.
   items:[{id,nama,nasab,doa,kat[],dari,hp,dibuat,reads:{tempatId:ts},kabar}]}`). Titipan dari pengguna dikirim sebagai file
   JSON `{v:1, items:[...]}` (di luar repo) → Atur → Pulihkan, atau tempel JSON di kotak "Tempel dari WA". Impor menggabungkan
   (id yang sudah ada dilewati).
-- Isi doa **bahasa Indonesia saja** (permintaan pengguna, tanpa teks Arab); `nasab` = nama lengkap bin/binti, tampil di kartu baca.
+- Isi doa **bahasa Indonesia saja** (permintaan pengguna, tanpa teks Arab); **label kategori tidak ditampilkan** (v40, permintaan
+  pengguna; `kat` tetap disimpan otomatis tapi tidak ada chip/filter/pemilih kategori); `nasab` = nama lengkap bin/binti, tampil di kartu baca.
 - Halaman: Titipan (progres, filter kategori, cari) · Tempat (progres per tempat → mode baca layar gelap, A−/A+, geser kartu,
   wake lock) · Pengingat (tanggal, jam harian → unduh `.ics` untuk Kalender HP; web app tidak bisa membunyikan alarm sendiri) ·
   Atur (templat pesan, cadangan). Kabar WA: `wa.me`, digabung per penitip (`dari || nama`).
