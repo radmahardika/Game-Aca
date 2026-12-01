@@ -596,11 +596,19 @@ function imporData(s) {
     if (confirm(`Masukkan ${s.items.length} titipan dari file ini?`)) { if (!s.tempat) s.tempat = S.tempat; if (!s.pengingat) s.pengingat = S.pengingat; if (!s.meta) s.meta = S.meta; S = s; save(); render(); toast(`${s.items.length} titipan masuk 🤲`); }
     return;
   }
-  const ada = new Set(S.items.map(i => i.id));
-  const baru = s.items.filter(i => !ada.has(i.id));
-  if (!baru.length) return toast('Semua titipan di file ini sudah ada.');
-  if (confirm(`Tambahkan ${baru.length} titipan baru ke ${S.items.length} titipan yang sudah ada?`)) {
-    S.items.push(...baru); save(); render(); toast(`${baru.length} titipan ditambahkan 🤲`);
+  // id baru → ditambahkan; id lama dengan `diubah` lebih baru → isinya diperbarui (tanda dibaca & kabar tetap)
+  const lama = new Map(S.items.map(i => [i.id, i]));
+  const baru = s.items.filter(i => !lama.has(i.id));
+  const ubah = s.items.filter(i => lama.has(i.id) && (i.diubah || 0) > (lama.get(i.id).diubah || 0));
+  if (!baru.length && !ubah.length) return toast('Semua titipan di file ini sudah ada.');
+  const teks = [baru.length && `${baru.length} titipan baru`, ubah.length && `${ubah.length} titipan diperbarui`].filter(Boolean).join(' dan ');
+  if (confirm(`Masukkan ${teks}? Tanda “sudah dibacakan” tetap tersimpan.`)) {
+    for (const i of ubah) {
+      const o = lama.get(i.id);
+      for (const k of ['nama', 'nasab', 'doa', 'kat', 'dari', 'diubah']) if (k in i) o[k] = i[k];
+      if (i.hp && !o.hp) o.hp = i.hp;
+    }
+    S.items.push(...baru); save(); render(); toast(`${teks} 🤲`);
   }
 }
 
@@ -653,7 +661,7 @@ document.addEventListener('click', async e => {
   if (d.edit) return sheetEdit(d.edit);
   if (d.simpanedit) {
     const f = bacaForm(); if (!f.nama || !f.doa) return toast('Nama dan doa wajib diisi.');
-    Object.assign(S.items.find(x => x.id === d.simpanedit), f); save(); toast('Tersimpan'); return sheetItem(d.simpanedit);
+    Object.assign(S.items.find(x => x.id === d.simpanedit), f, { diubah: Date.now() }); save(); toast('Tersimpan'); return sheetItem(d.simpanedit);
   }
   if (d.hapus) {
     const i = S.items.find(x => x.id === d.hapus);

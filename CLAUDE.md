@@ -375,7 +375,8 @@ dengan tokoh yang sama seperti Pohon Madu. Dibuat dulu sebagai artifact Claude, 
 
 ## Status & yang sedang dibahas
 
-- Rilis terakhir di `main`: **versi 40** = Titip Doa tanpa label kategori. Game tidak berubah.
+- Rilis terakhir di `main`: **versi 41** = Titip Doa: Pulihkan juga memperbarui titipan yang dikoreksi. Game tidak berubah.
+- Versi 40 = Titip Doa tanpa label kategori. Game tidak berubah.
 - Versi 39 = aplikasi **Titip Doa** (`titip-doa/`, pengingat doa titipan umroh). Game tidak berubah.
 - Versi 38 = **Ata Taktik versi 8** (Mode Sulit + Menara Tantangan setelah tamat). Game lain tidak berubah.
 - Versi 37 = **Ata Taktik versi 7** (Bab 4 Gunung Kabut, Perkemahan, Misi Sampingan, Bab 5 Terowongan
@@ -449,7 +450,8 @@ saat ada perubahan), `manifest.webmanifest`, ikon.
   (`{v:1, meta:{mulai, selesai, pengirim, template}, tempat:[{id,em,nama,ket}], pengingat:[{id,jam,label}],
   items:[{id,nama,nasab,doa,kat[],dari,hp,dibuat,reads:{tempatId:ts},kabar}]}`). Titipan dari pengguna dikirim sebagai file
   JSON `{v:1, items:[...]}` (di luar repo) → Atur → Pulihkan, atau tempel JSON di kotak "Tempel dari WA". Impor menggabungkan
-  (id yang sudah ada dilewati).
+  (id baru ditambah; id lama diperbarui bila `diubah` di file lebih baru — nama/nasab/doa/kat/dari, `reads` & `kabar` tetap;
+  edit di aplikasi mengisi `diubah`). Saat mengoreksi titipan lama, isi `diubah` = waktu sekarang di file JSON.
 - Isi doa **bahasa Indonesia saja** (permintaan pengguna, tanpa teks Arab); **label kategori tidak ditampilkan** (v40, permintaan
   pengguna; `kat` tetap disimpan otomatis tapi tidak ada chip/filter/pemilih kategori); `nasab` = nama lengkap bin/binti, tampil di kartu baca.
 - Halaman: Titipan (progres, filter kategori, cari) · Tempat (progres per tempat → mode baca layar gelap, A−/A+, geser kartu,
