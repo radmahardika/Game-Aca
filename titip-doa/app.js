@@ -35,7 +35,9 @@ const PENGINGAT_AWAL = [
   { id: 'p3', jam: '17:00', label: 'Sore, waktu mustajab menjelang Maghrib' },
 ];
 
-const TEMPLATE_KABAR = 'Assalamu\'alaikum 🤍\nAlhamdulillah, titipan doa untuk {nama} — {doa} — sudah kubacakan di {tempat}. Semoga Allah ijabah, aamiin 🤲';
+const TEMPLATE_KABAR = 'Assalamu\'alaikum {nama} 🤍\nAlhamdulillah, titipan doamu sudah kubacakan di {tempat}. Semoga Allah ijabah, aamiin 🤲';
+const TEMPLATE_LAMA = ['Assalamu\'alaikum {nama} 🤍\nAlhamdulillah, doamu {doa} sudah kubacakan di {tempat}. Semoga Allah ijabah, aamiin 🤲',
+  'Assalamu\'alaikum 🤍\nAlhamdulillah, titipan doa untuk {nama} — {doa} — sudah kubacakan di {tempat}. Semoga Allah ijabah, aamiin 🤲'];
 
 /* ---------------- state ---------------- */
 let S = load();
@@ -51,7 +53,7 @@ function blank() {
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && s.v === 1) return s;
+    if (s && s.v === 1) { if (TEMPLATE_LAMA.includes(s.meta.template)) s.meta.template = TEMPLATE_KABAR; return s; }
   } catch (e) { /* data rusak → mulai kosong */ }
   return blank();
 }
@@ -60,7 +62,7 @@ function save() {
 }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
-const ui = { view: 'titipan', filter: 'semua', q: '', urut: 'baru' };
+const ui = { view: 'titipan', filter: 'semua', q: '', urut: 'urutan' };
 
 /* ---------------- helpers ---------------- */
 const $ = s => document.querySelector(s);
@@ -249,11 +251,12 @@ function vTitipan() {
   });
   if (ui.urut === 'nama') list = [...list].sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
   else if (ui.urut === 'lama') list = [...list].sort((a, b) => a.dibuat - b.dibuat);
-  else list = [...list].sort((a, b) => b.dibuat - a.dibuat);
+  else if (ui.urut === 'baru') list = [...list].sort((a, b) => b.dibuat - a.dibuat);
+  // 'urutan' = urutan simpanan (sama dengan urutan mode baca)
 
   return hero + `<section class="page">
     <div class="sec"><h3>Semua titipan</h3>
-      <select id="urut"><option value="baru"${ui.urut === 'baru' ? ' selected' : ''}>Terbaru ▾</option><option value="lama"${ui.urut === 'lama' ? ' selected' : ''}>Terlama ▾</option><option value="nama"${ui.urut === 'nama' ? ' selected' : ''}>Nama A–Z ▾</option></select></div>
+      <select id="urut"><option value="urutan"${ui.urut === 'urutan' ? ' selected' : ''}>Urutan baca ▾</option><option value="baru"${ui.urut === 'baru' ? ' selected' : ''}>Terbaru ▾</option><option value="lama"${ui.urut === 'lama' ? ' selected' : ''}>Terlama ▾</option><option value="nama"${ui.urut === 'nama' ? ' selected' : ''}>Nama A–Z ▾</option></select></div>
     ${items.length > 6 ? `<input class="search" id="cari" type="search" placeholder="🔍 Cari nama atau doa…" value="${esc(ui.q)}">` : ''}
     <div class="chips">${chips.map(([id, l]) => `<button class="chip${ui.filter === id ? ' on' : ''}" data-filter="${id}">${esc(l)}</button>`).join('')}</div>
     ${list.map(itemRow).join('') || '<div class="empty">Tidak ada yang cocok.</div>'}
@@ -264,7 +267,7 @@ function itemRow(i) {
   const tempatTxt = r.map(id => tempatById(id).nama).join(' · ');
   return `<button class="item" data-item="${i.id}">
     ${av(i.nama)}
-    <div class="it"><b>${esc(i.nama)}</b><p>${esc(i.doa)}</p>
+    <div class="it"><b>${esc(i.nama)}</b><p>${esc(i.doa.replace(/^▸ .*\n?/gm, ''))}</p>
       <div class="tags">${i.dari ? `<span class="tag">dari ${esc(i.dari)}</span>` : ''}${r.length ? `<span class="done">✓ ${esc(tempatTxt)}</span>` : ''}</div></div>
     <div class="ck${r.length ? (i.kabar ? ' y' : ' y') : ''}">${r.length ? '✓' : ''}</div>
   </button>`;
@@ -415,7 +418,7 @@ function renderDraft() {
 function autoGrow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
 
 function formItem(i) {
-  return `<label class="f">Nama panggilan</label><input class="in" id="fNama" value="${esc(i.nama)}" placeholder="mis. Budi / Ibu Siti (almh)">
+  return `<label class="f">Nama penitip</label><input class="in" id="fNama" value="${esc(i.nama)}" placeholder="mis. Budi / Ibu Siti (almh)">
     <label class="f">Nama lengkap bin/binti <span style="font-weight:500">(opsional, dibaca saat berdoa)</span></label><textarea class="in" id="fNasab" rows="2" style="min-height:50px" placeholder="mis. Budi Santoso bin Ahmad">${esc(i.nasab || '')}</textarea>
     <label class="f">Doa yang dititipkan</label><textarea class="in" id="fDoa" placeholder="mis. Semoga lulus S2 dan dapat pekerjaan yang berkah">${esc(i.doa)}</textarea>
     <div class="btns"><div style="flex:1"><label class="f">Dititip lewat (opsional)</label><input class="in" id="fDari" value="${esc(i.dari)}" placeholder="mis. Mama"></div>
@@ -500,11 +503,11 @@ function renderBaca() {
   el.innerHTML = `<div class="rwrap">${top}${dots}
     <div class="cnt">${R.pos + 1} dari ${n}${R.ulang ? ' · baca ulang' : ` · sisa ${n - R.pos} untuk ${esc(t.nama)}`}</div>
     <div class="rcard" id="rcard" style="--fs:${R.fs * (i.doa.length > 450 ? 0.78 : i.doa.length > 250 ? 0.88 : 1)}">
-      <div class="for">Doa untuk</div>
+      <div class="for">Titipan dari</div>
       <h2>${esc(i.nama)}</h2>
       ${i.nasab ? `<div class="nasab">${esc(i.nasab)}</div>` : ''}
       ${i.dari ? `<div class="meta">dititip lewat ${esc(i.dari)}</div>` : ''}
-      <div class="doa">${esc(i.doa)}</div>
+      <div class="doa">${esc(i.doa).replace(/^▸ (.*)\n?/gm, '<span class="sub">$1</span>')}</div>
       <div class="amin">Aamiin, ya Rabbal ‘alamin</div>
     </div>
     <div class="ractions"><button class="rb sk" data-r="lewati" aria-label="Lewati">⏭</button>
@@ -596,20 +599,38 @@ function imporData(s) {
     if (confirm(`Masukkan ${s.items.length} titipan dari file ini?`)) { if (!s.tempat) s.tempat = S.tempat; if (!s.pengingat) s.pengingat = S.pengingat; if (!s.meta) s.meta = S.meta; S = s; save(); render(); toast(`${s.items.length} titipan masuk 🤲`); }
     return;
   }
-  // id baru → ditambahkan; id lama dengan `diubah` lebih baru → isinya diperbarui (tanda dibaca & kabar tetap)
   const lama = new Map(S.items.map(i => [i.id, i]));
-  const baru = s.items.filter(i => !lama.has(i.id));
-  const ubah = s.items.filter(i => lama.has(i.id) && (i.diubah || 0) > (lama.get(i.id).diubah || 0));
-  if (!baru.length && !ubah.length) return toast('Semua titipan di file ini sudah ada.');
-  const teks = [baru.length && `${baru.length} titipan baru`, ubah.length && `${ubah.length} titipan diperbarui`].filter(Boolean).join(' dan ');
-  if (confirm(`Masukkan ${teks}? Tanda “sudah dibacakan” tetap tersimpan.`)) {
-    for (const i of ubah) {
-      const o = lama.get(i.id);
-      for (const k of ['nama', 'nasab', 'doa', 'kat', 'dari', 'diubah']) if (k in i) o[k] = i[k];
-      if (i.hp && !o.hp) o.hp = i.hp;
-    }
-    S.items.push(...baru); save(); render(); toast(`${teks} 🤲`);
+  // `ganti: [id lama]` → kartu gabungan menggantikan kartu-kartu lama; tempat yang sudah dibacakan di SEMUA kartu lama ikut terbawa
+  const hapus = new Set();
+  const siap = s.items.map(i => {
+    const olds = (i.ganti || []).map(id => lama.get(id)).filter(Boolean);
+    if (!olds.length || lama.has(i.id)) return i;
+    olds.forEach(o => hapus.add(o.id));
+    const reads = {};
+    for (const t of S.tempat) { const ts = olds.map(o => o.reads && o.reads[t.id]); if (ts.every(Boolean)) reads[t.id] = Math.max(...ts); }
+    const n = { ...i, reads };
+    if (olds.every(o => o.kabar)) n.kabar = Math.max(...olds.map(o => o.kabar));
+    if (!n.hp) n.hp = (olds.find(o => o.hp) || {}).hp || '';
+    return n;
+  });
+  const baru = siap.filter(i => !lama.has(i.id));
+  const ubah = siap.filter(i => lama.has(i.id) && (i.diubah || 0) > (lama.get(i.id).diubah || 0));
+  if (!baru.length && !ubah.length && !hapus.size) return toast('Semua titipan di file ini sudah ada.');
+  const teks = hapus.size
+    ? `Rapikan: ${hapus.size} kartu lama digabung menjadi ${baru.length} kartu${ubah.length ? `, ${ubah.length} kartu diperbarui` : ''}`
+    : [baru.length && `${baru.length} titipan baru`, ubah.length && `${ubah.length} titipan diperbarui`].filter(Boolean).join(' dan ');
+  if (!confirm(`${teks}? Tanda “sudah dibacakan” tetap tersimpan.`)) return;
+  for (const i of ubah) {
+    const o = lama.get(i.id);
+    for (const k of ['nama', 'nasab', 'doa', 'kat', 'dari', 'diubah']) if (k in i) o[k] = i[k];
+    if (i.hp && !o.hp) o.hp = i.hp;
   }
+  S.items = S.items.filter(i => !hapus.has(i.id));
+  S.items.push(...baru.map(({ ganti, ...i }) => i));
+  // urutan mengikuti file; titipan yang hanya ada di HP tetap di belakang
+  const pos = new Map(s.items.map((i, k) => [i.id, k]));
+  S.items.sort((x, y) => (pos.has(x.id) ? pos.get(x.id) : 1e9) - (pos.has(y.id) ? pos.get(y.id) : 1e9));
+  save(); render(); toast(`${teks} 🤲`);
 }
 
 /* ---------------- kalender (.ics) ---------------- */
@@ -717,7 +738,7 @@ document.addEventListener('click', async e => {
       if (ok.length < draft.length) return toast('Masih ada nama atau doa yang kosong.');
       const now = Date.now();
       ok.forEach((x, k) => S.items.push({ id: uid(), nama: x.nama.trim(), doa: x.doa.trim(), kat: x.kat, dari: x.dari || '', hp: '', dibuat: now + k, reads: {} }));
-      save(); ui.filter = 'semua'; ui.urut = 'baru'; closeSheet(); toast(`${ok.length} titipan tersimpan 🤲`); return;
+      save(); ui.filter = 'semua'; ui.urut = 'urutan'; closeSheet(); toast(`${ok.length} titipan tersimpan 🤲`); return;
     }
     case 'simpanSatu': {
       const f = bacaForm(); if (!f.nama || !f.doa) return toast('Nama dan doa wajib diisi.');
