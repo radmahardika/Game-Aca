@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup — Mancing Nusantara (layar)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%;overflow:hidden;font-family:Nunito,sans-serif;color:#13364a}
+.label{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:13px;background:rgba(0,0,0,.5);color:#fff;padding:4px 12px;border-radius:10px;z-index:9}
+h1,h2,h3,.f{font-family:Fredoka}
+/* ——— tangkapan ——— */
+.tangkap{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#3a6a4a 0%,#173a2c 55%,#0c2018 100%)}
+.tangkap:before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,230,150,.10) 0 6deg,transparent 6deg 18deg)}
+.card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:900px;height:680px;background:#fbf4e2;border-radius:28px;border:6px solid #e9cf8a;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden}
+.card .top{height:330px;background:linear-gradient(#20435a,#0f2c3e);position:relative;overflow:hidden}
+.card .top:after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,rgba(0,0,0,.25))}
+.card .top svg{position:absolute;left:50%;top:44px;width:640px;transform:translateX(-50%) rotate(-3deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.card .rays{position:absolute;inset:-200px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,220,140,.12) 0 8deg,transparent 8deg 20deg)}
+.rekor{position:absolute;left:24px;top:22px;background:#ffcf3a;color:#5a3000;font-family:Fredoka;font-size:20px;padding:6px 14px;border-radius:12px;transform:rotate(-4deg);box-shadow:0 4px 0 #c08a10}
+.lindung{position:absolute;right:24px;top:22px;background:#2fa86a;color:#fff;font-family:Fredoka;font-size:18px;padding:8px 14px;border-radius:12px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 0 #1b7044}
+.stars{position:absolute;left:24px;bottom:16px;z-index:2;color:#ffd24a;font-size:26px;letter-spacing:2px;text-shadow:0 2px 3px #000}
+.stars small{font-family:Fredoka;color:#fff;font-size:15px;letter-spacing:0;margin-left:8px}
+.ukur{position:absolute;right:24px;bottom:14px;z-index:2;display:flex;gap:10px}
+.ukur div{background:rgba(255,255,255,.95);border-radius:12px;padding:4px 14px;text-align:center;font-size:12px;font-weight:800;color:#557}
+.ukur b{display:block;font-family:Fredoka;font-size:26px;color:#13364a;line-height:1.05}
+.card .bot{padding:20px 30px;display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
+.card h2{font-size:40px;line-height:1;color:#a8240e}
+.card .lat{font-style:italic;color:#6a6a6a;font-size:16px;margin-top:4px}
+.card .lok{margin-top:4px;font-size:15px;color:#3a5a6a}
+.rows{margin-top:14px;display:grid;gap:8px;font-size:15px}
+.rows div{display:flex;gap:10px}
+.rows span{width:24px}
+.opung{background:#f0e3bf;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.35;display:flex;gap:10px}
+.opung .av{font-size:36px}
+.opung b{font-family:Fredoka;color:#8a4a00}
+.btns{display:grid;gap:10px;margin-top:14px}
+.btn{border-radius:16px;padding:12px 16px;font-family:Fredoka;font-size:21px;display:flex;align-items:center;gap:10px;justify-content:center}
+.btn small{font-family:Nunito;font-size:13px;opacity:.9}
+.b1{background:#3aa0e0;color:#fff;box-shadow:0 5px 0 #1f6a9a}
+.b2{background:#2fb86a;color:#fff;box-shadow:0 5px 0 #1b7a44}
+/* ——— buku ——— */
+.buku{position:absolute;inset:0;background:#6a3a22;padding:22px}
+.pages{position:absolute;inset:22px;border-radius:18px;background:linear-gradient(90deg,#f6ecd2 0 49.6%,#d8c8a0 49.6% 50.4%,#f6ecd2 50.4%);box-shadow:inset 0 0 40px rgba(120,80,30,.35);display:grid;grid-template-columns:1fr 1fr;padding:20px 26px;gap:40px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs div{padding:6px 12px;border-radius:10px 10px 0 0;font-family:Fredoka;font-size:15px;background:#e0cfa4;color:#6a4a20}
+.tabs .on{background:#3a8ab0;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cell{background:#fffaf0;border:2px solid #e2d2a8;border-radius:12px;padding:4px 6px 6px;position:relative;text-align:center}
+.cell svg{width:100%;height:64px;display:block}
+.cell b{font-family:Fredoka;font-size:14px;display:block;line-height:1.1}
+.cell i{font-size:11px;color:#7a6a50}
+.cell.sel{border-color:#3a8ab0;box-shadow:0 0 0 3px #9fd2ea}
+.cell .st{position:absolute;right:5px;top:3px;font-size:12px}
+.cell.lock{background:#e8dcc0}
+.cell.lock b{color:#6a5a40}
+.det h3{font-size:30px;color:#13364a}
+.det .big svg{width:100%;height:200px}
+.det .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;margin-top:6px}
+.det .meta div{background:#fffaf0;border-radius:10px;padding:6px 10px;border:1.5px solid #e2d2a8}
+.det .meta b{display:block;font-family:Fredoka;font-size:12px;color:#8a6a3a;font-weight:600}
+.pill{display:inline-block;padding:3px 10px;border-radius:10px;font-size:13px;font-weight:800;margin-right:6px}
+.det .fakta{margin-top:10px;background:#e6f2f6;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.35}
+.trofi{display:flex;gap:10px;margin-top:10px;font-size:13px}
+.trofi div{flex:1;background:#fff3d0;border-radius:10px;padding:6px;text-align:center}
+.trofi b{display:block;font-family:Fredoka;font-size:20px}
+/* ——— peta ——— */
+.peta{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#5fb8d8,#2a7aa8 70%,#1d5a82)}
+.peta svg.map{position:absolute;left:0;top:70px;width:100%;height:640px}
+.peta .head{position:absolute;left:24px;top:16px;color:#fff}
+.peta .head h1{font-size:34px;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.peta .head p{font-size:15px;opacity:.9}
+.leg{position:absolute;right:20px;top:16px;width:300px;background:rgba(10,40,60,.8);color:#fff;border-radius:18px;padding:12px 14px;border:2px solid rgba(255,255,255,.2)}
+.leg h3{font-size:18px;color:#ffd77a}
+.leg div{display:flex;gap:10px;align-items:center;font-size:13px;margin-top:8px;line-height:1.25}
+.leg svg{width:70px;height:36px;flex:none}
+.leg b{font-family:Fredoka;font-size:15px}
+.info{position:absolute;left:24px;bottom:44px;width:470px;background:#fbf4e2;border-radius:20px;padding:14px 18px;border:4px solid #e9cf8a;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.info h2{font-size:26px;color:#13364a}
+.info p{font-size:14px;margin-top:4px;line-height:1.35}
+.info .fs{display:flex;gap:6px;margin-top:8px}
+.info .fs svg{width:84px;height:44px;background:#fff;border-radius:8px;border:1.5px solid #e2d2a8}
+.info .go{position:absolute;right:16px;top:14px;background:#f08a1c;color:#fff;font-family:Fredoka;font-size:20px;padding:8px 16px;border-radius:14px;box-shadow:0 4px 0 #a85a0a}
+</style>
+</head><body>
+<script type="module">
+import { fishSVG, IKAN, URUT_BUKU } from './ikan.js';
+const S = new URLSearchParams(location.search).get('s') || 'tangkap';
+const B = document.body;
+const pill = (st) => st === 'dilindungi' ? '<span class="pill" style="background:#d6f2e0;color:#1b7044">🛡️ Dilindungi — lepas</span>' : st === 'endemik' ? '<span class="pill" style="background:#e8e0ff;color:#5a3aa0">🏝️ Endemik</span>' : '<span class="pill" style="background:#e6eef2;color:#3a5a6a">✔ Boleh dibawa pulang</span>';
+
+if (S === 'tangkap') {
+  const f = IKAN.arwana;
+  B.innerHTML = `<div class="tangkap"><div class="card">
+    <div class="top"><div class="rays"></div>${fishSVG(f, { shadow: false })}
+      <div class="rekor">⭐ Tangkapan pertama!</div>
+      <div class="lindung">🛡️ Ikan Dilindungi</div>
+      <div class="stars">★★★★☆<small>Sangat langka</small></div>
+      <div class="ukur"><div>Panjang<b>72 cm</b></div><div>Berat<b>3,1 kg</b></div></div>
+    </div>
+    <div class="bot">
+      <div><h2>${f.nama}</h2><div class="lat">${f.latin} · ${f.lokal}</div><div class="lok">📍 ${f.tempat}</div>
+        <div class="rows">
+          <div><span>💧</span>${f.air}</div>
+          <div><span>🪱</span>Umpan disukai: ${f.umpan}</div>
+          <div><span>🕐</span>Paling aktif: pagi & sore, dekat akar pohon yang terendam</div>
+        </div>
+      </div>
+      <div><div class="opung"><div class="av">👴🏽</div><div><b>Opung:</b> "Wah, Siluk Merah! ${f.fakta} Ikan ini dilindungi — kita foto, lalu kembalikan ke danau ya."</div></div>
+        <div class="btns"><div class="btn b1">📸 Foto untuk Buku Ikan</div><div class="btn b2">🌊 Lepaskan <small>+50 ⭐ Sahabat Air</small></div></div>
+      </div>
+    </div></div>
+    <div class="label">MOCKUP 3 — Kartu tangkapan: ikan dilindungi difoto lalu dilepas (ikan biasa: Simpan di Akuarium / Jual / Lepas)</div></div>`;
+} else if (S === 'buku') {
+  const sel = 'kerapu';
+  const cells = URUT_BUKU.map(k => {
+    const f = IKAN[k];
+    const ok = !['napoleon'].includes(k);
+    return `<div class="cell ${k === sel ? 'sel' : ''}">${ok ? fishSVG(f, { shadow: false, vb: '-50 0 460 200' }) : fishSVG(f, { silhouette: true, shadow: false, vb: '-50 0 460 200' })}<b>${ok ? f.nama : '???'}</b><i>${ok ? f.tempat.split(/[·,&]/)[0] : 'Raja Ampat'}</i>${ok ? `<span class="st">${f.status === 'dilindungi' ? '🛡️' : '✔'}</span>` : ''}</div>`;
+  }).join('') + [['coelacanth', 'Legenda Teluk Manado'], ['baung', 'Legenda Sungai Kapuas'], ['belida', 'Legenda Sungai Musi']].map(([k, w]) =>
+    `<div class="cell lock">${fishSVG(IKAN[k], { silhouette: true, shadow: false, vb: '-50 0 460 200' })}<b>👑 ???</b><i>${w}</i></div>`).join('');
+  const f = IKAN[sel];
+  B.innerHTML = `<div class="buku"><div class="pages">
+    <div><div class="tabs"><div>Semua</div><div>Sungai</div><div>Danau</div><div class="on">Laut</div><div>👑 Legenda</div></div>
+      <div class="grid">${cells}</div></div>
+    <div class="det"><h3>${f.nama}</h3><div style="font-style:italic;color:#6a6a6a">${f.latin} · ${f.lokal}</div>
+      <div class="big">${fishSVG(f)}</div>
+      <div>${pill(f.status)}<span class="pill" style="background:#fff0c8;color:#8a5a00">★★★☆☆ Jarang</span></div>
+      <div class="meta"><div><b>TEMPAT</b>${f.tempat}</div><div><b>AIR</b>${f.air}</div><div><b>UKURAN DEWASA</b>${f.panjang}</div><div><b>UMPAN & TEKNIK</b>${f.umpan}</div></div>
+      <div class="fakta">💡 ${f.fakta}</div>
+      <div class="trofi"><div>Tertangkap<b>3×</b></div><div>Terbesar<b>4,8 kg</b></div><div>Trofi<b>🥈 Perak</b></div></div>
+    </div></div>
+    <div class="label">MOCKUP 4 — Buku Ikan: koleksi per perairan, silhuet ??? untuk yang belum ditemukan, 👑 legenda</div></div>`;
+} else if (S === 'peta') {
+  const X = (lon) => (lon - 94) * 24.4, Y = (lat) => (7 - lat) * 33;
+  const poly = (pts) => 'M' + pts.map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(' L') + 'Z';
+  const pulau = {
+    sumatra: [[95.3, 5.6], [97.5, 5.2], [98.7, 3.8], [100.4, 2.2], [101.5, 1.6], [103.4, .6], [104.2, -1.2], [105.2, -2.2], [106, -3.1], [105.8, -5.8], [104.6, -5.9], [103.5, -4.9], [102.3, -4], [101, -2.4], [100.4, -1], [99.2, .5], [98.7, 1.7], [97.2, 3], [96, 4.4]],
+    jawa: [[105.2, -6.8], [106.1, -6], [107.4, -6.1], [108.3, -6.3], [109.5, -6.8], [110.4, -6.9], [111.5, -6.6], [112.6, -6.9], [113.5, -7.6], [114.4, -7.8], [114.5, -8.7], [113.2, -8.3], [112, -8.3], [110.6, -8.1], [109.3, -7.7], [107.5, -7.7], [106.4, -7.4], [105.5, -6.9]],
+    bali: [[114.5, -8.1], [115.2, -8.1], [115.7, -8.4], [115.2, -8.8], [114.5, -8.4]],
+    lombok: [[116, -8.3], [116.7, -8.3], [116.6, -8.9], [116, -8.8]],
+    sumbawa: [[116.8, -8.5], [117.7, -8.1], [119, -8.2], [119.2, -8.8], [117.9, -8.9], [117, -9]],
+    flores: [[119.8, -8.5], [121, -8.4], [122.9, -8.1], [122.9, -8.5], [121.5, -8.8], [120, -8.8]],
+    sumba: [[119, -9.5], [120.5, -9.6], [120.8, -10.2], [119.4, -9.9]],
+    timor: [[123.6, -10.2], [124.6, -9.3], [126.5, -8.5], [127.2, -8.5], [125.4, -9.4], [124.3, -10.1]],
+    kalimantan: [[109, 1.9], [110.3, 1.7], [111.2, 2.6], [113, 3.2], [114.8, 4.6], [116, 6.0], [117.6, 6.4], [119.2, 5.1], [118, 4.3], [117.8, 2.4], [118.9, .9], [117.5, 0], [117, -1], [116.5, -2.2], [116.2, -3.9], [114.6, -4.2], [113, -3.1], [111.6, -3.4], [110.2, -2.9], [110, -1.6], [109.1, -.5]],
+    sulawesi: [[119.4, -5.5], [119.5, -4], [118.9, -2.6], [119.4, -.6], [119.9, .4], [120.6, 1.1], [122.3, 1], [123.8, .9], [124.9, 1.6], [125.2, 1.5], [124.4, .4], [123, .4], [121.4, .4], [120.4, -.3], [120.8, -1.3], [122.2, -.8], [123.4, -.9], [123.3, -1.3], [121.8, -1.6], [121.3, -2.3], [122.3, -3.2], [123.2, -4.6], [122.8, -5.5], [121.6, -4.8], [120.9, -3.4], [120.4, -5.6]],
+    halmahera: [[127.6, 2.2], [128.1, 1.4], [127.9, .4], [128.7, .6], [128.2, -.1], [128.6, -.9], [127.9, -.6], [127.6, .8]],
+    seram: [[128, -2.9], [129.4, -2.8], [130.9, -3.4], [130.2, -3.6], [128.4, -3.5]],
+    buru: [[125.9, -3.2], [127.1, -3.1], [127.2, -3.8], [126.1, -3.8]],
+    papua: [[130.9, -1.2], [131.3, -.8], [132.5, -.4], [134.1, -.9], [134.2, -2.7], [135.3, -3.3], [137.8, -1.5], [140.7, -2.6], [141, -2.6], [141, -9.1], [140.1, -8.2], [138.5, -8.4], [137.7, -5.2], [135.5, -4.4], [134, -3.9], [132.8, -4], [132, -2.8], [133.2, -2.4], [132, -2.2]],
+    malaysia_semenanjung: [[100.2, 6.4], [101.8, 5.8], [103.4, 4.4], [103.4, 2.6], [104.2, 1.4], [103.4, 1.3], [101.3, 2.8], [100.4, 4.2]],
+  };
+  const lok = [
+    { n: 'Danau Toba', lon: 98.9, lat: 2.6, ic: '🏞️', t: 'danau', ok: 1 },
+    { n: 'Sungai Musi', lon: 104.75, lat: -2.98, ic: '🌉', t: 'sungai', ok: 1 },
+    { n: 'Danau Sentarum', lon: 112.1, lat: .85, ic: '🌿', t: 'danau', ok: 1, sel: 1 },
+    { n: 'Waduk Jatiluhur', lon: 107.35, lat: -6.53, ic: '🏗️', t: 'waduk', ok: 1 },
+    { n: 'Danau Poso', lon: 120.6, lat: -1.9, ic: '🏔️', t: 'danau', ok: 0 },
+    { n: 'Teluk Manado', lon: 124.8, lat: 1.6, ic: '🌋', t: 'laut', ok: 0, leg: 1 },
+    { n: 'Wakatobi', lon: 123.6, lat: -5.5, ic: '🐠', t: 'laut', ok: 0 },
+    { n: 'Raja Ampat', lon: 130.5, lat: -.5, ic: '🏝️', t: 'laut', ok: 0, up: 1 },
+    { n: 'Danau Ayamaru', lon: 132.2, lat: -1.3, ic: '🌈', t: 'danau', ok: 0 },
+    { n: 'Danau Sentani', lon: 140.5, lat: -2.6, ic: '🛶', t: 'danau', ok: 0 },
+    { n: 'Hutan Bakau Kalimantan', lon: 117.4, lat: -.6, ic: '🌳', t: 'payau', ok: 0 },
+  ];
+  const col = { danau: '#4aa8e0', sungai: '#3ab080', laut: '#2a5ab8', waduk: '#7a8ab0', payau: '#8a7a3a' };
+  const land = Object.values(pulau).map(p => `<path d="${poly(p)}"/>`).join('');
+  const pins = lok.map(l => {
+    const x = X(l.lon), y = Y(l.lat);
+    return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})" opacity="${l.ok ? 1 : .8}">
+      ${l.sel ? '<circle r="30" fill="none" stroke="#ffd24a" stroke-width="4" stroke-dasharray="6 5"/>' : ''}
+      <circle r="20" fill="${l.ok ? col[l.t] : '#7a8a92'}" stroke="#fff" stroke-width="3.5"/>
+      <text y="7" text-anchor="middle" font-size="20">${l.ok ? l.ic : '🔒'}</text>
+      ${l.leg ? '<text x="16" y="-14" font-size="18">👑</text>' : ''}
+      <g transform="translate(${l.n === 'Danau Sentani' ? -40 : 0},${l.lat < -5 || l.up ? -34 : 36})"><rect x="${-l.n.length * 4.2 - 8}" y="-13" width="${l.n.length * 8.4 + 16}" height="22" rx="11" fill="rgba(10,40,60,.8)"/><text y="3" text-anchor="middle" fill="#fff" font-size="13" font-family="Fredoka">${l.n}</text></g>
+    </g>`;
+  }).join('');
+  // perahu & jalur
+  const route = [[98.9, 2.6], [104.75, -2.98], [107.35, -6.53], [112.1, .85], [120.6, -1.9], [124.8, 1.6]];
+  const f = IKAN;
+  B.innerHTML = `<div class="peta">
+    <div class="head"><h1>🗺️ Peta Perairan Nusantara</h1><p>Sungai, danau, waduk, hutan bakau, sampai laut dalam — 11 tempat, 96 jenis ikan & makhluk air</p></div>
+    <svg class="map" viewBox="0 0 1180 640" preserveAspectRatio="xMidYMid meet">
+      <defs><filter id="sh"><feDropShadow dx="0" dy="5" stdDeviation="3" flood-color="#0a3050" flood-opacity=".45"/></filter>
+      <pattern id="wv" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0,10 q10,-6 20,0 t20,0" stroke="rgba(255,255,255,.13)" stroke-width="2" fill="none"/></pattern></defs>
+      <rect width="1180" height="640" fill="url(#wv)"/>
+      <g fill="#f1dfae" stroke="#f1dfae" stroke-width="10" stroke-linejoin="round" opacity=".55">${land}</g>
+      <g fill="#8cc06a" stroke="#6a9a4a" stroke-width="2" stroke-linejoin="round" filter="url(#sh)">${land}</g>
+      <path d="${'M' + route.map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(' L')}" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" fill="none" opacity=".75"/>
+      <text x="${X(110)}" y="${Y(-4.6)}" fill="rgba(255,255,255,.5)" font-family="Fredoka" font-size="18" text-anchor="middle">Laut Jawa</text>
+      <text x="${X(127)}" y="${Y(-6)}" fill="rgba(255,255,255,.5)" font-family="Fredoka" font-size="18" text-anchor="middle">Laut Banda</text>
+      <text x="${X(100)}" y="${Y(-7.5)}" fill="rgba(255,255,255,.5)" font-family="Fredoka" font-size="18" text-anchor="middle">Samudra Hindia</text>
+      <text x="${X(133)}" y="${Y(4)}" fill="rgba(255,255,255,.5)" font-family="Fredoka" font-size="18" text-anchor="middle">Samudra Pasifik</text>
+      ${pins}
+    </svg>
+    <div class="leg"><h3>👑 Legenda Perairan</h3>
+      <div>${fishSVG(f.coelacanth, { silhouette: true, shadow: false })}<span><b>Raja Laut</b> · Teluk Manado<br>malam bulan baru, umpan cumi, 150 m</span></div>
+      <div>${fishSVG(f.baung, { silhouette: true, shadow: false })}<span><b>Tapah Raksasa</b> · Kapuas<br>setelah hujan deras, malam</span></div>
+      <div>${fishSVG(f.belida, { silhouette: true, shadow: false })}<span><b>Belida Tua</b> · Sungai Musi<br>bawah Jembatan Ampera, subuh</span></div>
+      <div>${fishSVG(f.batak, { silhouette: true, shadow: false })}<span><b>Ihan Raja</b> · Danau Toba<br>dari dongeng asal-usul Danau Toba</span></div>
+    </div>
+    <div class="info"><div class="go">Berlayar ⛵</div><h2>🌿 Danau Sentarum</h2>
+      <p>Danau musiman di Kapuas Hulu: kalau kemarau surut jadi padang, kalau hujan jadi danau luas. Airnya cokelat seperti teh karena gambut. Rumah betang suku Dayak di tepiannya.</p>
+      <div class="fs">${['arwana', 'toman', 'jelawat', 'gabus', 'baung'].map(k => fishSVG(f[k], { shadow: false, vb: '-40 0 450 200' })).join('')}</div>
+    </div>
+    <div class="label">MOCKUP 5 — Peta: pilih perairan, tempat baru terbuka dari koin & misi</div></div>`;
+}
+document.body.dataset.ready = 1;
+</script></body></html>
