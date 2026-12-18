@@ -19,6 +19,7 @@ canvas{display:block;position:absolute;inset:0}
 .rbtn em{position:absolute;right:-10px;top:-10px;background:#e8402a;border:2px solid #fff;color:#fff;font-style:normal;font-family:Fredoka;font-size:15px;border-radius:12px;padding:1px 8px}
 .bubble{position:absolute;left:20px;top:104px;display:flex;align-items:flex-start;gap:10px}
 .bubble .av{width:78px;height:78px;border-radius:12px;background:#ffd8a8;display:grid;place-items:center;font-size:48px}
+.bubble .av img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:8px}
 .bubble .tx{padding:10px 16px;font-size:19px;font-weight:800;max-width:360px;line-height:1.35}
 .bubble .tx b{font-family:Fredoka;color:#ffd24a;display:block;font-size:16px}
 .zone{position:absolute;transform:translate(-50%,-100%);padding:5px 10px 5px 8px;display:flex;align-items:center;gap:6px;font-family:Fredoka;font-size:16px}
@@ -46,6 +47,8 @@ canvas{display:block;position:absolute;inset:0}
 .logo{position:absolute;left:50%;top:40px;transform:translateX(-50%)}
 .logo svg{width:720px}
 .mulai{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:radial-gradient(circle at 40% 30%,#ffe07a,#ff9a2a);border:6px solid #fff;border-radius:40px;padding:14px 60px;font-family:Fredoka;font-size:40px;color:#7a3000;box-shadow:0 9px 0 #c8641a,0 16px 26px rgba(0,0,0,.25)}
+.tokoh2d{position:absolute;bottom:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.ikanlompat{position:absolute;filter:drop-shadow(0 0 18px #ffe680) drop-shadow(0 8px 10px rgba(0,0,0,.3))}
 .ver{position:absolute;right:16px;bottom:12px;font-size:13px;opacity:.8}
 </style>
 <script type="importmap">{"imports":{"three":"../../njajan-fest/vendor/three.module.min.js"}}</script>
@@ -461,7 +464,7 @@ if (MODE === 'jelajah') {
   renderer.render(scene, cam);
   hud.innerHTML = `
   <div class="pill win" style="left:20px;top:16px"><div class="ic">☀️</div><div><b>Danau Toba</b><small>🕖 07.40 · Pagi</small><div class="jam"><span class="on"></span><span></span><span></span><span></span></div></div></div>
-  <div class="bubble"><div class="av win">👨🏽</div><div class="tx win"><b>Ayah</b>Lihat riak itu, Caka! Ada ikan di bawahnya. 🎣</div></div>
+  <div class="bubble"><div class="av win"><img src="../img/tokoh/ayah-wajah.png" alt=""></div><div class="tx win"><b>Ayah</b>Lihat riak itu, Caka! Ada ikan di bawahnya. 🎣</div></div>
   <div class="rbtn win" style="right:20px;top:16px">📖<em>6/14</em><i>Buku Ikan</i></div>
   <div class="rbtn win" style="right:124px;top:16px">🗺️<i>Peta</i></div>
   <div class="rbtn win" style="right:228px;top:16px">🎒<i>Tas</i></div>
@@ -485,21 +488,20 @@ if (MODE === 'jelajah') {
     const d = new THREE.Mesh(new THREE.SphereGeometry(.08 + R() * .15, 12, 8), new THREE.MeshBasicMaterial({ color: 0xeefaff }));
     const a = R() * Math.PI * 2, r = R() * 2.2; d.position.set(at.x + Math.cos(a) * r, .3 + R() * 2.6, at.z + Math.sin(a) * r * .6); scene.add(d);
   }
-  const tex = await svgTex(fishSVG(IKAN.mas, { shadow: false }));
-  const fish = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 2.7), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: .5, side: THREE.DoubleSide, fog: false }));
+  const tex = await new THREE.TextureLoader().loadAsync('../img/ikan/mas.png'); tex.colorSpace = THREE.SRGBColorSpace;
+  const fish = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 5.6 * tex.image.height / tex.image.width), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: .3, side: THREE.DoubleSide, fog: false }));
   fish.position.set(at.x, 2.3, at.z); fish.lookAt(cam.position); fish.rotateZ(.45); scene.add(fish);
   lineTo(new THREE.Vector3(at.x - 2, 1.7, at.z + .3), -.1);
   renderer.render(scene, cam);
   hud.innerHTML = `
   <div class="ten"><div class="t">Strike! Tarik pelan-pelan…</div><div class="m"><div class="n">😮</div><em style="left:12px">😊</em><em style="right:12px">😱</em></div></div>
   <div class="fishbar">🐟 Tenaga ikan <div class="b"><div></div></div></div>
-  <div class="bubble" style="top:auto;bottom:40px"><div class="av win">👨🏽</div><div class="tx win"><b>Ayah</b>Kuning! Lepas tombolnya sebentar, biar ikannya capek.</div></div>
+  <div class="bubble" style="top:auto;bottom:40px"><div class="av win"><img src="../img/tokoh/ayah-wajah.png" alt=""></div><div class="tx win"><b>Ayah</b>Kuning! Lepas tombolnya sebentar, biar ikannya capek.</div></div>
   <div class="hold"><span>✊</span>Tahan</div>
   <div class="label">MOCKUP 2 — Duel: tahan = gulung, lepas saat 😮 kuning, jangan sampai 😱 merah</div>`;
 } else if (MODE === 'judul') {
   boat.position.set(-8, 0, 6); boat.rotation.y = -.4;
-  caka.rotation.y = .1; opung.rotation.y = .5;
-  makeRod(.1);
+  caka.visible = false; opung.visible = false;
   cam.position.set(0, 7, 22); cam.lookAt(-10, 6, -20);
   ripples(new THREE.Vector3(-1, 0, -4), 3, .8);
   renderer.render(scene, cam);
@@ -512,6 +514,9 @@ if (MODE === 'jelajah') {
     <text x="360" y="150" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="140" fill="url(#lg)" stroke="#7a3000" stroke-width="14" paint-order="stroke" letter-spacing="4">Caka</text>
     <text x="360" y="240" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="70" fill="#fff" stroke="#16445e" stroke-width="12" paint-order="stroke">dan Kailnya</text>
   </svg></div>
+  <img class="ikanlompat" src="../img/ikan/masemas.png" style="left:40px;top:330px;width:300px;transform:rotate(-22deg)">
+  <img class="tokoh2d" src="../img/tokoh/ayah.png" style="right:20px;height:600px">
+  <img class="tokoh2d" src="../img/tokoh/caka.png" style="right:210px;height:500px">
   <div class="mulai">▶ Main</div>
   <div class="ver">versi 43</div>
   <div class="label">MOCKUP 0 — Layar judul</div>`;

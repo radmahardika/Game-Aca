@@ -667,7 +667,12 @@ IKAN.lobster = {
 };
 
 export const TOBA = ['nila', 'mujair', 'bilih', 'porapora', 'mas', 'lele', 'sepat', 'betok', 'gabus', 'belut', 'lobster', 'jurung', 'batak', 'masemas'];
-export const gambar = (k, opt) => IKAN[k].khusus === 'lobster' ? lobsterSVG(opt) : fishSVG(IKAN[k], opt);
+// Gambar buatan pengguna (latar hijau sudah dipotong) — dipakai bila ada; selain itu ilustrasi vektor.
+export const PNG = new Set(['nila','mujair','bilih','porapora','mas','lele','sepat','betok','gabus','belut','lobster','jurung','batak','masemas']);
+export const fotoIkan = (k) => `../img/ikan/${k}.png`;
+export const gambar = (k, opt = {}) => PNG.has(k)
+  ? `<img class="ikan${opt.silhouette ? ' siluet' : ''}" src="${fotoIkan(k)}" alt="" draggable="false">`
+  : IKAN[k].khusus === 'lobster' ? lobsterSVG(opt) : fishSVG(IKAN[k], opt);
 
 // Cara menemukan tiap ikan di Danau Toba (dasar tingkat kesulitan)
 // zona: keramba | tepi | tengah | eceng | dermaga | sawah | muara | batu-gantung

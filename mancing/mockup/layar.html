@@ -14,6 +14,7 @@ h1,h2,h3,.f{font-family:Fredoka}
 .card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:900px;height:680px;background:#fbf4e2;border-radius:28px;border:6px solid #e9cf8a;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden}
 .card .top{height:330px;background:linear-gradient(#20435a,#0f2c3e);position:relative;overflow:hidden}
 .card .top:after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,rgba(0,0,0,.25))}
+.card .top img.ikan{position:absolute;left:50%;top:40px;width:600px;height:250px;object-fit:contain;transform:translateX(-50%) rotate(-3deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
 .card .top svg{position:absolute;left:50%;top:44px;width:640px;transform:translateX(-50%) rotate(-3deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
 .card .rays{position:absolute;inset:-200px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,220,140,.12) 0 8deg,transparent 8deg 20deg)}
 .rekor{position:absolute;left:24px;top:22px;background:#ffcf3a;color:#5a3000;font-family:Fredoka;font-size:20px;padding:6px 14px;border-radius:12px;transform:rotate(-4deg);box-shadow:0 4px 0 #c08a10}
@@ -31,7 +32,10 @@ h1,h2,h3,.f{font-family:Fredoka}
 .rows div{display:flex;gap:10px}
 .rows span{width:24px}
 .opung{background:#f0e3bf;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.35;display:flex;gap:10px}
-.opung .av{font-size:36px}
+.opung .av{font-size:36px;flex:none}
+.opung .av img{width:64px;height:60px;object-fit:cover;object-position:top;border-radius:12px;background:#ffd8a8;display:block}
+img.ikan{display:block;object-fit:contain}
+img.ikan.siluet{filter:brightness(0) opacity(.62)}
 .opung b{font-family:Fredoka;color:#8a4a00}
 .btns{display:grid;gap:10px;margin-top:14px}
 .btn{border-radius:16px;padding:12px 16px;font-family:Fredoka;font-size:21px;display:flex;align-items:center;gap:10px;justify-content:center}
@@ -46,7 +50,7 @@ h1,h2,h3,.f{font-family:Fredoka}
 .tabs .on{background:#3a8ab0;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cell{background:#fffaf0;border:2px solid #e2d2a8;border-radius:12px;padding:4px 6px 6px;position:relative;text-align:center}
-.cell svg{width:100%;height:56px;display:block}
+.cell svg,.cell img{width:100%;height:56px;display:block}
 .cell b{font-family:Fredoka;font-size:14px;display:block;line-height:1.1}
 .cell i{font-size:11px;color:#7a6a50}
 .cell.sel{border-color:#3a8ab0;box-shadow:0 0 0 3px #9fd2ea}
@@ -54,7 +58,7 @@ h1,h2,h3,.f{font-family:Fredoka}
 .cell.lock{background:#e8dcc0}
 .cell.lock b{color:#6a5a40}
 .det h3{font-size:30px;color:#13364a}
-.det .big svg{width:100%;height:190px}
+.det .big svg,.det .big img{width:100%;height:190px}
 .det .opung{margin-top:4px}
 .det .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;margin-top:6px}
 .det .meta div{background:#fffaf0;border-radius:10px;padding:6px 10px;border:1.5px solid #e2d2a8}
@@ -102,7 +106,7 @@ const pill = (st) => st === 'dilindungi' ? '<span class="pill" style="background
 if (S === 'tangkap') {
   const f = IKAN.batak;
   B.innerHTML = `<div class="tangkap"><div class="card">
-    <div class="top"><div class="rays"></div>${fishSVG(f, { shadow: false })}
+    <div class="top"><div class="rays"></div>${gambar('batak')}
       <div class="rekor">⭐ Tangkapan pertama!</div>
       <div class="lindung">🛡️ Ikan Dilindungi</div>
       <div class="stars">★★★★★<small>Sangat langka</small></div>
@@ -116,7 +120,7 @@ if (S === 'tangkap') {
           <div><span>🕐</span>Ditemukan: pagi setelah hujan, di muara sungai</div>
         </div>
       </div>
-      <div><div class="opung"><div class="av">👨🏽</div><div><b>Ayah:</b> "Wah, Ihan Batak! Ayah saja baru sekali ini melihatnya. Ikan ini hampir habis — kita foto, lalu kembalikan ke danau ya, Caka."</div></div>
+      <div><div class="opung"><div class="av"><img src="../img/tokoh/ayah-wajah.png" alt=""></div><div><b>Ayah:</b> "Wah, Ihan Batak! Ayah saja baru sekali ini melihatnya. Ikan ini hampir habis — kita foto, lalu kembalikan ke danau ya, Caka."</div></div>
         <div class="btns"><div class="btn b1">📸 Foto untuk Buku Ikan</div><div class="btn b2">🌊 Lepaskan <small>+50 ⭐ Sahabat Air</small></div></div>
       </div>
     </div></div>
@@ -138,8 +142,8 @@ if (S === 'tangkap') {
       <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px">${cells}</div>
       <div class="legend">${[1, 2, 3, 4, 5, 6].map(i => `<span style="background:${WARNA[i]}">${BIN[i]} ${['', 'Umum', 'Mudah', 'Perlu trik', 'Langka', 'Sangat langka', 'Legenda'][i]}</span>`).join('')}</div></div>
     <div class="det"><h3>??? <small style="font-size:18px;color:#c0541a">★★★★ Langka</small></h3><div style="color:#6a6a6a;font-size:15px">Belum pernah ditangkap</div>
-      <div class="big" style="position:relative">${fishSVG(f, { silhouette: true })}<div class="tanya">?</div></div>
-      <div class="opung"><div class="av">👨🏽</div><div><b>Ayah:</b> "Ikan besar bersisik besar. Ia makan lumut di batu sungai yang dingin, waktu subuh. Kalau dengar mesin, langsung kabur!"</div></div>
+      <div class="big" style="position:relative">${gambar(sel, { silhouette: true })}<div class="tanya">?</div></div>
+      <div class="opung"><div class="av"><img src="../img/tokoh/ayah-wajah.png" alt=""></div><div><b>Ayah:</b> "Ikan besar bersisik besar. Ia makan lumut di batu sungai yang dingin, waktu subuh. Kalau dengar mesin, langsung kabur!"</div></div>
       <div class="syarat">${syarat.map(([ic, l, v, ok]) => `<div class="${ok ? 'ok' : ''}"><span>${ic}</span><b>${l}</b>${v}<em>${ok ? '✔' : '✘'}</em></div>`).join('')}</div>
       <div class="fakta">💪 Tarikannya sangat kuat — perlu <b>Senar Kuat</b> dari Toko Pancing.</div>
     </div></div>
