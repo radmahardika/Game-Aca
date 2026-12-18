@@ -95,17 +95,27 @@ export function fishSVG(sp, opt = {}) {
     const html = fin(f.pts, sil ? '#0b1d2e' : (f.fill || c.fin), sil ? null : (f.ray || c.ray), f.op);
     if (f.front) front += html; else behind += html;
   }
-  const tail = fin(sp.tail, sil ? '#0b1d2e' : (sp.tailFill || c.fin), sil ? null : c.ray, 0.95);
+  let tail = fin(sp.tail, sil ? '#0b1d2e' : (sp.tailFill || c.fin), sil ? null : c.ray, 0.95);
+  if (!sil && sp.tailBars) {
+    const tid = 't' + id;
+    tail += `<clipPath id="${tid}"><path d="${smooth(sp.tail)} Z"/></clipPath><g clip-path="url(#${tid})">` + sp.tailBars.x.map(x => `<path d="M${x},40 q-5,60 0,120" stroke="${sp.tailBars.color}" stroke-width="4" fill="none" opacity=".8"/>`).join('') + '</g>';
+  }
+  if (!sil && sp.finEdge) {
+    tail += `<path d="${smooth(sp.tail.slice(1, -1))}" stroke="${sp.finEdge}" stroke-width="3" fill="none" opacity=".85"/>`;
+    for (const f of sp.fins.slice(0, 1)) behind += `<path d="${smooth(f.pts.slice(1, -1))}" stroke="${sp.finEdge}" stroke-width="3" fill="none" opacity=".85"/>`;
+  }
   let detail = '';
   if (!sil) {
     for (const p of sp.pattern || []) detail += pattern(p, sp, id);
   }
-  // kepala
+  // garis ekor (nila) & tepi sirip merah (mujair)
+  if (!sil && sp.tailBars) for (const x of sp.tailBars.x) detail += '';
   const e = sp.eye;
   let head = '';
   if (!sil) {
     if (sp.gill) head += `<path d="${smooth(sp.gill)}" stroke="rgba(30,20,20,.45)" stroke-width="1.6" fill="none"/>`;
     if (sp.lateral) head += `<path d="${smooth(sp.lateral)}" stroke="${c.lat || 'rgba(255,255,255,.45)'}" stroke-width="1.2" fill="none" stroke-dasharray="${c.latDash || '2 3'}"/>`;
+    if (sp.lips) head += `<path d="${smooth(sp.lips)}" stroke="#c08a70" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`;
     if (sp.mouth) head += `<path d="${smooth(sp.mouth)}" stroke="rgba(30,15,15,.7)" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
     for (const b of sp.barbels || []) head += `<path d="${smooth(b)}" stroke="${c.barbel || '#3a3028'}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
     head += `<circle cx="${e[0]}" cy="${e[1]}" r="${e[2] + 1.6}" fill="${c.eyeRing || '#e8d9a8'}"/>
@@ -414,3 +424,266 @@ export const IKAN = {
 };
 
 export const URUT_BUKU = ['gabus', 'toman', 'belida', 'patin', 'baung', 'jelawat', 'arwana', 'batak', 'pelangi', 'kerapu', 'gt', 'napoleon'];
+
+// ———————— DANAU TOBA (tempat pertama) ————————
+Object.assign(IKAN, {
+  nila: {
+    nama: 'Nila', latin: 'Oreochromis niloticus', lokal: 'Nila', asing: 1,
+    tempat: 'Keramba apung Danau Toba', air: 'Tawar', status: 'biasa', panjang: '20–35 cm', langka: 1, seed: 31,
+    umpan: 'Pelet, lumut roti', fakta: 'Ikan paling banyak di Danau Toba — dipelihara di keramba. Ciri khasnya: ekor bergaris-garis hitam!',
+    top: [[14, 104], [30, 76], [70, 52], [130, 42], [200, 46], [270, 64], [326, 90]],
+    bottom: [[14, 104], [34, 128], [90, 150], [170, 156], [240, 142], [296, 122], [326, 108]],
+    tail: [[322, 84], [350, 62], [380, 64], [386, 100], [380, 136], [350, 138], [322, 114]],
+    tailFill: '#8a8f88',
+    fins: [
+      { pts: [[60, 56], [70, 34], [140, 24], [230, 30], [300, 58], [318, 82]] },
+      { pts: [[200, 150], [214, 176], [272, 160], [304, 120]] },
+      { pts: [[110, 154], [118, 180], [140, 176], [140, 154]] },
+      { pts: [[66, 116], [96, 104], [130, 120], [86, 132]], front: true, op: .8 },
+    ],
+    col: { back: '#4e5a52', side: '#9ea69a', belly: '#e8e6da', fin: '#7a7f78', ray: '#30352f', iris: '#d8b84a' },
+    pattern: [
+      { type: 'bars', list: [[90, 14], [130, 14], [170, 14], [210, 14], [250, 14], [290, 12]], color: '#3a443c', op: .35 },
+      { type: 'scales', size: 10, edge: 'rgba(40,50,40,.45)', op: .5 },
+    ],
+    tailBars: { x: [338, 350, 362, 374], color: '#2a2e2a' },
+    eye: [42, 84, 6.5], mouth: [[14, 104], [24, 108], [36, 106]], gill: [[74, 58], [84, 100], [74, 138]],
+  },
+  mujair: {
+    nama: 'Mujair', latin: 'Oreochromis mossambicus', lokal: 'Mujair', asing: 1,
+    tempat: 'Tepi dangkal berpasir', air: 'Tawar', status: 'biasa', panjang: '15–30 cm', langka: 1, seed: 32,
+    umpan: 'Cacing, lumut roti', fakta: 'Namanya dari Pak Mudjair, orang Blitar yang menemukannya di pantai tahun 1939. Ayahnya menjaga telur di mulut!',
+    top: [[10, 100], [22, 74], [60, 50], [130, 42], [200, 46], [270, 64], [326, 90]],
+    bottom: [[10, 100], [30, 126], [90, 148], [170, 152], [240, 140], [296, 120], [326, 108]],
+    tail: [[322, 86], [352, 66], [382, 72], [388, 100], [382, 128], [352, 134], [322, 112]],
+    fins: [
+      { pts: [[56, 54], [66, 32], [140, 24], [232, 30], [300, 58], [318, 82]], fill: '#3a3430' },
+      { pts: [[200, 148], [214, 174], [272, 158], [304, 118]], fill: '#3a3430' },
+      { pts: [[108, 150], [116, 178], [138, 174], [138, 150]] },
+      { pts: [[62, 112], [92, 102], [126, 118], [82, 128]], front: true, op: .8 },
+    ],
+    tailFill: '#3e3632',
+    col: { back: '#2c2e2c', side: '#5c625a', belly: '#c8c8b8', fin: '#463e38', ray: '#1a1614', iris: '#e0a030' },
+    pattern: [{ type: 'scales', size: 10, edge: 'rgba(160,170,150,.35)', op: .6 }, { type: 'spots', n: 10, x0: 70, x1: 300, y0: 90, y1: 110, r0: 4, r1: 7, color: '#1c1e1c', op: .45 }],
+    finEdge: '#d0402a',
+    eye: [40, 80, 6], mouth: [[10, 100], [18, 106], [32, 106]], gill: [[72, 56], [82, 100], [72, 136]],
+  },
+  mas: {
+    nama: 'Ikan Mas', latin: 'Cyprinus carpio', lokal: 'Ikan Mas, Ihan Mas', asing: 1,
+    tempat: 'Dasar danau dekat keramba', air: 'Tawar', status: 'biasa', panjang: '30–60 cm', langka: 2, seed: 33,
+    umpan: 'Jagung manis, pelet', fakta: 'Ikan mas arsik adalah masakan khas Batak. Ikan mas suka mengaduk lumpur mencari makan pakai kumisnya.',
+    top: [[12, 104], [30, 80], [80, 58], [150, 48], [220, 54], [290, 74], [328, 92]],
+    bottom: [[12, 104], [34, 124], [90, 142], [170, 146], [240, 136], [298, 118], [328, 106]],
+    tail: [[324, 88], [356, 54], [392, 48], [370, 100], [392, 152], [356, 146], [324, 112]],
+    fins: [
+      { pts: [[120, 52], [134, 26], [160, 30], [240, 44], [290, 66], [300, 76]] },
+      { pts: [[244, 138], [254, 162], [278, 158], [290, 122]] },
+      { pts: [[140, 145], [148, 168], [170, 166], [170, 144]] },
+      { pts: [[62, 120], [76, 146], [98, 142], [82, 120]], front: true },
+    ],
+    col: { back: '#6a5a24', side: '#c9a24a', belly: '#f2dfa0', fin: '#a8823c', ray: '#5a4214', iris: '#e8c040', hx: ['#e8c060', '#d8a840', '#b88a30'], hxOp: .3 },
+    pattern: [{ type: 'scales', size: 16, edge: 'rgba(90,60,10,.55)', fill: 'rgba(255,230,150,.12)', w: 1.8, op: .8 }],
+    eye: [42, 92, 5.5], mouth: [[12, 104], [20, 108], [32, 108]], gill: [[66, 72], [74, 102], [66, 130]],
+    barbels: [[[16, 108], [10, 116], [8, 122]], [[22, 110], [18, 118]]],
+  },
+  porapora: {
+    nama: 'Pora-pora', latin: 'Barbodes binotatus', lokal: 'Pora-pora, Wader',
+    tempat: 'Tepi berbatu & dermaga', air: 'Tawar', status: 'biasa', panjang: '8–15 cm', langka: 1, seed: 34,
+    umpan: 'Nasi, cacing kecil', fakta: 'Ikan kecil yang berenang bergerombol. Lihat dua titik hitamnya: di punggung dan di pangkal ekor!',
+    top: [[14, 102], [36, 80], [90, 62], [160, 56], [230, 62], [296, 80], [330, 94]],
+    bottom: [[14, 102], [36, 120], [90, 136], [170, 140], [240, 130], [300, 116], [330, 106]],
+    tail: [[326, 90], [358, 56], [392, 50], [370, 100], [392, 150], [358, 144], [326, 110]],
+    fins: [
+      { pts: [[140, 58], [152, 26], [174, 32], [188, 58]] },
+      { pts: [[240, 130], [250, 152], [274, 150], [286, 118]] },
+      { pts: [[150, 139], [158, 160], [178, 158], [178, 138]] },
+      { pts: [[60, 122], [74, 146], [94, 142], [80, 122]], front: true },
+    ],
+    col: { back: '#6a7a6a', side: '#c8ccc0', belly: '#f6f4ec', fin: '#d8c8a8', ray: '#8a7a5a', iris: '#e8d070' },
+    pattern: [
+      { type: 'scales', size: 11, edge: 'rgba(90,100,90,.4)', op: .55 },
+      { type: 'spots', n: 1, x0: 160, x1: 161, y0: 64, y1: 65, r0: 8, r1: 8, color: '#1a1a1a', op: .85 },
+      { type: 'spots', n: 1, x0: 312, x1: 313, y0: 100, y1: 101, r0: 8, r1: 8, color: '#1a1a1a', op: .85 },
+    ],
+    eye: [42, 94, 7], mouth: [[14, 102], [24, 106], [34, 106]], gill: [[66, 74], [74, 100], [66, 126]],
+    barbels: [[[20, 106], [14, 112]]],
+  },
+  bilih: {
+    nama: 'Bilih', latin: 'Mystacoleucus padangensis', lokal: 'Bilih, Ikan Padang', asing: 1,
+    tempat: 'Gerombolan di tengah danau', air: 'Tawar', status: 'biasa', panjang: '6–12 cm', langka: 1, seed: 35,
+    umpan: 'Pelet kecil, kail mini', fakta: 'Asalnya dari Danau Singkarak, Sumatra Barat. Sekarang ribuan bilih hidup bergerombol di Danau Toba.',
+    top: [[12, 102], [36, 86], [90, 72], [170, 68], [250, 74], [310, 88], [334, 96]],
+    bottom: [[12, 102], [36, 114], [90, 124], [170, 126], [250, 120], [310, 110], [334, 104]],
+    tail: [[330, 92], [360, 62], [394, 56], [372, 100], [394, 144], [360, 138], [330, 108]],
+    fins: [
+      { pts: [[150, 70], [160, 42], [180, 46], [194, 70]], fill: '#6a7a7a' },
+      { pts: [[236, 121], [246, 140], [276, 136], [288, 114]] },
+      { pts: [[150, 126], [158, 142], [176, 140], [176, 125]] },
+      { pts: [[58, 116], [72, 136], [92, 132], [78, 116]], front: true },
+    ],
+    col: { back: '#4a6a6a', side: '#cfd8d4', belly: '#fbfbf6', fin: '#c0c8c4', ray: '#7a8a88', iris: '#e8e8d8' },
+    pattern: [{ type: 'stripe', pts: [[60, 96], [200, 96], [330, 99]], color: '#9ab8c8', w: 5, op: .6 }, { type: 'scales', size: 7, edge: 'rgba(80,110,110,.35)', op: .5 }],
+    eye: [38, 96, 7], mouth: [[12, 102], [22, 104], [30, 103]], gill: [[64, 82], [70, 100], [64, 118]],
+  },
+  lele: {
+    nama: 'Lele Lokal', latin: 'Clarias batrachus', lokal: 'Lele, Limbat',
+    tempat: 'Dasar berlumpur dekat sawah', air: 'Tawar', status: 'biasa', panjang: '20–40 cm', langka: 2, seed: 36,
+    umpan: 'Cacing, keluar malam hari', fakta: 'Punya 8 kumis! Lele bisa bernapas dari udara, jadi tahan di lumpur yang airnya sedikit.',
+    top: [[8, 104], [24, 88], [60, 82], [140, 82], [230, 86], [300, 92], [340, 98]],
+    bottom: [[8, 104], [24, 118], [70, 124], [150, 122], [230, 116], [300, 110], [340, 104]],
+    tail: [[336, 94], [358, 82], [380, 88], [386, 101], [380, 114], [358, 120], [336, 108]],
+    fins: [
+      { pts: [[96, 82], [106, 72], [220, 72], [320, 84], [334, 94]] },
+      { pts: [[150, 121], [160, 134], [300, 124], [334, 108]] },
+      { pts: [[50, 118], [62, 138], [80, 136], [74, 118]], front: true },
+    ],
+    col: { back: '#2e2a26', side: '#5e564c', belly: '#d8d0c0', fin: '#3e3832', ray: '#1a1612', iris: '#c8b070', barbel: '#2a2420' },
+    pattern: [{ type: 'spots', n: 26, x0: 80, x1: 320, y0: 90, y1: 110, r0: 1.2, r1: 2, color: '#e8e0c8', op: .55 }],
+    eye: [24, 98, 3.5], mouth: [[8, 104], [16, 110], [28, 112]], gill: [[50, 88], [56, 102], [50, 116]],
+    barbels: [[[10, 100], [-14, 84], [-36, 78]], [[12, 102], [-10, 96], [-30, 98]], [[12, 110], [-10, 122], [-30, 130]], [[16, 112], [0, 128], [-14, 140]]],
+  },
+  sepat: {
+    nama: 'Sepat Rawa', latin: 'Trichopodus trichopterus', lokal: 'Sepat',
+    tempat: 'Di bawah eceng gondok', air: 'Tawar', status: 'biasa', panjang: '8–15 cm', langka: 2, seed: 37,
+    umpan: 'Remah roti, jentik', fakta: 'Sirip perutnya seperti benang panjang untuk meraba-raba. Sepat jantan membuat sarang dari gelembung!',
+    top: [[16, 102], [36, 78], [90, 56], [160, 50], [230, 56], [292, 78], [326, 94]],
+    bottom: [[16, 102], [40, 126], [100, 146], [180, 150], [250, 138], [300, 118], [326, 106]],
+    tail: [[322, 88], [352, 64], [384, 66], [384, 100], [384, 134], [352, 136], [322, 112]],
+    fins: [
+      { pts: [[220, 56], [236, 36], [262, 40], [276, 66]] },
+      { pts: [[110, 146], [130, 172], [260, 166], [302, 120]] },
+      { pts: [[84, 134], [130, 176], [230, 200], [236, 198], [134, 170], [92, 136]], front: true, op: .8 },
+      { pts: [[64, 118], [80, 140], [100, 136], [84, 118]], front: true },
+    ],
+    col: { back: '#5a6a80', side: '#a8b6c4', belly: '#eef0ee', fin: '#9aa8b8', ray: '#4a5868', iris: '#e86a3a' },
+    pattern: [
+      { type: 'wave', list: [100, 140, 180, 220, 260, 300], color: '#5a6a82', w: 4, op: .3 },
+      { type: 'spots', n: 1, x0: 180, x1: 181, y0: 98, y1: 99, r0: 9, r1: 9, color: '#1e2430', op: .8 },
+      { type: 'spots', n: 1, x0: 314, x1: 315, y0: 100, y1: 101, r0: 7, r1: 7, color: '#1e2430', op: .8 },
+    ],
+    eye: [44, 92, 6.5], mouth: [[16, 102], [26, 98], [34, 94]], gill: [[72, 66], [80, 100], [72, 134]],
+  },
+  betok: {
+    nama: 'Betok', latin: 'Anabas testudineus', lokal: 'Betok, Puyu, Papuyu',
+    tempat: 'Rawa tepi danau, saat hujan', air: 'Tawar', status: 'biasa', panjang: '10–20 cm', langka: 2, seed: 38,
+    umpan: 'Cacing, jangkrik', fakta: 'Ikan yang bisa "berjalan" di darat pakai tutup insangnya yang berduri! Kalau hujan, betok suka naik ke pinggir.',
+    top: [[12, 104], [30, 80], [80, 62], [150, 56], [220, 60], [290, 78], [328, 94]],
+    bottom: [[12, 104], [34, 124], [90, 140], [170, 142], [240, 132], [298, 116], [328, 106]],
+    tail: [[324, 88], [354, 66], [384, 70], [388, 100], [384, 130], [354, 134], [324, 112]],
+    fins: [
+      { pts: [[80, 62], [92, 42], [160, 36], [250, 44], [304, 66], [318, 84]], ray: '#2a3a1a' },
+      { pts: [[170, 140], [184, 164], [276, 152], [304, 118]] },
+      { pts: [[62, 118], [78, 142], [98, 138], [82, 118]], front: true },
+    ],
+    col: { back: '#3a4a26', side: '#7a8a52', belly: '#d8d6aa', fin: '#5a6a3a', ray: '#2a3a1a', iris: '#d84a2a' },
+    pattern: [{ type: 'scales', size: 10, edge: 'rgba(30,40,15,.55)', op: .7 }, { type: 'spots', n: 1, x0: 316, x1: 317, y0: 98, y1: 99, r0: 7, r1: 7, color: '#141a0c', op: .8 }],
+    eye: [40, 92, 6], mouth: [[12, 104], [22, 110], [36, 110]], gill: [[70, 68], [80, 102], [70, 134]],
+  },
+  belut: {
+    nama: 'Belut', latin: 'Monopterus albus', lokal: 'Belut, Ihan Bale',
+    tempat: 'Lubang lumpur di pinggir sawah', air: 'Tawar', status: 'biasa', panjang: '25–60 cm', langka: 3, seed: 39,
+    umpan: 'Cacing, dimasukkan ke lubang', fakta: 'Belut tidak punya sirip dan sisik yang terlihat. Ia bersembunyi di lubang lumpur — pancing pelan-pelan di mulut lubangnya!',
+    top: [[8, 102], [24, 88], [70, 82], [150, 80], [240, 84], [320, 90], [380, 98]],
+    bottom: [[8, 102], [24, 114], [70, 120], [150, 120], [240, 116], [320, 110], [380, 102]],
+    tail: [[376, 98], [394, 100], [376, 102]],
+    fins: [],
+    col: { back: '#4a3a1a', side: '#9a7a3a', belly: '#e8c878', fin: '#7a5a2a', ray: '#3a2a10', iris: '#e8d090' },
+    pattern: [{ type: 'spots', n: 90, x0: 20, x1: 380, y0: 86, y1: 104, r0: .8, r1: 1.8, color: '#2a1e0a', op: .6 }],
+    eye: [22, 97, 3], mouth: [[8, 102], [16, 106], [26, 106]],
+  },
+  jurung: {
+    nama: 'Ikan Jurung', latin: 'Tor soro', lokal: 'Jurung, Ikan Dewa, Ihan',
+    tempat: 'Muara sungai yang dingin & deras', air: 'Tawar (air dingin jernih)', status: 'biasa', panjang: '40–80 cm', langka: 4, seed: 40,
+    umpan: 'Lumut, buah, subuh hari', fakta: 'Bibirnya tebal untuk mengikis lumut di batu. Ikan yang kuat dan cerdik — langsung kabur kalau mendengar mesin perahu!',
+    top: [[10, 104], [32, 80], [90, 60], [160, 52], [230, 58], [296, 78], [330, 92]],
+    bottom: [[10, 104], [32, 122], [90, 138], [170, 142], [240, 132], [300, 116], [330, 106]],
+    tail: [[326, 88], [358, 50], [394, 44], [372, 100], [394, 156], [358, 150], [326, 112]],
+    fins: [
+      { pts: [[140, 54], [152, 18], [180, 24], [194, 54]] },
+      { pts: [[242, 132], [254, 156], [280, 154], [290, 118]] },
+      { pts: [[150, 141], [158, 164], [180, 162], [180, 140]] },
+      { pts: [[60, 120], [74, 148], [96, 144], [80, 120]], front: true },
+    ],
+    tailFill: '#9a5a4a',
+    col: { back: '#3a4a3c', side: '#a4aa92', belly: '#efeadc', fin: '#a0604c', ray: '#4a2418', iris: '#d8a83a' },
+    pattern: [{ type: 'scales', size: 18, edge: 'rgba(50,60,40,.6)', fill: 'rgba(255,250,220,.1)', w: 2, op: .85 }],
+    eye: [42, 92, 6], mouth: [[10, 104], [16, 110], [28, 112]], gill: [[66, 72], [74, 102], [66, 128]],
+    lips: [[8, 106], [12, 116], [24, 116]],
+    barbels: [[[18, 112], [12, 120], [10, 126]], [[24, 114], [20, 124]]],
+  },
+  masemas: {
+    nama: 'Ikan Mas Emas Toba', latin: 'Legenda Danau Toba', lokal: 'Dari dongeng asal-usul Danau Toba',
+    tempat: 'Dekat Batu Gantung, malam bulan purnama', air: 'Tawar', status: 'legenda', panjang: '± 1 m', langka: 6, seed: 41,
+    umpan: 'Nasi dibungkus daun pisang', fakta: 'Dalam dongeng, seorang pemuda bernama Toba memancing ikan mas emas yang bisa berbicara. Hanya pemancing yang sabar bisa bertemu dengannya.',
+    top: [[12, 104], [30, 80], [80, 56], [150, 46], [220, 52], [290, 72], [328, 92]],
+    bottom: [[12, 104], [34, 126], [90, 146], [170, 150], [240, 138], [298, 118], [328, 106]],
+    tail: [[324, 88], [354, 46], [398, 30], [376, 100], [398, 170], [354, 154], [324, 112]],
+    fins: [
+      { pts: [[110, 50], [124, 16], [160, 18], [240, 36], [290, 62], [302, 76]], fill: '#ffb030' },
+      { pts: [[244, 140], [256, 170], [284, 164], [292, 122]], fill: '#ffb030' },
+      { pts: [[140, 148], [146, 178], [172, 176], [172, 146]], fill: '#ffb030' },
+      { pts: [[62, 120], [76, 150], [100, 146], [82, 120]], front: true, fill: '#ffc850' },
+    ],
+    tailFill: '#ffa828',
+    col: { back: '#c8781a', side: '#ffc23a', belly: '#fff0b0', fin: '#ffb030', ray: '#a8580a', iris: '#2a6ad8', hx: ['#fff2a0', '#ffd040', '#ffb020'], hxOp: .35 },
+    pattern: [{ type: 'scales', size: 17, edge: 'rgba(255,250,210,.9)', fill: 'rgba(255,200,60,.25)', w: 2, op: .9 }],
+    eye: [42, 90, 6.5], mouth: [[12, 104], [20, 108], [32, 108]], gill: [[66, 70], [74, 102], [66, 132]],
+    barbels: [[[16, 108], [10, 118], [8, 126]]],
+  },
+});
+IKAN.batak.tempat = 'Muara sungai jernih di Samosir';
+IKAN.batak.umpan = 'Lumut & buah, pagi setelah hujan';
+IKAN.gabus.tempat = 'Rumpun eceng gondok';
+IKAN.gabus.umpan = 'Katak tiruan, pagi hari';
+
+// Lobster air tawar — digambar khusus (bukan ikan)
+export function lobsterSVG(opt = {}) {
+  const b = '#2a6a8a', d = '#1a4a66', r = '#c8302a';
+  return `<svg viewBox="${opt.vb || '0 0 400 200'}" xmlns="http://www.w3.org/2000/svg" ${opt.silhouette ? 'style="filter:brightness(0.12) saturate(0)"' : ''}>
+  ${opt.shadow === false ? '' : '<ellipse cx="200" cy="192" rx="150" ry="6" fill="rgba(0,0,0,.18)"/>'}
+  <g stroke="rgba(10,20,30,.55)" stroke-width="1.4">
+  <path d="M120,96 C60,70 20,40 4,20" fill="none" stroke="${d}" stroke-width="2.5"/>
+  <path d="M118,100 C70,90 30,80 6,86" fill="none" stroke="${d}" stroke-width="2.5"/>
+  ${[0, 1, 2, 3].map(i => `<path d="M${150 + i * 22},116 l${-6 + i * 2},28 l${-10},16" fill="none" stroke="${d}" stroke-width="3"/>`).join('')}
+  <path d="M120,92 C100,70 90,58 74,56" fill="none" stroke="${b}" stroke-width="9" stroke-linecap="round"/>
+  <path d="M74,56 C40,44 22,52 18,66 C40,64 50,70 62,74 Z" fill="${b}"/>
+  <path d="M74,58 C46,64 30,76 30,86 C50,78 62,76 78,72 Z" fill="${r}"/>
+  <path d="M120,110 C100,128 90,140 76,144" fill="none" stroke="${b}" stroke-width="9" stroke-linecap="round"/>
+  <path d="M76,142 C42,148 24,140 20,128 C42,132 52,128 64,124 Z" fill="${b}"/>
+  <path d="M76,144 C48,140 32,128 32,118 C52,124 64,126 80,128 Z" fill="${r}"/>
+  <path d="M112,100 C112,80 140,70 200,72 C230,74 236,88 236,100 C236,114 228,126 200,128 C140,130 112,120 112,100 Z" fill="${b}"/>
+  <path d="M200,74 C214,86 214,114 200,126" fill="none" stroke="${d}" stroke-width="2"/>
+  ${[0, 1, 2, 3, 4].map(i => `<path d="M${236 + i * 24},${78 + i * 2} C${250 + i * 24},${80 + i * 2} ${256 + i * 24},${120 - i * 2} ${236 + i * 24},${122 - i * 2} C${224 + i * 24},${110} ${224 + i * 24},${90} ${236 + i * 24},${78 + i * 2} Z" fill="${i % 2 ? b : '#3a7a9a'}"/>`).join('')}
+  <path d="M352,88 C372,70 392,72 396,100 C392,128 372,130 352,112 Z" fill="${b}"/>
+  </g>
+  <circle cx="122" cy="90" r="4" fill="#111"/><circle cx="121" cy="89" r="1.3" fill="#fff"/>
+  <ellipse cx="170" cy="88" rx="40" ry="8" fill="#fff" opacity=".18"/>
+</svg>`;
+}
+IKAN.lobster = {
+  nama: 'Lobster Capit Merah', latin: 'Cherax quadricarinatus', lokal: 'Lobster air tawar', asing: 1, khusus: 'lobster',
+  tempat: 'Celah batu dermaga, malam', air: 'Tawar', status: 'biasa', panjang: '15–25 cm', langka: 3,
+  umpan: 'Potongan ikan, malam hari', fakta: 'Bukan ikan! Lobster ini berjalan mundur cepat sekali. Capitnya ada tanda merah, makanya disebut capit merah.',
+};
+
+export const TOBA = ['nila', 'mujair', 'bilih', 'porapora', 'mas', 'lele', 'sepat', 'betok', 'gabus', 'belut', 'lobster', 'jurung', 'batak', 'masemas'];
+export const gambar = (k, opt) => IKAN[k].khusus === 'lobster' ? lobsterSVG(opt) : fishSVG(IKAN[k], opt);
+
+// Cara menemukan tiap ikan di Danau Toba (dasar tingkat kesulitan)
+// zona: keramba | tepi | tengah | eceng | dermaga | sawah | muara | batu-gantung
+export const TOBA_CARI = {
+  nila:     { bin: 1, zona: '🛖 Keramba', waktu: '☀️🌙 Kapan saja', umpan: '🟤 Pelet', cuaca: '—', ekstra: '' },
+  mujair:   { bin: 1, zona: '🏖️ Tepi pasir', waktu: '☀️ Siang', umpan: '🪱 Cacing', cuaca: '—', ekstra: '' },
+  bilih:    { bin: 1, zona: '🌊 Tengah danau', waktu: '☀️ Siang', umpan: '🟤 Pelet kecil', cuaca: '—', ekstra: 'Bergerombol: bisa dapat 3 sekaligus!' },
+  porapora: { bin: 1, zona: '🪵 Dermaga batu', waktu: '☀️ Pagi', umpan: '🍚 Nasi', cuaca: '—', ekstra: '' },
+  mas:      { bin: 2, zona: '🛖 Keramba (dasar)', waktu: '🌅 Pagi / sore', umpan: '🌽 Jagung', cuaca: '—', ekstra: 'Pakai pemberat — ikan mas makan di dasar.' },
+  lele:     { bin: 2, zona: '🌾 Pinggir sawah', waktu: '🌙 Malam', umpan: '🪱 Cacing', cuaca: '—', ekstra: '' },
+  sepat:    { bin: 2, zona: '🌿 Eceng gondok', waktu: '☀️ Siang', umpan: '🍞 Roti', cuaca: '—', ekstra: '' },
+  betok:    { bin: 2, zona: '🌿 Eceng gondok', waktu: '☀️🌙', umpan: '🦗 Jangkrik', cuaca: '🌧️ Hujan', ekstra: 'Hanya muncul saat hujan.' },
+  gabus:    { bin: 3, zona: '🌿 Eceng gondok', waktu: '🌅 Pagi', umpan: '🐸 Katak tiruan', cuaca: '—', ekstra: 'Lempar tepat di celah daun. Gabus kuat menarik ke bawah!' },
+  belut:    { bin: 3, zona: '🌾 Lubang lumpur', waktu: '🌙 Malam', umpan: '🪱 Cacing', cuaca: '—', ekstra: 'Tunggu sampai pelampung tenggelam lama, baru tarik.' },
+  lobster:  { bin: 3, zona: '🪵 Celah batu', waktu: '🌙 Malam', umpan: '🐟 Potongan ikan', cuaca: '—', ekstra: 'Jalannya mundur — tarik cepat sebelum masuk celah.' },
+  jurung:   { bin: 4, zona: '🏞️ Muara sungai', waktu: '🌄 Subuh', umpan: '🌿 Lumut', cuaca: '—', ekstra: 'Matikan mesin & dayung pelan, kalau berisik ia kabur. Tarikan sangat kuat: perlu Senar Kuat.' },
+  batak:    { bin: 5, zona: '🏞️ Muara sungai jernih', waktu: '🌅 Pagi', umpan: '🌿 Lumut', cuaca: '🌦️ Setelah hujan', ekstra: 'Sangat langka & dilindungi: foto, lalu lepaskan.' },
+  masemas:  { bin: 6, zona: '🪨 Batu Gantung', waktu: '🌕 Malam purnama', umpan: '🍙 Nasi daun pisang', cuaca: '—', ekstra: 'Terbuka setelah 10 ikan Toba ditemukan & Opung bercerita dongeng Danau Toba.' },
+};

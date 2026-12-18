@@ -24,7 +24,7 @@ h1,h2,h3,.f{font-family:Fredoka}
 .ukur div{background:rgba(255,255,255,.95);border-radius:12px;padding:4px 14px;text-align:center;font-size:12px;font-weight:800;color:#557}
 .ukur b{display:block;font-family:Fredoka;font-size:26px;color:#13364a;line-height:1.05}
 .card .bot{padding:20px 30px;display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
-.card h2{font-size:40px;line-height:1;color:#a8240e}
+.card h2{font-size:40px;line-height:1;color:#2a5a3a}
 .card .lat{font-style:italic;color:#6a6a6a;font-size:16px;margin-top:4px}
 .card .lok{margin-top:4px;font-size:15px;color:#3a5a6a}
 .rows{margin-top:14px;display:grid;gap:8px;font-size:15px}
@@ -46,7 +46,7 @@ h1,h2,h3,.f{font-family:Fredoka}
 .tabs .on{background:#3a8ab0;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cell{background:#fffaf0;border:2px solid #e2d2a8;border-radius:12px;padding:4px 6px 6px;position:relative;text-align:center}
-.cell svg{width:100%;height:64px;display:block}
+.cell svg{width:100%;height:56px;display:block}
 .cell b{font-family:Fredoka;font-size:14px;display:block;line-height:1.1}
 .cell i{font-size:11px;color:#7a6a50}
 .cell.sel{border-color:#3a8ab0;box-shadow:0 0 0 3px #9fd2ea}
@@ -54,12 +54,23 @@ h1,h2,h3,.f{font-family:Fredoka}
 .cell.lock{background:#e8dcc0}
 .cell.lock b{color:#6a5a40}
 .det h3{font-size:30px;color:#13364a}
-.det .big svg{width:100%;height:200px}
+.det .big svg{width:100%;height:190px}
+.det .opung{margin-top:4px}
 .det .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;margin-top:6px}
 .det .meta div{background:#fffaf0;border-radius:10px;padding:6px 10px;border:1.5px solid #e2d2a8}
 .det .meta b{display:block;font-family:Fredoka;font-size:12px;color:#8a6a3a;font-weight:600}
 .pill{display:inline-block;padding:3px 10px;border-radius:10px;font-size:13px;font-weight:800;margin-right:6px}
 .det .fakta{margin-top:10px;background:#e6f2f6;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.35}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12px;font-weight:800;color:#5a4a30}
+.legend span{padding:3px 8px;border-radius:8px}
+.tanya{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:Fredoka;font-size:72px;color:#fff;text-shadow:0 3px 0 #0b1d2e}
+.syarat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.syarat div{background:#fff;border:2px solid #f0c8b0;border-radius:12px;padding:6px 10px;font-size:15px;position:relative;display:flex;flex-direction:column}
+.syarat div.ok{border-color:#9ad88a;background:#f0fbe8}
+.syarat span{position:absolute;right:30px;top:6px;font-size:20px}
+.syarat b{font-family:Fredoka;font-size:12px;color:#8a6a3a;font-weight:600}
+.syarat em{position:absolute;right:8px;top:8px;font-style:normal;font-weight:900;color:#d0402a}
+.syarat .ok em{color:#2a9a3a}
 .trofi{display:flex;gap:10px;margin-top:10px;font-size:13px}
 .trofi div{flex:1;background:#fff3d0;border-radius:10px;padding:6px;text-align:center}
 .trofi b{display:block;font-family:Fredoka;font-size:20px}
@@ -83,53 +94,56 @@ h1,h2,h3,.f{font-family:Fredoka}
 </style>
 </head><body>
 <script type="module">
-import { fishSVG, IKAN, URUT_BUKU } from './ikan.js';
+import { fishSVG, IKAN, URUT_BUKU, TOBA, TOBA_CARI, gambar } from './ikan.js';
 const S = new URLSearchParams(location.search).get('s') || 'tangkap';
 const B = document.body;
 const pill = (st) => st === 'dilindungi' ? '<span class="pill" style="background:#d6f2e0;color:#1b7044">🛡️ Dilindungi — lepas</span>' : st === 'endemik' ? '<span class="pill" style="background:#e8e0ff;color:#5a3aa0">🏝️ Endemik</span>' : '<span class="pill" style="background:#e6eef2;color:#3a5a6a">✔ Boleh dibawa pulang</span>';
 
 if (S === 'tangkap') {
-  const f = IKAN.arwana;
+  const f = IKAN.batak;
   B.innerHTML = `<div class="tangkap"><div class="card">
     <div class="top"><div class="rays"></div>${fishSVG(f, { shadow: false })}
       <div class="rekor">⭐ Tangkapan pertama!</div>
       <div class="lindung">🛡️ Ikan Dilindungi</div>
-      <div class="stars">★★★★☆<small>Sangat langka</small></div>
-      <div class="ukur"><div>Panjang<b>72 cm</b></div><div>Berat<b>3,1 kg</b></div></div>
+      <div class="stars">★★★★★<small>Sangat langka</small></div>
+      <div class="ukur"><div>Panjang<b>41 cm</b></div><div>Berat<b>1,2 kg</b></div></div>
     </div>
     <div class="bot">
       <div><h2>${f.nama}</h2><div class="lat">${f.latin} · ${f.lokal}</div><div class="lok">📍 ${f.tempat}</div>
         <div class="rows">
           <div><span>💧</span>${f.air}</div>
           <div><span>🪱</span>Umpan disukai: ${f.umpan}</div>
-          <div><span>🕐</span>Paling aktif: pagi & sore, dekat akar pohon yang terendam</div>
+          <div><span>🕐</span>Ditemukan: pagi setelah hujan, di muara sungai</div>
         </div>
       </div>
-      <div><div class="opung"><div class="av">👴🏽</div><div><b>Opung:</b> "Wah, Siluk Merah! ${f.fakta} Ikan ini dilindungi — kita foto, lalu kembalikan ke danau ya."</div></div>
+      <div><div class="opung"><div class="av">👴🏽</div><div><b>Opung:</b> "Horas! Ihan Batak! Opung saja jarang sekali melihatnya. Ikan ini hampir habis — kita foto, lalu kembalikan ke danau ya, Caka."</div></div>
         <div class="btns"><div class="btn b1">📸 Foto untuk Buku Ikan</div><div class="btn b2">🌊 Lepaskan <small>+50 ⭐ Sahabat Air</small></div></div>
       </div>
     </div></div>
     <div class="label">MOCKUP 3 — Kartu tangkapan: ikan dilindungi difoto lalu dilepas (ikan biasa: Simpan di Akuarium / Jual / Lepas)</div></div>`;
 } else if (S === 'buku') {
-  const sel = 'kerapu';
-  const cells = URUT_BUKU.map(k => {
-    const f = IKAN[k];
-    const ok = !['napoleon'].includes(k);
-    return `<div class="cell ${k === sel ? 'sel' : ''}">${ok ? fishSVG(f, { shadow: false, vb: '-50 0 460 200' }) : fishSVG(f, { silhouette: true, shadow: false, vb: '-50 0 460 200' })}<b>${ok ? f.nama : '???'}</b><i>${ok ? f.tempat.split(/[·,&]/)[0] : 'Raja Ampat'}</i>${ok ? `<span class="st">${f.status === 'dilindungi' ? '🛡️' : '✔'}</span>` : ''}</div>`;
-  }).join('') + [['coelacanth', 'Legenda Teluk Manado'], ['baung', 'Legenda Sungai Kapuas'], ['belida', 'Legenda Sungai Musi']].map(([k, w]) =>
-    `<div class="cell lock">${fishSVG(IKAN[k], { silhouette: true, shadow: false, vb: '-50 0 460 200' })}<b>👑 ???</b><i>${w}</i></div>`).join('');
-  const f = IKAN[sel];
+  const punya = ['nila', 'mujair', 'bilih', 'porapora', 'mas', 'sepat'];
+  const sel = 'jurung';
+  const BIN = ['', '★', '★★', '★★★', '★★★★', '★★★★★', '👑'];
+  const WARNA = ['', '#e6f4e0', '#e6f4e0', '#fff1c8', '#ffe0c8', '#ffd8e0', '#ffe9a0'];
+  const cells = TOBA.map(k => {
+    const f = IKAN[k], c = TOBA_CARI[k], ok = punya.includes(k);
+    const img = ok ? gambar(k, { shadow: false, vb: '-50 0 460 200' }) : gambar(k, { silhouette: true, shadow: false, vb: '-50 0 460 200' });
+    return `<div class="cell ${k === sel ? 'sel' : ''} ${ok ? '' : 'lock'}" style="${ok ? '' : `background:${WARNA[c.bin]}`}">${img}<b>${ok ? f.nama : (c.bin === 6 ? '👑 ???' : '???')}</b><i style="color:${c.bin >= 4 ? '#c0541a' : '#7a6a50'};font-style:normal;font-weight:800">${BIN[c.bin]}</i>${ok ? '<span class="st">✔</span>' : ''}</div>`;
+  }).join('');
+  const f = IKAN[sel], c = TOBA_CARI[sel];
+  const syarat = [['📍', 'Tempat', c.zona, 0], ['🕐', 'Waktu', c.waktu, 0], ['🎣', 'Umpan', c.umpan, 1], ['🔇', 'Perahu', 'Mesin mati', 0]];
   B.innerHTML = `<div class="buku"><div class="pages">
-    <div><div class="tabs"><div>Semua</div><div>Sungai</div><div>Danau</div><div class="on">Laut</div><div>👑 Legenda</div></div>
-      <div class="grid">${cells}</div></div>
-    <div class="det"><h3>${f.nama}</h3><div style="font-style:italic;color:#6a6a6a">${f.latin} · ${f.lokal}</div>
-      <div class="big">${fishSVG(f)}</div>
-      <div>${pill(f.status)}<span class="pill" style="background:#fff0c8;color:#8a5a00">★★★☆☆ Jarang</span></div>
-      <div class="meta"><div><b>TEMPAT</b>${f.tempat}</div><div><b>AIR</b>${f.air}</div><div><b>UKURAN DEWASA</b>${f.panjang}</div><div><b>UMPAN & TEKNIK</b>${f.umpan}</div></div>
-      <div class="fakta">💡 ${f.fakta}</div>
-      <div class="trofi"><div>Tertangkap<b>3×</b></div><div>Terbesar<b>4,8 kg</b></div><div>Trofi<b>🥈 Perak</b></div></div>
+    <div><div class="tabs"><div class="on">🏞️ Danau Toba · 6/14</div><div>🌉 Sungai Musi</div><div>🌿 Sentarum</div><div>👑</div></div>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px">${cells}</div>
+      <div class="legend">${[1, 2, 3, 4, 5, 6].map(i => `<span style="background:${WARNA[i]}">${BIN[i]} ${['', 'Umum', 'Mudah', 'Perlu trik', 'Langka', 'Sangat langka', 'Legenda'][i]}</span>`).join('')}</div></div>
+    <div class="det"><h3>??? <small style="font-size:18px;color:#c0541a">★★★★ Langka</small></h3><div style="color:#6a6a6a;font-size:15px">Belum pernah ditangkap</div>
+      <div class="big" style="position:relative">${fishSVG(f, { silhouette: true })}<div class="tanya">?</div></div>
+      <div class="opung"><div class="av">👴🏽</div><div><b>Opung:</b> "Ikan besar bersisik besar. Ia makan lumut di batu sungai yang dingin, waktu subuh. Kalau dengar mesin, langsung kabur!"</div></div>
+      <div class="syarat">${syarat.map(([ic, l, v, ok]) => `<div class="${ok ? 'ok' : ''}"><span>${ic}</span><b>${l}</b>${v}<em>${ok ? '✔' : '✘'}</em></div>`).join('')}</div>
+      <div class="fakta">💪 Tarikannya sangat kuat — perlu <b>Senar Kuat</b> dari Toko Pancing.</div>
     </div></div>
-    <div class="label">MOCKUP 4 — Buku Ikan: koleksi per perairan, silhuet ??? untuk yang belum ditemukan, 👑 legenda</div></div>`;
+    <div class="label">MOCKUP 4 — Buku Ikan Danau Toba: 14 jenis. Petunjuk Opung + syarat (✔ sudah cocok / ✘ belum) untuk ikan langka</div></div>`;
 } else if (S === 'peta') {
   const X = (lon) => (lon - 94) * 24.4, Y = (lat) => (7 - lat) * 33;
   const poly = (pts) => 'M' + pts.map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(' L') + 'Z';
