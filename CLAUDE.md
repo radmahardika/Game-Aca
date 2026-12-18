@@ -397,7 +397,8 @@ perairan Indonesia, untuk anak 6 tahun. Mockup lama di `mancing/mockup/` (`adega
 
 ## Status & yang sedang dibahas
 
-- Rilis terakhir di `main`: **versi 42** = Titip Doa: **satu kartu per penitip** (judul "Titipan dari"). Game tidak berubah.
+- Rilis terakhir di `main`: **versi 43** = **Caka dan Kailnya versi 1** (game kesembilan, `mancing/`, Danau Toba 14 ikan). Game lain tidak berubah.
+- Versi 42 = Titip Doa: **satu kartu per penitip** (judul "Titipan dari"). Game tidak berubah.
 - Versi 41 = Titip Doa: Pulihkan juga memperbarui titipan yang dikoreksi. Game tidak berubah.
 - Versi 40 = Titip Doa tanpa label kategori. Game tidak berubah.
 - Versi 39 = aplikasi **Titip Doa** (`titip-doa/`, pengingat doa titipan umroh). Game tidak berubah.
