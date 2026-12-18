@@ -116,7 +116,7 @@ if (S === 'tangkap') {
           <div><span>🕐</span>Ditemukan: pagi setelah hujan, di muara sungai</div>
         </div>
       </div>
-      <div><div class="opung"><div class="av">👴🏽</div><div><b>Opung:</b> "Horas! Ihan Batak! Opung saja jarang sekali melihatnya. Ikan ini hampir habis — kita foto, lalu kembalikan ke danau ya, Caka."</div></div>
+      <div><div class="opung"><div class="av">👨🏽</div><div><b>Ayah:</b> "Wah, Ihan Batak! Ayah saja baru sekali ini melihatnya. Ikan ini hampir habis — kita foto, lalu kembalikan ke danau ya, Caka."</div></div>
         <div class="btns"><div class="btn b1">📸 Foto untuk Buku Ikan</div><div class="btn b2">🌊 Lepaskan <small>+50 ⭐ Sahabat Air</small></div></div>
       </div>
     </div></div>
@@ -139,11 +139,11 @@ if (S === 'tangkap') {
       <div class="legend">${[1, 2, 3, 4, 5, 6].map(i => `<span style="background:${WARNA[i]}">${BIN[i]} ${['', 'Umum', 'Mudah', 'Perlu trik', 'Langka', 'Sangat langka', 'Legenda'][i]}</span>`).join('')}</div></div>
     <div class="det"><h3>??? <small style="font-size:18px;color:#c0541a">★★★★ Langka</small></h3><div style="color:#6a6a6a;font-size:15px">Belum pernah ditangkap</div>
       <div class="big" style="position:relative">${fishSVG(f, { silhouette: true })}<div class="tanya">?</div></div>
-      <div class="opung"><div class="av">👴🏽</div><div><b>Opung:</b> "Ikan besar bersisik besar. Ia makan lumut di batu sungai yang dingin, waktu subuh. Kalau dengar mesin, langsung kabur!"</div></div>
+      <div class="opung"><div class="av">👨🏽</div><div><b>Ayah:</b> "Ikan besar bersisik besar. Ia makan lumut di batu sungai yang dingin, waktu subuh. Kalau dengar mesin, langsung kabur!"</div></div>
       <div class="syarat">${syarat.map(([ic, l, v, ok]) => `<div class="${ok ? 'ok' : ''}"><span>${ic}</span><b>${l}</b>${v}<em>${ok ? '✔' : '✘'}</em></div>`).join('')}</div>
       <div class="fakta">💪 Tarikannya sangat kuat — perlu <b>Senar Kuat</b> dari Toko Pancing.</div>
     </div></div>
-    <div class="label">MOCKUP 4 — Buku Ikan Danau Toba: 14 jenis. Petunjuk Opung + syarat (✔ sudah cocok / ✘ belum) untuk ikan langka</div></div>`;
+    <div class="label">MOCKUP 4 — Buku Ikan Danau Toba: 14 jenis. Petunjuk Ayah + syarat (✔ sudah cocok / ✘ belum) untuk ikan langka</div></div>`;
 } else if (S === 'peta') {
   const X = (lon) => (lon - 94) * 24.4, Y = (lat) => (7 - lat) * 33;
   const poly = (pts) => 'M' + pts.map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(' L') + 'Z';

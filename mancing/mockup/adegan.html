@@ -8,23 +8,25 @@
 html,body{width:100%;height:100%;overflow:hidden;font-family:Nunito,sans-serif;color:#fff;background:#9fd8f0}
 canvas{display:block;position:absolute;inset:0}
 .hud{position:absolute;inset:0;pointer-events:none}
-.pill{position:absolute;background:rgba(255,255,255,.92);color:#16445e;border-radius:26px;padding:8px 18px 8px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 5px 0 rgba(20,70,100,.25),0 8px 20px rgba(0,0,0,.15)}
-.pill .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:28px}
+.win{background:linear-gradient(rgba(22,34,86,.9),rgba(10,16,48,.9));border:3px solid #fff;border-radius:12px;box-shadow:0 0 0 2px rgba(10,16,48,.85),0 6px 16px rgba(0,0,0,.3);color:#fff}
+.pill{position:absolute;padding:8px 18px 8px 10px;display:flex;align-items:center;gap:10px}
+.pill .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(#ffe9a0,#f0a830);border:2px solid #fff}
 .pill b{font-family:Fredoka;font-size:22px;line-height:1}
-.pill small{display:block;font-size:13px;color:#4a7a90}
-.rbtn{position:absolute;width:84px;height:84px;border-radius:28px;background:#fff;color:#16445e;display:grid;place-items:center;font-size:40px;box-shadow:0 6px 0 rgba(20,70,100,.25),0 10px 20px rgba(0,0,0,.15)}
-.rbtn i{position:absolute;bottom:-26px;font-style:normal;font-family:Fredoka;font-size:15px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5);white-space:nowrap}
-.rbtn em{position:absolute;right:-8px;top:-8px;background:#ff6a3a;color:#fff;font-style:normal;font-family:Fredoka;font-size:15px;border-radius:12px;padding:2px 8px}
-.bubble{position:absolute;left:20px;top:96px;display:flex;align-items:flex-end;gap:8px}
-.bubble .av{width:74px;height:74px;border-radius:50%;background:#ffe2b0;border:4px solid #fff;display:grid;place-items:center;font-size:44px;box-shadow:0 5px 0 rgba(20,70,100,.25)}
-.bubble .tx{background:#fff;color:#16445e;border-radius:22px 22px 22px 6px;padding:10px 16px;font-size:18px;font-weight:800;max-width:330px;line-height:1.3;box-shadow:0 5px 0 rgba(20,70,100,.2)}
-.bubble .tx b{font-family:Fredoka;color:#e0702a;display:block;font-size:15px}
-.zone{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#16445e;border-radius:18px;padding:6px 12px 6px 8px;display:flex;align-items:center;gap:6px;font-family:Fredoka;font-size:16px;box-shadow:0 4px 0 rgba(20,70,100,.25)}
-.zone:after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
-.zone .q{display:flex;gap:2px}
-.zone .q span{width:26px;height:26px;border-radius:50%;background:#e4f2f8;display:grid;place-items:center;font-size:14px}
-.zone .q span.ok{background:#c8f0c0}
-.zone .q span.r{background:#ffe08a}
+.pill small{display:block;font-size:14px;color:#bcd4ff;margin-top:3px}
+.jam{display:flex;gap:3px;margin-top:5px}.jam span{width:22px;height:7px;border-radius:4px;background:rgba(255,255,255,.25)}.jam span.on{background:#ffd24a}
+.rbtn{position:absolute;width:84px;height:84px;display:grid;place-items:center;font-size:40px}
+.rbtn i{position:absolute;bottom:-26px;font-style:normal;font-family:Fredoka;font-size:15px;color:#fff;text-shadow:0 2px 3px #000,0 0 6px #000;white-space:nowrap}
+.rbtn em{position:absolute;right:-10px;top:-10px;background:#e8402a;border:2px solid #fff;color:#fff;font-style:normal;font-family:Fredoka;font-size:15px;border-radius:12px;padding:1px 8px}
+.bubble{position:absolute;left:20px;top:104px;display:flex;align-items:flex-start;gap:10px}
+.bubble .av{width:78px;height:78px;border-radius:12px;background:#ffd8a8;display:grid;place-items:center;font-size:48px}
+.bubble .tx{padding:10px 16px;font-size:19px;font-weight:800;max-width:360px;line-height:1.35}
+.bubble .tx b{font-family:Fredoka;color:#ffd24a;display:block;font-size:16px}
+.zone{position:absolute;transform:translate(-50%,-100%);padding:5px 10px 5px 8px;display:flex;align-items:center;gap:6px;font-family:Fredoka;font-size:16px}
+.zone:after{content:'';position:absolute;left:50%;bottom:-11px;margin-left:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.zone .q{display:flex;gap:3px}
+.zone .q span{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:14px}
+.zone .q span.ok{background:#5ab85a}
+.zone .q span.r{background:#e8a82a}
 .stick{position:absolute;left:80px;bottom:60px;width:160px;height:160px;border-radius:50%;border:4px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12)}
 .stick:after{content:'';position:absolute;left:48px;top:30px;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.2)}
 .big{position:absolute;right:36px;bottom:44px;width:168px;height:168px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#ffe07a,#ff9a2a);border:6px solid #fff;box-shadow:0 9px 0 #c8641a,0 16px 26px rgba(0,0,0,.25);display:grid;place-items:center;text-align:center;font-family:Fredoka;font-size:30px;color:#7a3000;line-height:1}
@@ -36,7 +38,7 @@ canvas{display:block;position:absolute;inset:0}
 .ten .m{margin-top:10px;height:36px;border-radius:20px;background:linear-gradient(90deg,#5ad46a 0 55%,#ffd23a 55% 80%,#ff5a3a 80%);border:5px solid #fff;position:relative;box-shadow:0 5px 0 rgba(0,0,0,.15)}
 .ten .m .n{position:absolute;top:-14px;left:66%;width:44px;height:54px;font-size:40px;line-height:54px;transform:translateX(-50%)}
 .ten .m em{position:absolute;top:2px;font-style:normal;font-size:18px}
-.fishbar{position:absolute;left:50%;top:116px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);color:#16445e;border-radius:20px;padding:6px 14px;font-family:Fredoka;font-size:17px}
+.fishbar{position:absolute;left:50%;top:116px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(14,22,60,.88);border:3px solid #fff;color:#fff;border-radius:12px;padding:6px 14px;font-family:Fredoka;font-size:17px}
 .fishbar .b{width:200px;height:16px;border-radius:8px;background:#e0e8ec;overflow:hidden}
 .fishbar .b div{width:38%;height:100%;background:linear-gradient(90deg,#ff8a3a,#ffcf5a)}
 .hold{position:absolute;right:36px;bottom:44px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#b8ff9a,#45c45a);border:6px solid #fff;box-shadow:0 9px 0 #268a3a,0 16px 26px rgba(0,0,0,.25);display:grid;place-items:center;text-align:center;font-family:Fredoka;font-size:28px;color:#0d4a1a;line-height:1}
@@ -60,23 +62,40 @@ renderer.setPixelRatio(devicePixelRatio);
 renderer.setSize(W, H);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMapping = THREE.NoToneMapping;
 document.body.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xcdeaf2, 90, 320);
 const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 900);
 
-scene.add(new THREE.HemisphereLight(0xe8f6ff, 0x6a8a5a, 1.6));
-const sun = new THREE.DirectionalLight(0xfff2d8, 2.4);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8aa0b0, 1.1));
+scene.add(new THREE.AmbientLight(0xffffff, .35));
+const sun = new THREE.DirectionalLight(0xfff4e0, 2.6);
 sun.position.set(-50, 70, 40);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 1, far: 260 });
 scene.add(sun);
 
-const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, metalness: 0, ...o });
+const GRAD = (() => { const d = new Uint8Array([90, 90, 90, 255, 170, 170, 170, 255, 235, 235, 235, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 4, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const M = (c, o = {}) => { const { roughness, metalness, ...rest } = o; return new THREE.MeshToonMaterial({ color: c, gradientMap: GRAD, ...rest }); };
+// garis tepi tinta (inverted hull)
+function inkAll() {
+  const list = [];
+  scene.traverse(o => { if (o.isMesh && o.material && o.material.isMeshToonMaterial && !o.userData.noInk && !o.material.transparent) list.push(o); });
+  for (const o of list) {
+    o.geometry.computeBoundingSphere();
+    const r = o.geometry.boundingSphere.radius;
+    const th = THREE.MathUtils.clamp(r * .03, .012, .35) * (o.userData.ink || 1);
+    const mat = new THREE.MeshBasicMaterial({ color: 0x1e1828, side: THREE.BackSide });
+    mat.onBeforeCompile = sh => { sh.uniforms.inkT = { value: th }; sh.vertexShader = 'uniform float inkT;\n' + sh.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position + normal * inkT;'); };
+    const m = new THREE.Mesh(o.geometry, mat); m.userData.noInk = 1;
+    o.add(m);
+  }
+}
+let inked = 0; const _render = renderer.render.bind(renderer);
+renderer.render = (s, c) => { if (!inked) { inkAll(); inked = 1; } _render(s, c); };
 let seed = 42; const R = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
 const add = (m, x = 0, y = 0, z = 0, p = scene) => { m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; p.add(m); return m; };
 
@@ -98,12 +117,19 @@ function rbox(w, h, d, r, s = 5) {
 {
   const g = new THREE.SphereGeometry(600, 32, 16);
   const p = g.attributes.position, cols = [];
-  const top = new THREE.Color(0x4fa8e8), hz = new THREE.Color(0xd8f0f6);
+  const top = new THREE.Color(0x1f7ae8), hz = new THREE.Color(0xc8ecff);
   for (let i = 0; i < p.count; i++) { const t = Math.max(0, p.getY(i) / 600); const c = hz.clone().lerp(top, Math.pow(t, .55)); cols.push(c.r, c.g, c.b); }
   g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
   scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false })));
 }
 
+const rumputTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 2600; i++) { const px = R() * 512, py = R() * 512, l = 6 + R() * 10; x.strokeStyle = `rgba(${R() < .5 ? '40,90,20' : '255,250,200'},${.08 + R() * .12})`; x.lineWidth = 2 + R() * 2; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (R() - .5) * 4, py - l); x.stroke(); }
+  for (let i = 0; i < 90; i++) { x.fillStyle = ['#fff8f0', '#ffe060', '#ff8aa8'][i % 3]; x.beginPath(); x.arc(R() * 512, R() * 512, 2.5, 0, 7); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 3); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
 const LAND = [];
 function bukit(x, z, rx, rz, h, c1, c2, sd) {
   const g = new THREE.SphereGeometry(1, 72, 36, 0, Math.PI * 2, 0, Math.PI / 2);
@@ -118,20 +144,20 @@ function bukit(x, z, rx, rz, h, c1, c2, sd) {
   }
   g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
   g.computeVertexNormals();
-  add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 })), x, -.6, z);
+  add(new THREE.Mesh(g, new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: GRAD, map: rumputTex })), x, -.6, z);
   LAND.push({ x, z, rx, rz, h });
   const fg = new THREE.TorusGeometry(1, .012, 6, 128); fg.rotateX(Math.PI / 2); fg.scale(rx * 1.03, 1, rz * 1.03);
   const f = new THREE.Mesh(fg, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .6 }));
   f.position.set(x, .22, z); scene.add(f);
 }
-bukit(-38, -70, 34, 20, 15, 0x7cbc56, 0x4e9a48, 2);
-bukit(-16, -88, 22, 14, 22, 0x74b454, 0x4a8e46, 5);
-bukit(70, -120, 40, 22, 26, 0x78b05a, 0x4c8a50, 8);
+bukit(-38, -70, 34, 20, 15, 0x7ed24a, 0x3f9a3a, 2);
+bukit(-16, -88, 22, 14, 22, 0x86d650, 0x3c9038, 5);
+bukit(70, -120, 40, 22, 26, 0x80cc4e, 0x3a8a40, 8);
 bukit(-110, -110, 30, 16, 18, 0x78b05a, 0x50905a, 11);
 bukit(34, -64, 12, 8, 6, 0x86c05e, 0x60a050, 14);
 
 for (let i = 0; i < 9; i++) {
-  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: new THREE.Color(0x8fbab0).lerp(new THREE.Color(0xaacccc), R()), roughness: 1 }));
+  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshToonMaterial({ color: new THREE.Color(0x6aa8c0).lerp(new THREE.Color(0x8ac0d8), R()), gradientMap: GRAD }));
   m.scale.set(50 + R() * 40, 34 + R() * 26, 30); m.position.set(-270 + i * 66, -2, -250 - R() * 30); scene.add(m);
 }
 
@@ -140,7 +166,7 @@ const wg = new THREE.PlaneGeometry(800, 800, 240, 240);
 wg.rotateX(-Math.PI / 2);
 {
   const p = wg.attributes.position, cols = [];
-  const deep = new THREE.Color(0x1d7fb0), mid = new THREE.Color(0x2aa6c8), shal = new THREE.Color(0x72dcd2);
+  const deep = new THREE.Color(0x1268c8), mid = new THREE.Color(0x1f9ce0), shal = new THREE.Color(0x5ae0e0);
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), z = p.getZ(i);
     p.setY(i, Math.sin(x * .18 + z * .1) * .14 + Math.sin(z * .23 - x * .07) * .1);
@@ -154,7 +180,15 @@ wg.rotateX(-Math.PI / 2);
   wg.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
   wg.computeVertexNormals();
 }
-const water = new THREE.Mesh(wg, new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 90, specular: 0xbfe8ff }));
+const water = new THREE.Mesh(wg, new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: GRAD }));
+water.userData.noInk = 1;
+// kilau air gaya kartun
+for (let i = 0; i < 160; i++) {
+  const a = (R() - .5) * 1.2, len = 1 + R() * 2.5;
+  const cg = new THREE.TorusGeometry(len, .05 + R() * .04, 4, 16, .9); cg.rotateX(Math.PI / 2);
+  const m = new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .55 + R() * .3 }));
+  m.position.set((R() - .5) * 140, .26, 20 - R() * 110); m.rotation.y = a; scene.add(m);
+}
 water.receiveShadow = true; scene.add(water);
 
 // pohon
@@ -305,42 +339,72 @@ function perahu() {
   return g;
 }
 
-function tokoh({ kulit, baju, topi, tua }) {
+// tokoh gaya anime JRPG: proporsi ±4,5 kepala, mata besar, rambut runcing, garis tepi tinta
+function tokoh({ kulit, baju, ayah }) {
   const g = new THREE.Group();
-  add(new THREE.Mesh(new THREE.CapsuleGeometry(.36, .35, 8, 20), M(baju)), 0, .62, 0, g);
-  add(new THREE.Mesh(new THREE.CapsuleGeometry(.41, .2, 8, 20), M(0xff7a1a)), 0, .66, 0, g);
-  add(new THREE.Mesh(new THREE.SphereGeometry(.56, 40, 28), M(kulit)), 0, 1.5, 0, g);
-  add(new THREE.Mesh(new THREE.SphereGeometry(.58, 32, 16, 0, Math.PI * 2, 0, Math.PI * .42), M(tua ? 0xd8d8d0 : 0x1e1a18)), 0, 1.53, -.05, g);
-  for (const sx of [-1, 1]) {
-    add(new THREE.Mesh(new THREE.SphereGeometry(.09, 16, 12), M(0x1a1410, { roughness: .3 })), sx * .19, 1.52, .5, g);
-    add(new THREE.Mesh(new THREE.SphereGeometry(.032, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff })), sx * .19 - .03, 1.56, .58, g);
-    add(new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 8), M(0xff8a8a)), sx * .33, 1.38, .45, g).scale.z = .3;
-    add(new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 10), M(kulit)), sx * .55, 1.48, 0, g);
+  const T = ayah ? 1.25 : 1;
+  // badan & rompi / kemeja
+  add(new THREE.Mesh(new THREE.CapsuleGeometry(.3 * T, .42 * T, 8, 24), M(baju)), 0, .6 * T, 0, g);
+  if (!ayah) {
+    const v = add(new THREE.Mesh(new THREE.CapsuleGeometry(.33, .24, 8, 24), M(0xff7a1a)), 0, .66, 0, g); v.scale.z = .95;
+    add(new THREE.Mesh(new THREE.BoxGeometry(.08, .32, .1), M(0xfff0c0)), 0, .68, .31, g);
+  } else {
+    add(new THREE.Mesh(new THREE.CapsuleGeometry(.31 * T, .1, 6, 24), M(0x3a6a3a)), 0, .25 * T + .15, 0, g); // celana
   }
-  const smile = new THREE.Mesh(new THREE.TorusGeometry(.1, .024, 8, 20, Math.PI), M(0x6a2a1a));
-  smile.position.set(0, 1.35, .53); smile.rotation.z = Math.PI; g.add(smile);
-  if (tua) {
-    add(new THREE.Mesh(new THREE.CapsuleGeometry(.05, .26, 6, 10), M(0xe8e8e0)), 0, 1.41, .55, g).rotation.z = Math.PI / 2;
-    for (const sx of [-1, 1]) add(new THREE.Mesh(new THREE.TorusGeometry(.12, .018, 8, 24), M(0x3a3a3a)), sx * .19, 1.52, .56, g);
-  }
-  const prof = tua ? [[0, .32], [.4, .3], [.46, .1], [.52, .02], [.8, -.02], [.82, -.06], [0, -.06]] : [[0, .3], [.42, .28], [.5, .02], [.72, -.08], [.74, -.13], [0, -.13]];
-  add(new THREE.Mesh(new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 40), M(topi, { side: THREE.DoubleSide })), 0, 1.88, 0, g);
-  if (tua) add(new THREE.Mesh(new THREE.CylinderGeometry(.47, .47, .08, 32), M(0xb8282a)), 0, 1.94, 0, g);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(.11 * T, .12 * T, .14, 16), M(kulit)), 0, 1.08 * T, 0, g); // leher
+  const hr = .4 * T, hy = 1.42 * T;
+  const head = add(new THREE.Mesh(new THREE.SphereGeometry(hr, 40, 28), M(kulit)), 0, hy, 0, g);
+  head.scale.set(1, 1.02, .96);
+  const onFace = (x, y, out = 0) => { const z = Math.sqrt(Math.max(0, hr * hr - x * x - y * y)) * .96 + out; return [x, hy + y, z]; };
+  // mata anime: putih + iris + kilau
   for (const sx of [-1, 1]) {
-    const arm = add(new THREE.Mesh(new THREE.CapsuleGeometry(.11, .38, 6, 12), M(baju)), sx * .44, .75, .22, g);
-    arm.rotation.x = -1.1; arm.rotation.z = sx * .3;
-    add(new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 10), M(kulit)), sx * .36, .62, .5, g);
+    const ex = sx * hr * .36, ey = hr * .02;
+    const w = add(new THREE.Mesh(new THREE.SphereGeometry(hr * .21, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffffff })), ...onFace(ex, ey, -hr * .01), g);
+    w.scale.set(.85, 1.15, .45);
+    const ir = add(new THREE.Mesh(new THREE.SphereGeometry(hr * .16, 20, 14), new THREE.MeshBasicMaterial({ color: ayah ? 0x2a1a10 : 0x3a2010 })), ...onFace(ex + sx * -.005, ey - hr * .02, hr * .03), g);
+    ir.scale.set(.8, 1.15, .4);
+    add(new THREE.Mesh(new THREE.SphereGeometry(hr * .045, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })), ...onFace(ex - hr * .04, ey + hr * .06, hr * .08), g);
+    const al = add(new THREE.Mesh(new THREE.CapsuleGeometry(hr * .035, hr * .2, 4, 8), M(0x1a1210)), ...onFace(ex, ey + hr * .27, hr * .02), g);
+    al.rotation.z = Math.PI / 2 + sx * (ayah ? .12 : -.15);
+    if (!ayah) { const pp = add(new THREE.Mesh(new THREE.SphereGeometry(hr * .1, 12, 8), new THREE.MeshBasicMaterial({ color: 0xff9a8a, transparent: true, opacity: .7 })), ...onFace(sx * hr * .5, -hr * .22, -hr * .06), g); pp.scale.z = .3; }
+    add(new THREE.Mesh(new THREE.SphereGeometry(hr * .17, 14, 10), M(kulit)), sx * hr * .97, hy - hr * .05, 0, g).scale.z = .6; // telinga
+  }
+  add(new THREE.Mesh(new THREE.SphereGeometry(hr * .07, 10, 8), M(new THREE.Color(kulit).multiplyScalar(.85))), ...onFace(0, -hr * .14, 0), g); // hidung
+  const mulut = new THREE.Mesh(new THREE.TorusGeometry(hr * .14, hr * .03, 8, 20, Math.PI), new THREE.MeshBasicMaterial({ color: 0x5a1a10 }));
+  mulut.position.set(...onFace(0, -hr * .36, hr * .01)); mulut.rotation.z = Math.PI; g.add(mulut);
+  if (ayah) {
+    const k = add(new THREE.Mesh(new THREE.CapsuleGeometry(hr * .07, hr * .42, 6, 12), M(0x1a1210)), ...onFace(0, -hr * .26, 0), g); k.rotation.z = Math.PI / 2;
+    // rambut pendek
+    add(new THREE.Mesh(new THREE.SphereGeometry(hr * 1.04, 32, 16, 0, Math.PI * 2, 0, Math.PI * .45), M(0x1a1412)), 0, hy + hr * .02, -hr * .06, g);
+    // topi pemancing bertepi lebar
+    const prof = [[0, .3], [.42, .29], [.47, .06], [.82, .0], [.84, -.05], [0, -.05]].map(([r, y]) => new THREE.Vector2(r * T, y * T));
+    add(new THREE.Mesh(new THREE.LatheGeometry(prof, 40), M(0xd8c08a, { side: THREE.DoubleSide })), 0, hy + hr * .62, -.03, g).rotation.x = -.12;
+    add(new THREE.Mesh(new THREE.CylinderGeometry(.49 * T, .49 * T, .07 * T, 32), M(0x8a3a24)), 0, hy + hr * .72, -.04, g).rotation.x = -.12;
+  } else {
+    // rambut runcing khas anime
+    add(new THREE.Mesh(new THREE.SphereGeometry(hr * 1.06, 32, 16, 0, Math.PI * 2, 0, Math.PI * .5), M(0x1c1614)), 0, hy + hr * .04, -hr * .05, g);
+    const duri = [[0, 1.05, .35, -.5, 0], [.45, .95, .25, -.4, -.5], [-.45, .95, .25, -.4, .5], [.25, 1.0, -.2, .3, -.3], [-.25, 1.0, -.2, .3, .3], [0, .85, -.6, .9, 0], [.6, .6, -.3, .4, -.9], [-.6, .6, -.3, .4, .9], [.15, .55, .85, -1.3, -.1], [-.2, .6, .82, -1.2, .2], [.42, .5, .72, -1.1, -.5]];
+    for (const [x, y, z, rx, rz] of duri) {
+      const c = add(new THREE.Mesh(new THREE.ConeGeometry(hr * .26, hr * .7, 16), M(0x1c1614)), x * hr, hy + y * hr, z * hr, g);
+      c.rotation.set(rx, 0, rz);
+    }
+  }
+  // lengan
+  for (const sx of [-1, 1]) {
+    const arm = add(new THREE.Mesh(new THREE.CapsuleGeometry(.09 * T, .36 * T, 6, 12), M(ayah ? baju : kulit)), sx * .36 * T, .72 * T, .18 * T, g);
+    arm.rotation.x = -1.05; arm.rotation.z = sx * .25;
+    add(new THREE.Mesh(new THREE.SphereGeometry(.1 * T, 14, 10), M(kulit)), sx * .3 * T, .6 * T, .44 * T, g);
   }
   return g;
 }
 
 const boat = perahu(); scene.add(boat);
-const caka = tokoh({ kulit: 0xc8865a, baju: 0x3a8ae8, topi: 0xffd23a });
+const caka = tokoh({ kulit: 0xd09068, baju: 0x2f7fe0 });
 caka.position.set(.9, .62, 0); boat.add(caka);
-const opung = tokoh({ kulit: 0xa86e48, baju: 0x6a7a5a, topi: 0x8a6440, tua: 1 });
-opung.scale.setScalar(1.12); opung.position.set(-1.5, .62, 0); boat.add(opung);
+const opung = tokoh({ kulit: 0xc48a60, baju: 0x3aa07a, ayah: 1 });
+opung.position.set(-1.5, .52, 0); boat.add(opung);
 
-const rodG = new THREE.Group(); caka.add(rodG); rodG.position.set(.3, .64, .5);
+const rodG = new THREE.Group(); caka.add(rodG); rodG.position.set(.28, .6, .46);
 let tipLocal;
 function makeRod(bend) {
   const pts = [];
@@ -376,7 +440,7 @@ function bayangan(at, sx, sz, op = .3, rot = .5) {
 }
 for (let i = 0; i < 10; i++) {
   const g = new THREE.Group();
-  for (let k = 0; k < 5; k++) { const s = new THREE.Mesh(new THREE.SphereGeometry(3 + R() * 3, 24, 16), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xc8dce8, emissiveIntensity: .6, roughness: 1 })); s.position.set(k * 4 - 8, R() * 2, R() * 3); s.scale.y = .7; g.add(s); }
+  for (let k = 0; k < 5; k++) { const s = new THREE.Mesh(new THREE.SphereGeometry(3 + R() * 3, 24, 16), new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: GRAD, emissive: 0x9ab8e0, emissiveIntensity: .45 })); s.position.set(k * 4 - 8, R() * 2, R() * 3); s.scale.y = .7; g.add(s); }
   g.position.set(-220 + i * 50, 60 + R() * 20, -260 - R() * 30); scene.add(g);
 }
 
@@ -385,10 +449,10 @@ const proj = (v) => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * 
 function svgTex(svg) {
   return new Promise(res => { const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = 800; c.height = 400; c.getContext('2d').drawImage(img, 0, 0, 800, 400); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; res(t); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
 }
-const zona = (v, ic, nama, q) => { const [x, y] = proj(v); return `<div class="zone" style="left:${x}px;top:${y}px">${ic} ${nama}${q.length ? `<span class="q">${q.map(s => `<span class="${s[1] || ''}">${s[0]}</span>`).join('')}</span>` : ''}</div>`; };
+const zona = (v, ic, nama, q) => { const [x, y] = proj(v); return `<div class="zone win" style="left:${x}px;top:${y}px">${ic} ${nama}${q.length ? `<span class="q">${q.map(s => `<span class="${s[1] || ''}">${s[0]}</span>`).join('')}</span>` : ''}</div>`; };
 
 if (MODE === 'jelajah') {
-  boat.position.set(-8, 0, 5); boat.rotation.y = -.5;
+  boat.position.set(-8, 0, 7); boat.rotation.y = -.5; boat.scale.setScalar(1.35);
   caka.rotation.y = .3; opung.rotation.y = .9;
   makeRod(.08);
   cam.position.set(-4, 13, 30); cam.lookAt(-10, 0, -22);
@@ -396,18 +460,18 @@ if (MODE === 'jelajah') {
   bayangan(s1, 2.6, 1, .32); ripples(s1, 3, .8); bubbles(s1);
   renderer.render(scene, cam);
   hud.innerHTML = `
-  <div class="pill" style="left:20px;top:16px"><div class="ic" style="background:#fff2c0">☀️</div><div><b>Danau Toba</b><small>Pagi hari</small></div></div>
-  <div class="bubble"><div class="av">👴🏽</div><div class="tx"><b>Opung</b>Lihat riak itu, Caka! Ada ikan di bawahnya. 🎣</div></div>
-  <div class="rbtn" style="right:20px;top:16px">📖<em>6/14</em><i>Buku Ikan</i></div>
-  <div class="rbtn" style="right:124px;top:16px">🗺️<i>Peta</i></div>
-  <div class="rbtn" style="right:228px;top:16px">🌙<i>Malam</i></div>
+  <div class="pill win" style="left:20px;top:16px"><div class="ic">☀️</div><div><b>Danau Toba</b><small>🕖 07.40 · Pagi</small><div class="jam"><span class="on"></span><span></span><span></span><span></span></div></div></div>
+  <div class="bubble"><div class="av win">👨🏽</div><div class="tx win"><b>Ayah</b>Lihat riak itu, Caka! Ada ikan di bawahnya. 🎣</div></div>
+  <div class="rbtn win" style="right:20px;top:16px">📖<em>6/14</em><i>Buku Ikan</i></div>
+  <div class="rbtn win" style="right:124px;top:16px">🗺️<i>Peta</i></div>
+  <div class="rbtn win" style="right:228px;top:16px">🎒<i>Tas</i></div>
   ${zona(new THREE.Vector3(10, 4, -32), '🛖', 'Keramba', [['🐟', 'ok'], ['🐟', 'ok'], ['?']])}
   ${zona(new THREE.Vector3(-28, 2.4, -28), '🌿', 'Eceng gondok', [['🐟', 'ok'], ['?'], ['?'], ['?', 'r']])}
   ${zona(new THREE.Vector3(3, 5, -70), '🏞️', 'Muara sungai', [['?', 'r'], ['?', 'r']])}
   ${zona(new THREE.Vector3(-21, 2.4, -38), '🪵', 'Dermaga batu', [['🐟', 'ok'], ['?']])}
   ${zona(new THREE.Vector3(-3, 2.2, -8), '🫧', 'Riak!', [])}
   <div class="stick"></div>
-  <div class="rbtn umpan" style="width:100px;height:100px;font-size:52px;border-radius:32px">🪱<em>24</em><i>Umpan: Cacing</i></div>
+  <div class="rbtn win umpan" style="width:100px;height:100px;font-size:52px;border-radius:32px">🪱<em>24</em><i>Umpan: Cacing</i></div>
   <div class="big"><span>🎣</span>Lempar!</div>
   <div class="label">MOCKUP 1 — Jelajah Danau Toba: tiap zona punya ikan berbeda (? = belum ketemu, kuning = langka)</div>`;
 } else if (MODE === 'tarik') {
@@ -429,7 +493,7 @@ if (MODE === 'jelajah') {
   hud.innerHTML = `
   <div class="ten"><div class="t">Strike! Tarik pelan-pelan…</div><div class="m"><div class="n">😮</div><em style="left:12px">😊</em><em style="right:12px">😱</em></div></div>
   <div class="fishbar">🐟 Tenaga ikan <div class="b"><div></div></div></div>
-  <div class="bubble" style="top:auto;bottom:40px"><div class="av">👴🏽</div><div class="tx"><b>Opung</b>Kuning! Lepas tombolnya sebentar, biar ikannya capek.</div></div>
+  <div class="bubble" style="top:auto;bottom:40px"><div class="av win">👨🏽</div><div class="tx win"><b>Ayah</b>Kuning! Lepas tombolnya sebentar, biar ikannya capek.</div></div>
   <div class="hold"><span>✊</span>Tahan</div>
   <div class="label">MOCKUP 2 — Duel: tahan = gulung, lepas saat 😮 kuning, jangan sampai 😱 merah</div>`;
 } else if (MODE === 'judul') {

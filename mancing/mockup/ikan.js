@@ -685,5 +685,5 @@ export const TOBA_CARI = {
   lobster:  { bin: 3, zona: '🪵 Celah batu', waktu: '🌙 Malam', umpan: '🐟 Potongan ikan', cuaca: '—', ekstra: 'Jalannya mundur — tarik cepat sebelum masuk celah.' },
   jurung:   { bin: 4, zona: '🏞️ Muara sungai', waktu: '🌄 Subuh', umpan: '🌿 Lumut', cuaca: '—', ekstra: 'Matikan mesin & dayung pelan, kalau berisik ia kabur. Tarikan sangat kuat: perlu Senar Kuat.' },
   batak:    { bin: 5, zona: '🏞️ Muara sungai jernih', waktu: '🌅 Pagi', umpan: '🌿 Lumut', cuaca: '🌦️ Setelah hujan', ekstra: 'Sangat langka & dilindungi: foto, lalu lepaskan.' },
-  masemas:  { bin: 6, zona: '🪨 Batu Gantung', waktu: '🌕 Malam purnama', umpan: '🍙 Nasi daun pisang', cuaca: '—', ekstra: 'Terbuka setelah 10 ikan Toba ditemukan & Opung bercerita dongeng Danau Toba.' },
+  masemas:  { bin: 6, zona: '🪨 Batu Gantung', waktu: '🌕 Malam purnama', umpan: '🍙 Nasi daun pisang', cuaca: '—', ekstra: 'Terbuka setelah 10 ikan Toba ditemukan & Ayah bercerita dongeng Danau Toba.' },
 };
