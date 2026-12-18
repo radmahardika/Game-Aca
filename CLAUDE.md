@@ -373,6 +373,21 @@ dengan tokoh yang sama seperti Pohon Madu. Dibuat dulu sebagai artifact Claude, 
 - Simpanan `localStorage` kunci `ata-taktik-v1`. Tes: buka lewat http (PNG dari folder lain), `window.__ata`
   (`startMission(i)`, `G`, `S()`, `onTapWorld`, `iso`, `endPlayerTurn`); bot uji ada di riwayat percakapan (pakai `onTapWorld`).
 
+## Game kesembilan (sedang dirancang): Caka dan Kailnya (`mancing/`)
+
+Game memancing ala Creatures of the Deep (mekanik saja, bukan tiruan) di perairan Indonesia, untuk anak 6 tahun.
+Masih **mockup** di branch `pratinjau-v43` (`mancing/mockup/`: `adegan.html?s=judul|jelajah|tarik`, `layar.html?s=tangkap|buku|peta`,
+`ikan.js` = ilustrasi vektor sementara + data). Keputusan pengguna:
+- Pemain **Caka** (anak, rambut runcing, rompi pelampung oranye) ditemani **Ayah** (bukan Opung): topi jerami, kumis.
+- Visual **gaya cel-shaded JRPG ala Dragon Quest XI** (toon shading bertingkat + garis tepi tinta, warna cerah); gaya low-poly
+  kotak dan gaya "halus" polos ditolak. UI berupa jendela biru tua berbingkai putih.
+- Tempat pertama **Danau Toba**: zona keramba, eceng gondok, dermaga batu, muara sungai, pinggir sawah. Minimal 10 ikan per tempat
+  (Toba: 14 = nila, mujair, bilih, pora-pora ★; mas, lele, sepat, betok ★★; gabus, belut, lobster capit merah ★★★; jurung ★★★★;
+  Ihan Batak ★★★★★ dilindungi → foto & lepas; 👑 Ikan Mas Emas Toba dari dongeng). Ikan langka butuh syarat zona + waktu + umpan
+  (+ cuaca/mesin mati/senar kuat), ditampilkan di Buku Ikan sebagai silhuet + petunjuk Ayah + kartu syarat ✔/✘. Jumlah syarat disetujui.
+- **Waktu berjalan sendiri** (pagi → siang → sore → malam).
+- Pengguna mungkin membuat gambar ikan sendiri: prompt di `mancing/PROMPT-ASET.md` (latar hijau #00FF00, menghadap kiri).
+
 ## Status & yang sedang dibahas
 
 - Rilis terakhir di `main`: **versi 42** = Titip Doa: **satu kartu per penitip** (judul "Titipan dari"). Game tidak berubah.
