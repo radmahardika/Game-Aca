@@ -373,20 +373,27 @@ dengan tokoh yang sama seperti Pohon Madu. Dibuat dulu sebagai artifact Claude, 
 - Simpanan `localStorage` kunci `ata-taktik-v1`. Tes: buka lewat http (PNG dari folder lain), `window.__ata`
   (`startMission(i)`, `G`, `S()`, `onTapWorld`, `iso`, `endPlayerTurn`); bot uji ada di riwayat percakapan (pakai `onTapWorld`).
 
-## Game kesembilan (sedang dirancang): Caka dan Kailnya (`mancing/`)
+## Game kesembilan: Caka dan Kailnya (`mancing/`)
 
-Game memancing ala Creatures of the Deep (mekanik saja, bukan tiruan) di perairan Indonesia, untuk anak 6 tahun.
-Masih **mockup** di branch `pratinjau-v43` (`mancing/mockup/`: `adegan.html?s=judul|jelajah|tarik`, `layar.html?s=tangkap|buku|peta`,
-`ikan.js` = ilustrasi vektor sementara + data). Keputusan pengguna:
-- Pemain **Caka** (anak, rambut runcing, rompi pelampung oranye) ditemani **Ayah** (bukan Opung): topi jerami, kumis.
-- Visual **gaya cel-shaded JRPG ala Dragon Quest XI** (toon shading bertingkat + garis tepi tinta, warna cerah); gaya low-poly
-  kotak dan gaya "halus" polos ditolak. UI berupa jendela biru tua berbingkai putih.
-- Tempat pertama **Danau Toba**: zona keramba, eceng gondok, dermaga batu, muara sungai, pinggir sawah. Minimal 10 ikan per tempat
-  (Toba: 14 = nila, mujair, bilih, pora-pora ★; mas, lele, sepat, betok ★★; gabus, belut, lobster capit merah ★★★; jurung ★★★★;
-  Ihan Batak ★★★★★ dilindungi → foto & lepas; 👑 Ikan Mas Emas Toba dari dongeng). Ikan langka butuh syarat zona + waktu + umpan
-  (+ cuaca/mesin mati/senar kuat), ditampilkan di Buku Ikan sebagai silhuet + petunjuk Ayah + kartu syarat ✔/✘. Jumlah syarat disetujui.
-- **Waktu berjalan sendiri** (pagi → siang → sore → malam).
-- Pengguna mungkin membuat gambar ikan sendiri: prompt di `mancing/PROMPT-ASET.md` (latar hijau #00FF00, menghadap kiri).
+Link (setelah digabung): https://radmahardika.github.io/Game-Aca/mancing/ · versi sendiri `VERSION` di `mancing/js/data.js`
++ `?v=N` di `mancing/index.html` dan import `?v=N` di `js/main.js`. Game memancing ala Creatures of the Deep (mekanik saja) di
+perairan Indonesia, untuk anak 6 tahun. Mockup lama di `mancing/mockup/` (`adegan.html`, `layar.html`, screenshot `main-*.png`).
+- Pemain **Caka** (rambut runcing, rompi pelampung oranye, kaos biru, celana krem) + **Ayah** (topi jerami pita merah, kumis,
+  kemeja hijau zaitun, dayung). Visual **cel-shaded ala Dragon Quest XI** (MeshToon + garis tinta inverted hull), UI jendela biru tua.
+- **Gambar ikan & tokoh dari pengguna** (latar hijau dipotong): `mancing/img/ikan/<k>.png` (14 ikan Toba), `img/tokoh/` (caka,
+  4 ekspresi, ayah, ayah-wajah). Prompt di `mancing/PROMPT-ASET.md`. Model 3D Caka/Ayah dibuat mirip gambar (`js/dunia.js`).
+- Kode: `js/data.js` (ikan + syarat `TOBA`, `ZONA`, `UMPAN`, `cuaca()`, `purnama()`, `syarat()`), `js/dunia.js` (dunia 3D, mesh
+  statis digabung `gabungStatis` supaya ringan, siang/malam/hujan/pelangi), `js/main.js` (alur), `js/suara.js`, `js/ikan.js` (data ikan).
+  Three.js dari `../njajan-fest/vendor/three.module.min.js`.
+- Alur: jelajah (analog melayang 60% kiri, perahu mesin/dayung) → 🎣 Lempar (ke depan perahu) → pelampung dicolek → tenggelam →
+  **Sentak!** (1,8 dtk) → duel (**Tahan** = gulung; wajah 😊/😮/😱; merah >1,3 dtk = senar putus; ikan melawan/melompat) → kartu
+  tangkapan (Simpan / Lepaskan = Sahabat Air; dilindungi = foto & lepas). Petunjuk "hampir" dari Ayah bila kurang 1 syarat.
+- Danau Toba: 8 zona (keramba, eceng gondok, dermaga batu, tepi pasir, muara, pinggir sawah, tengah danau, Batu Gantung 🔒),
+  14 ikan. **Waktu berjalan sendiri** (1 jam = 30 dtk, ketuk jam = tunggu sampai subuh/pagi/siang/sore/malam). Cuaca pola 3 hari
+  (hari%3: 1 cerah, 2 hujan subuh → pagi setelah hujan 🌈, 0 hujan sore). Purnama = malam hari genap. **Senar Kuat** setelah 6 jenis
+  (jurung tanpa Senar Kuat → putus). **Dongeng Danau Toba** setelah 10 jenis → umpan nasi daun pisang + Batu Gantung (Ikan Mas Emas).
+- Simpanan `localStorage` kunci `caka-kail-v1`. Tes: `mancing/?lite` (tanpa bayangan) + `CK.debug` (mulai, jam, hari, ke(x,z,ang),
+  umpan, mesin, lempar, sentak, kartu(k), buku, tas, tunggu, dongeng, dapat([k]), reset), `CK.S`, `CK.G`.
 
 ## Status & yang sedang dibahas
 
