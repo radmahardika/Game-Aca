@@ -1,9 +1,9 @@
 // Caka dan Kailnya — permainan memancing di Danau Toba
 import * as THREE from 'three';
-import { IKAN, fotoIkan } from './ikan.js?v=1';
-import * as D from './data.js?v=1';
-import { buatDunia } from './dunia.js?v=1';
-import { sfx, mulai as mulaiSuara, setMute, mesin as dengungMesin, musik } from './suara.js?v=2';
+import { IKAN, fotoIkan } from './ikan.js?v=3';
+import * as D from './data.js?v=3';
+import { buatDunia } from './dunia.js?v=3';
+import { sfx, mulai as mulaiSuara, setMute, mesin as dengungMesin, musik } from './suara.js?v=3';
 
 const Q = new URLSearchParams(location.search);
 const LITE = Q.has('lite');
@@ -447,7 +447,7 @@ function kartuTangkap(f, cm) {
   layar.innerHTML = `<div class="layar tangkap"><div class="card ${f.legenda ? 'legenda' : ''}">
     <div class="top"><div class="rays"></div><img class="ikan" src="${fotoIkan(f.k)}" alt="">
       ${baru ? '<div class="rekor">⭐ Tangkapan pertama!</div>' : rekor ? '<div class="rekor">🏆 Rekor baru!</div>' : ''}
-      ${f.lindung ? '<div class="lindung">🛡️ Ikan Dilindungi</div>' : f.legenda ? '<div class="lindung leg">👑 Legenda</div>' : ''}
+      ${f.lindung ? '<div class="lindung">🌱 Ikan Langka</div>' : f.legenda ? '<div class="lindung leg">👑 Legenda</div>' : ''}
       <div class="stars">${D.BIN[f.bin]}<small>${D.BIN_NAMA[f.bin]}</small></div>
       <div class="ukur"><div>Panjang<b>${cm} cm</b></div><div>Berat<b>${formatBerat(berat)}</b></div>${n > 1 ? `<div>Jumlah<b>×${n}</b></div>` : ''}</div>
     </div>
@@ -546,7 +546,7 @@ function bukaBuku(pilih) {
     const det = ok ? `
       <h3>${I.nama} <small style="font-size:18px;color:#c0541a">${D.BIN[f.bin]}</small></h3><div style="color:#6a6a6a;font-size:15px;font-style:italic">${I.latin} · ${I.lokal}</div>
       <div class="big2"><img class="ikan" src="${fotoIkan(sel)}" alt=""></div>
-      <div class="info"><div><b>Ditangkap</b>${ok.n} ekor</div><div><b>Terbesar</b>${ok.max} cm</div><div><b>Status</b>${f.lindung ? '🛡️ Dilindungi' : f.legenda ? '👑 Legenda' : I.asing ? '🌍 Ikan pendatang' : '🏞️ Ikan asli'}</div><div><b>Panjang</b>${I.panjang}</div></div>
+      <div class="info"><div><b>Ditangkap</b>${ok.n} ekor</div><div><b>Terbesar</b>${ok.max} cm</div><div><b>Status</b>${f.lindung ? '🌱 Langka, lepaskan' : f.legenda ? '👑 Legenda' : I.asing ? '🌍 Ikan pendatang' : '🏞️ Ikan asli'}</div><div><b>Panjang</b>${I.panjang}</div></div>
       <div class="fakta"><b>💡 Tahukah kamu?</b><ul>${(D.FAKTA[sel] || [I.fakta]).map(t => `<li>${t}</li>`).join('')}</ul></div>${sy}`
       : `<h3>??? <small style="font-size:18px;color:#c0541a">${D.BIN[f.bin]} ${D.BIN_NAMA[f.bin]}</small></h3><div style="color:#6a6a6a;font-size:15px">Belum pernah ditangkap</div>
       <div class="big2"><img class="ikan siluet" src="${fotoIkan(sel)}" alt=""><div class="tanya">?</div></div>

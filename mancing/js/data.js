@@ -1,5 +1,5 @@
 // Caka dan Kailnya — data permainan (Danau Toba)
-export const VERSION = 2;
+export const VERSION = 3;
 
 // Bagian hari dari jam (0–24)
 export const BAGIAN = {
@@ -66,7 +66,7 @@ export const TOBA = [
   { k: 'bilih', bin: 1, zona: ['tengah'], waktu: ['pagi', 'siang'], umpan: ['pelet'], kuat: .2, lincah: .5, cm: [9, 14], kg: .9, rombongan: 3,
     hint: 'Ikan bilih berenang bergerombol di tengah danau waktu terang. Coba pelet!' },
   { k: 'porapora', bin: 1, zona: ['dermaga'], waktu: ['pagi', 'siang'], umpan: ['nasi'], kuat: .25, lincah: .4, cm: [8, 14], kg: .9,
-    hint: 'Pora-pora sembunyi di sela batu dermaga. Ia suka butiran nasi, pagi atau siang.' },
+    hint: 'Wader bintik sembunyi di sela batu dermaga. Ia suka butiran nasi, pagi atau siang.' },
   { k: 'mas', bin: 2, zona: ['keramba'], waktu: ['pagi', 'sore'], umpan: ['jagung'], kuat: .55, lincah: .35, cm: [30, 55], kg: 1.5,
     hint: 'Ikan mas makan di dasar dekat keramba waktu pagi atau sore. Umpannya jagung manis!' },
   { k: 'lele', bin: 2, zona: ['sawah'], waktu: ['malam'], umpan: ['cacing'], kuat: .5, lincah: .4, cm: [25, 45], kg: .8,
@@ -115,7 +115,7 @@ export function syarat(f, st) {
 export const FAKTA = {
   nila: ['🌍 Nila berasal dari Sungai Nil di Afrika. Namanya juga dari sana!', '🦓 Ciri khasnya: ekornya bergaris-garis hitam.', '👄 Induk nila menyimpan telur di dalam mulutnya sampai menetas.'],
   mujair: ['👨‍🌾 Namanya dari Pak Mujair, orang Blitar yang menemukannya di pantai tahun 1939.', '🧂 Mujair bisa hidup di air tawar, juga di air payau (campuran air laut).', '👄 Ibu mujair melindungi anaknya di dalam mulut. Kalau ada bahaya, anaknya masuk ke mulut ibu!'],
-  bilih: ['🏞️ Bilih asalnya dari Danau Singkarak, Sumatra Barat. Sekitar tahun 2003 dibawa ke Danau Toba.', '🐟 Bilih selalu berenang bergerombol, ratusan ekor sekaligus.', '🍳 Bilih goreng kering jadi lauk kesukaan orang Sumatra.'],
+  bilih: ['🏞️ Bilih asalnya dari Danau Singkarak, Sumatra Barat. Sekitar tahun 2003 dibawa ke Danau Toba.', '🗣️ Di Danau Toba, warga menyebut bilih "ikan pora-pora".', '🐟 Bilih selalu berenang bergerombol, ratusan ekor sekaligus.'],
   porapora: ['⚫ Lihat dua titik hitamnya: satu di bawah sirip punggung, satu di pangkal ekor.', '🐟 Ikan kecil ini suka berenang bergerombol di air yang jernih.', '🐛 Makanannya serangga kecil, lumut, dan biji yang jatuh ke air.'],
   mas: ['🥘 Ikan mas arsik adalah masakan khas Batak, disajikan di acara adat.', '🧔 Ikan mas punya 4 kumis kecil di dekat mulutnya.', '🌏 Aslinya dari daratan Asia dan Eropa. Sekarang dipelihara di seluruh Indonesia.'],
   lele: ['🧔 Lele punya 8 kumis untuk meraba makanan di air yang keruh.', '🌬️ Lele bisa mengambil napas dari udara, jadi tahan hidup di lumpur.', '⚠️ Hati-hati! Sirip dadanya punya duri tajam bernama patil.'],

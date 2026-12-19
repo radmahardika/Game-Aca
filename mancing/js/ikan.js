@@ -300,7 +300,7 @@ export const IKAN = {
   },
   batak: {
     nama: 'Ikan Batak', latin: 'Neolissochilus thienemanni', lokal: 'Ihan Batak',
-    tempat: 'Danau Toba & sungai di sekitarnya', air: 'Tawar (danau dingin)', status: 'dilindungi', panjang: '30–50 cm',
+    tempat: 'Danau Toba & sungai di sekitarnya', air: 'Tawar (danau dingin)', status: 'langka', panjang: '30–50 cm',
     umpan: 'Lumut, buah, serangga air', fakta: 'Ikan khas yang hanya ada di Sumatra Utara. Dulu disajikan pada upacara adat Batak. Sekarang sangat langka — lepaskan kembali!',
     langka: 4, seed: 12,
     top: [[12, 102], [36, 80], [90, 62], [150, 56], [220, 62], [292, 80], [330, 92]],
@@ -487,7 +487,7 @@ Object.assign(IKAN, {
     barbels: [[[16, 108], [10, 116], [8, 122]], [[22, 110], [18, 118]]],
   },
   porapora: {
-    nama: 'Pora-pora', latin: 'Barbodes binotatus', lokal: 'Pora-pora, Wader',
+    nama: 'Wader Bintik', latin: 'Barbodes binotatus', lokal: 'Wader (Jawa)',
     tempat: 'Tepi berbatu & dermaga', air: 'Tawar', status: 'biasa', panjang: '8–15 cm', langka: 1, seed: 34,
     umpan: 'Nasi, cacing kecil', fakta: 'Ikan kecil yang berenang bergerombol. Lihat dua titik hitamnya: di punggung dan di pangkal ekor!',
     top: [[14, 102], [36, 80], [90, 62], [160, 56], [230, 62], [296, 80], [330, 94]],
@@ -509,7 +509,7 @@ Object.assign(IKAN, {
     barbels: [[[20, 106], [14, 112]]],
   },
   bilih: {
-    nama: 'Bilih', latin: 'Mystacoleucus padangensis', lokal: 'Bilih, Ikan Padang', asing: 1,
+    nama: 'Bilih', latin: 'Mystacoleucus padangensis', lokal: 'Bilih, Pora-pora (Toba)', asing: 1,
     tempat: 'Gerombolan di tengah danau', air: 'Tawar', status: 'biasa', panjang: '6–12 cm', langka: 1, seed: 35,
     umpan: 'Pelet kecil, kail mini', fakta: 'Asalnya dari Danau Singkarak, Sumatra Barat. Sekarang ribuan bilih hidup bergerombol di Danau Toba.',
     top: [[12, 102], [36, 86], [90, 72], [170, 68], [250, 74], [310, 88], [334, 96]],
@@ -689,6 +689,6 @@ export const TOBA_CARI = {
   belut:    { bin: 3, zona: '🌾 Lubang lumpur', waktu: '🌙 Malam', umpan: '🪱 Cacing', cuaca: '—', ekstra: 'Tunggu sampai pelampung tenggelam lama, baru tarik.' },
   lobster:  { bin: 3, zona: '🪵 Celah batu', waktu: '🌙 Malam', umpan: '🐟 Potongan ikan', cuaca: '—', ekstra: 'Jalannya mundur — tarik cepat sebelum masuk celah.' },
   jurung:   { bin: 4, zona: '🏞️ Muara sungai', waktu: '🌄 Subuh', umpan: '🌿 Lumut', cuaca: '—', ekstra: 'Matikan mesin & dayung pelan, kalau berisik ia kabur. Tarikan sangat kuat: perlu Senar Kuat.' },
-  batak:    { bin: 5, zona: '🏞️ Muara sungai jernih', waktu: '🌅 Pagi', umpan: '🌿 Lumut', cuaca: '🌦️ Setelah hujan', ekstra: 'Sangat langka & dilindungi: foto, lalu lepaskan.' },
+  batak:    { bin: 5, zona: '🏞️ Muara sungai jernih', waktu: '🌅 Pagi', umpan: '🌿 Lumut', cuaca: '🌦️ Setelah hujan', ekstra: 'Sangat langka: foto, lalu lepaskan.' },
   masemas:  { bin: 6, zona: '🪨 Batu Gantung', waktu: '🌕 Malam purnama', umpan: '🍙 Nasi daun pisang', cuaca: '—', ekstra: 'Terbuka setelah 10 ikan Toba ditemukan & Ayah bercerita dongeng Danau Toba.' },
 };

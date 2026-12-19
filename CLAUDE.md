@@ -376,7 +376,8 @@ dengan tokoh yang sama seperti Pohon Madu. Dibuat dulu sebagai artifact Claude, 
 ## Game kesembilan: Caka dan Kailnya (`mancing/`)
 
 Link (setelah digabung): https://radmahardika.github.io/Game-Aca/mancing/ · versi sendiri `VERSION` di `mancing/js/data.js`
-+ `?v=N` di `mancing/index.html` dan import `?v=N` di `js/main.js`. Game memancing ala Creatures of the Deep (mekanik saja) di
++ `?v=N` di `mancing/index.html` dan **semua** import `?v=N` (main, data, dunia, ikan, suara, gaya.css; naikkan semuanya tiap rilis —
+v44 lupa menaikkan `data.js` sehingga iPad bisa memakai file lama). Game memancing ala Creatures of the Deep (mekanik saja) di
 perairan Indonesia, untuk anak 6 tahun. Mockup lama di `mancing/mockup/` (`adegan.html`, `layar.html`, screenshot `main-*.png`).
 - Pemain **Caka** (rambut runcing, rompi pelampung oranye, kaos biru, celana krem) + **Ayah** (topi jerami pita merah, kumis,
   kemeja hijau zaitun, dayung). Visual **cel-shaded ala Dragon Quest XI** (MeshToon + garis tinta inverted hull), UI jendela biru tua.
@@ -395,6 +396,8 @@ perairan Indonesia, untuk anak 6 tahun. Mockup lama di `mancing/mockup/` (`adega
 - **Musik latar** (v2, `musik(nama)` di `js/suara.js`, lagu buatan sendiri WebAudio, `LAGU`): `danau` (pagi–sore, petikan ala hasapi
   + gendang + gong), `malam` (subuh & malam, lonceng pelan + jangkrik), `duel` (cepat); dipilih tiap frame oleh `pilihMusik()`,
   pindah lagu memudar; ikut tombol 🔊/🔇 di layar judul. `_musik.pakaiCtx` untuk merekam pratinjau WAV dengan OfflineAudioContext.
+- v3: "Pora-pora" diganti **Wader Bintik** (kunci tetap `porapora`; di Toba "pora-pora" = sebutan warga untuk bilih),
+  label Ihan Batak "Dilindungi" → **🌱 Ikan Langka** (status perlindungan hukumnya belum dipastikan; tetap foto & lepas).
 - **Fakta ikan** (v2, `FAKTA` di `js/data.js`, 3 kalimat pendek per ikan, sesuai fakta): kartu tangkapan menampilkan 1 fakta
   bergiliran ("💡 Tahukah kamu?", ganti tiap tangkapan), Buku Ikan menampilkan ketiganya. Fakta Ikan Mas Emas diberi label Dongeng/Fakta.
 - Simpanan `localStorage` kunci `caka-kail-v1`. Tes: `mancing/?lite` (tanpa bayangan) + `CK.debug` (mulai, jam, hari, ke(x,z,ang),
@@ -403,8 +406,6 @@ perairan Indonesia, untuk anak 6 tahun. Mockup lama di `mancing/mockup/` (`adega
 ## Status & yang sedang dibahas
 
 - Rilis terakhir di `main`: **versi 44** = **Caka dan Kailnya versi 2** (musik latar + fakta ikan). Game lain tidak berubah.
-  Belum diputuskan: ganti nama "Pora-pora" (*Barbodes binotatus*) jadi "Wader Bintik" (di Toba "pora-pora" = bilih) dan label
-  Ihan Batak "Dilindungi" → "Langka" (status perlindungan hukumnya belum dipastikan).
 - Versi 43 = **Caka dan Kailnya versi 1** (game kesembilan, `mancing/`, Danau Toba 14 ikan).
 - Versi 42 = Titip Doa: **satu kartu per penitip** (judul "Titipan dari"). Game tidak berubah.
 - Versi 41 = Titip Doa: Pulihkan juga memperbarui titipan yang dikoreksi. Game tidak berubah.
