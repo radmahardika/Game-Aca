@@ -1,5 +1,5 @@
 // Caka dan Kailnya — data permainan (Danau Toba)
-export const VERSION = 1;
+export const VERSION = 2;
 
 // Bagian hari dari jam (0–24)
 export const BAGIAN = {

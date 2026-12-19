@@ -392,6 +392,9 @@ perairan Indonesia, untuk anak 6 tahun. Mockup lama di `mancing/mockup/` (`adega
   14 ikan. **Waktu berjalan sendiri** (1 jam = 30 dtk, ketuk jam = tunggu sampai subuh/pagi/siang/sore/malam). Cuaca pola 3 hari
   (hari%3: 1 cerah, 2 hujan subuh → pagi setelah hujan 🌈, 0 hujan sore). Purnama = malam hari genap. **Senar Kuat** setelah 6 jenis
   (jurung tanpa Senar Kuat → putus). **Dongeng Danau Toba** setelah 10 jenis → umpan nasi daun pisang + Batu Gantung (Ikan Mas Emas).
+- **Musik latar** (v2, `musik(nama)` di `js/suara.js`, lagu buatan sendiri WebAudio, `LAGU`): `danau` (pagi–sore, petikan ala hasapi
+  + gendang + gong), `malam` (subuh & malam, lonceng pelan + jangkrik), `duel` (cepat); dipilih tiap frame oleh `pilihMusik()`,
+  pindah lagu memudar; ikut tombol 🔊/🔇 di layar judul. `_musik.pakaiCtx` untuk merekam pratinjau WAV dengan OfflineAudioContext.
 - Simpanan `localStorage` kunci `caka-kail-v1`. Tes: `mancing/?lite` (tanpa bayangan) + `CK.debug` (mulai, jam, hari, ke(x,z,ang),
   umpan, mesin, lempar, sentak, kartu(k), buku, tas, tunggu, dongeng, dapat([k]), reset), `CK.S`, `CK.G`.
 

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { IKAN, fotoIkan } from './ikan.js?v=1';
 import * as D from './data.js?v=1';
 import { buatDunia } from './dunia.js?v=1';
-import { sfx, mulai as mulaiSuara, setMute, mesin as dengungMesin } from './suara.js?v=1';
+import { sfx, mulai as mulaiSuara, setMute, mesin as dengungMesin, musik } from './suara.js?v=2';
 
 const Q = new URLSearchParams(location.search);
 const LITE = Q.has('lite');
@@ -666,7 +666,13 @@ function aturKamera(dt, segera) {
 
 // ---------- putaran utama ----------
 let last = performance.now(), jamT = 0, simpanT = 0;
+function pilihMusik() {
+  if (G.mode === 'duel') return 'duel';
+  const b = bagian();
+  return b === 'malam' || b === 'subuh' ? 'malam' : 'danau';
+}
 function loop(now) {
+  musik(pilihMusik());
   const dt = Math.min(.05, (now - last) / 1000); last = now; G.t += dt;
   majukanWaktu(dt);
   gerakPerahu(dt);
