@@ -1,4 +1,4 @@
-// Caka dan Kailnya — data permainan (Danau Toba)
+// Caka dan Kailnya — data permainan (Danau Toba, Sungai Musi)
 export const VERSION = 3;
 
 // Bagian hari dari jam (0–24)
@@ -36,11 +36,12 @@ export const UMPAN = [
   { id: 'potongan', ic: '🐟', nama: 'Potongan ikan' },
   { id: 'lumut', ic: '🌿', nama: 'Lumut' },
   { id: 'nasidaun', ic: '🍙', nama: 'Nasi daun pisang', kunci: 'dongeng' },
+  { id: 'udang', ic: '🦐', nama: 'Udang kecil', kunci: 'musi' },
 ];
 export const umpanById = Object.fromEntries(UMPAN.map(u => [u.id, u]));
 
 // Zona di Danau Toba (koordinat dunia 3D). r = jari-jari zona.
-export const ZONA = [
+export const ZONA_TOBA = [
   { id: 'keramba', ic: '🛖', nama: 'Keramba', x: 8, z: -30, r: 10 },
   { id: 'eceng', ic: '🌿', nama: 'Eceng gondok', x: -28, z: -27, r: 9 },
   { id: 'dermaga', ic: '🪵', nama: 'Dermaga batu', x: -19, z: -38, r: 5.5 },
@@ -50,10 +51,25 @@ export const ZONA = [
   { id: 'batu', ic: '🪨', nama: 'Batu Gantung', x: -58, z: -31, r: 7, kunci: 'dongeng' },
   { id: 'tengah', ic: '🌊', nama: 'Tengah danau', x: 0, z: 0, r: 999 },
 ];
+// Zona di Sungai Musi. Sungai mengalir dari barat (x−) ke timur (x+); Ampera di tengah.
+export const ZONA_MUSI = [
+  { id: 'ampera', ic: '🌉', nama: 'Tiang Jembatan Ampera', x: 0, z: -40, r: 11 },
+  { id: 'bkb', ic: '🏯', nama: 'Dermaga Benteng Kuto Besak', x: -18, z: -8, r: 7 },
+  { id: 'rakit', ic: '🏠', nama: 'Rumah rakit & keramba patin', x: 15, z: 4, r: 8 },
+  { id: 'rawa', ic: '🌾', nama: 'Rawa lebak', x: -16, z: 34, r: 8 },
+  { id: 'anak', ic: '🪨', nama: 'Anak sungai berbatu', x: 52, z: -78, r: 10 },
+  { id: 'muaraanak', ic: '🌀', nama: 'Muara anak sungai', x: 25, z: -73, r: 6, kunci: 'kisah' },
+  { id: 'kemaro', ic: '🏮', nama: 'Pulau Kemaro', x: 4, z: 60, r: 15 },
+  { id: 'arus', ic: '〰️', nama: 'Tengah sungai (arus)', x: 0, z: 0, r: 999 },
+];
+export const ZONA_SEMUA = [...ZONA_TOBA, ...ZONA_MUSI];
+// zona & ikan tempat yang sedang dimainkan (berubah lewat pakaiTempat)
+export let ZONA = ZONA_TOBA;
+export let TENGAH = 'tengah';
 export function zonaDi(x, z) {
   let best = null, bd = 1;
-  for (const zn of ZONA) { if (zn.id === 'tengah') continue; const d = Math.hypot(x - zn.x, z - zn.z) / zn.r; if (d < bd) { bd = d; best = zn; } }
-  return best || ZONA.find(z => z.id === 'tengah');
+  for (const zn of ZONA) { if (zn.id === TENGAH) continue; const d = Math.hypot(x - zn.x, z - zn.z) / zn.r; if (d < bd) { bd = d; best = zn; } }
+  return best || ZONA.find(z => z.id === TENGAH);
 }
 
 // Ikan Danau Toba + syarat. bin: 1★ … 5★, 6 = 👑 legenda.
@@ -88,17 +104,67 @@ export const TOBA = [
   { k: 'masemas', bin: 6, zona: ['batu'], waktu: ['malam'], umpan: ['nasidaun'], bulan: 'purnama', kuat: .8, lincah: .5, cm: [90, 110], kg: 1.6, legenda: true, kunci: 'dongeng',
     hint: 'Dalam dongeng, Ikan Mas Emas muncul dekat Batu Gantung pada malam bulan purnama. Umpannya nasi dibungkus daun pisang.' },
 ];
-export const tobaByK = Object.fromEntries(TOBA.map(f => [f.k, f]));
+
+// Ikan Sungai Musi. Belida dilindungi (KKP 2021) → foto & lepas. Tapah Raksasa = kisah nelayan tua (bukan dongeng resmi).
+const SEMUA_WAKTU = ['subuh', 'pagi', 'siang', 'sore', 'malam'];
+export const MUSI = [
+  { k: 'seluang', bin: 1, zona: ['arus'], waktu: ['pagi', 'siang', 'sore'], umpan: ['nasi'], kuat: .2, lincah: .5, cm: [7, 12], kg: .9, rombongan: 3,
+    hint: 'Seluang berenang bergerombol di tengah sungai waktu terang. Pakai butiran nasi!' },
+  { k: 'patin', bin: 1, zona: ['rakit'], waktu: SEMUA_WAKTU, umpan: ['pelet'], kuat: .45, lincah: .3, cm: [30, 60], kg: 1.4,
+    hint: 'Patin dipelihara di keramba dekat rumah rakit. Ia suka pelet, kapan saja.' },
+  { k: 'lampam', bin: 1, zona: ['anak'], waktu: ['pagi', 'siang', 'sore'], umpan: ['lumut'], kuat: .35, lincah: .45, cm: [15, 28], kg: 1.3,
+    hint: 'Lampam bersirip merah tinggal di anak sungai berbatu. Ia suka lumut, waktu terang.' },
+  { k: 'tembakang', bin: 1, zona: ['rawa'], waktu: SEMUA_WAKTU, umpan: ['roti'], kuat: .3, lincah: .35, cm: [12, 25], kg: 1.2,
+    hint: 'Tembakang si bibir tebal tinggal di rawa lebak yang tenang. Remahan roti kesukaannya.' },
+  { k: 'baung', bin: 2, zona: ['bkb'], waktu: ['malam'], umpan: ['udang'], kuat: .5, lincah: .4, cm: [25, 50], kg: 1.2,
+    hint: 'Baung berkumis panjang keluar malam hari di dekat dermaga Benteng Kuto Besak. Beri udang kecil.' },
+  { k: 'lais', bin: 2, zona: ['kemaro'], waktu: ['sore', 'malam'], umpan: ['cacing'], kuat: .3, lincah: .55, cm: [12, 25], kg: .9,
+    hint: 'Lais si ikan bening berenang di sekitar Pulau Kemaro waktu sore dan malam. Pakai cacing.' },
+  { k: 'jelawat', bin: 2, zona: ['kemaro'], waktu: ['pagi'], umpan: ['jagung'], kuat: .5, lincah: .45, cm: [30, 55], kg: 1.3,
+    hint: 'Jelawat suka biji dan buah yang jatuh ke air. Cari di tepi Pulau Kemaro waktu pagi, umpannya jagung.' },
+  { k: 'toman', bin: 3, zona: ['rawa'], waktu: ['pagi'], umpan: ['katak'], kuat: .75, lincah: .55, cm: [50, 100], kg: 1.6,
+    hint: 'Toman, gabus raksasa, berburu di rawa lebak waktu pagi. Ia menyergap katak tiruan. Kuat sekali!' },
+  { k: 'udanggalah', bin: 3, zona: ['ampera'], waktu: ['malam'], umpan: ['cacing'], kuat: .4, lincah: .7, cm: [15, 30], kg: 1.2, khusus: 'udang',
+    hint: 'Udang galah bercapit biru keluar malam hari di dekat tiang Jembatan Ampera. Pakai cacing.' },
+  { k: 'betutu', bin: 3, zona: ['rakit'], waktu: ['malam'], umpan: ['udang'], mesin: 'mati', kuat: .45, lincah: .25, cm: [20, 40], kg: 1.3,
+    hint: 'Betutu diam di bawah rumah rakit menunggu mangsa, malam hari. Ia suka udang kecil, dan takut suara mesin.' },
+  { k: 'botia', bin: 4, zona: ['anak'], waktu: ['pagi'], umpan: ['cacing'], cuaca: 'setelah', kuat: .4, lincah: .7, cm: [12, 25], kg: 1.2,
+    hint: 'Botia belang oranye keluar di anak sungai yang jernih, pagi hari SETELAH HUJAN. Pakai cacing.' },
+  { k: 'belida', bin: 5, zona: ['ampera'], waktu: ['subuh'], umpan: ['udang'], mesin: 'mati', kuat: .7, lincah: .5, cm: [50, 90], kg: 1.4, lindung: 'hukum',
+    hint: 'Belida berenang pelan di dekat tiang Ampera waktu subuh. Ia suka udang kecil dan takut suara mesin.' },
+  { k: 'tapah', bin: 6, zona: ['muaraanak'], waktu: ['malam'], umpan: ['potongan'], cuaca: 'setelah', senar: true, kuat: .95, lincah: .55, cm: [120, 160], kg: 1.7, legenda: true, kunci: 'kisah',
+    hint: 'Kata nelayan tua, Tapah Raksasa muncul di muara anak sungai pada malam setelah hujan. Umpannya potongan ikan. Perlu Senar Kuat!' },
+];
+export const tobaByK = Object.fromEntries([...TOBA, ...MUSI].map(f => [f.k, f]));
+export let IKANL = TOBA;
+
+// Tempat memancing (Peta Perjalanan). Tiap tempat terbuka setelah kenal `syarat.n` ikan di tempat sebelumnya.
+export const TEMPAT = [
+  { id: 'toba', ic: '🏞️', nama: 'Danau Toba', daerah: 'Sumatra Utara', ikan: TOBA, zona: ZONA_TOBA, tengah: 'tengah', legenda: 'masemas',
+    mulai: { x: -12, z: -14 }, ket: 'Danau gunung api terbesar di dunia, airnya biru jernih. Di tengahnya ada Pulau Samosir.' },
+  { id: 'musi', ic: '🌉', nama: 'Sungai Musi', daerah: 'Palembang, Sumatra Selatan', ikan: MUSI, zona: ZONA_MUSI, tengah: 'arus', legenda: 'tapah',
+    syarat: { dari: 'toba', n: 8 }, mulai: { x: 0, z: 16 }, ket: 'Sungai besar berair cokelat dengan Jembatan Ampera yang merah, rumah rakit terapung, dan perahu ketek. Arusnya mendorong perahu!' },
+  { id: 'solo', ic: '🛶', nama: 'Bengawan Solo', daerah: 'Jawa Tengah & Jawa Timur', segera: true, syarat: { dari: 'musi', n: 8 } },
+  { id: 'brantas', ic: '⛰️', nama: 'Sungai Brantas', daerah: 'Jawa Timur', segera: true, syarat: { dari: 'solo', n: 8 } },
+];
+export const tempatById = Object.fromEntries(TEMPAT.map(t => [t.id, t]));
+export let TEMPAT_KINI = 'toba';
+export function pakaiTempat(id) {
+  const t = tempatById[id] || TEMPAT[0];
+  TEMPAT_KINI = t.id; ZONA = t.zona; IKANL = t.ikan; TENGAH = t.tengah;
+  return t;
+}
 export const BIN = ['', '★', '★★', '★★★', '★★★★', '★★★★★', '👑'];
 export const BIN_NAMA = ['', 'Umum', 'Mudah', 'Perlu trik', 'Langka', 'Sangat langka', 'Legenda'];
 export const BIN_WARNA = ['', '#e6f4e0', '#e6f4e0', '#fff1c8', '#ffe0c8', '#ffd8e0', '#ffe9a0'];
 export const SENAR_KUAT_SETELAH = 6;   // jenis ikan
-export const DONGENG_SETELAH = 10;     // jenis ikan
+export const DONGENG_SETELAH = 10;     // jenis ikan Toba
+export const KISAH_SETELAH = 8;        // jenis ikan Musi → kisah nelayan tua (Tapah Raksasa)
 
 // Cek syarat satu ikan terhadap keadaan sekarang → daftar syarat {ic, label, nilai, ok}
 export function syarat(f, st) {
   const L = [];
-  const zn = ZONA.find(z => z.id === f.zona[0]);
+  const zn = ZONA_SEMUA.find(z => z.id === f.zona[0]);
   L.push({ ic: '📍', label: 'Tempat', nilai: `${zn.ic} ${zn.nama}`, ok: f.zona.includes(st.zona) });
   const semua = f.waktu.length >= 5;
   L.push({ ic: '🕐', label: 'Waktu', nilai: semua ? '🕐 Kapan saja' : f.waktu.map(w => `${BAGIAN[w].ic} ${BAGIAN[w].nama}`).join(' / '), ok: f.waktu.includes(st.bagian) });
@@ -127,4 +193,18 @@ export const FAKTA = {
   jurung: ['🪨 Bibirnya tebal untuk mengikis lumut di batu.', '💧 Jurung suka sungai yang airnya dingin, jernih, dan mengalir deras.', '🙏 Di Kuningan, Jawa Barat, ikan ini disebut "ikan dewa" dan tidak boleh ditangkap.'],
   batak: ['🏞️ Ihan Batak hanya ada di Danau Toba dan sungai di sekitarnya. Tidak ada di tempat lain di dunia!', '🎎 Dulu ihan disajikan dalam upacara adat Batak sebagai tanda doa dan berkah.', '🌱 Sekarang ihan sangat langka. Kalau menemukannya, lepaskan supaya tetap ada.'],
   masemas: ['📖 Dongeng: pemuda bernama Toba memancing ikan mas emas yang berubah menjadi seorang putri.', '🏝️ Dongeng: Pulau Samosir di tengah danau dinamai dari Samosir, anak dalam dongeng itu.', '🌋 Fakta: Danau Toba terbentuk dari letusan gunung api raksasa sekitar 74.000 tahun lalu. Ini danau gunung api terbesar di dunia!'],
+  // ---- Sungai Musi ----
+  seluang: ['🤏 Seluang ikan kecil, panjangnya hanya sekitar satu jari.', '➖ Lihat garis hitam memanjang di badannya yang perak.', '🍽️ Di Palembang, seluang digoreng garing jadi lauk yang renyah.'],
+  patin: ['🧔 Patin punya kumis seperti lele, tapi badannya lebih ramping dan tidak bersisik.', '🍲 Pindang patin adalah masakan khas Palembang yang asam pedas segar.', '🍌 Patin suka buah yang jatuh ke sungai.'],
+  lampam: ['🔴 Siripnya merah menyala, ujung sirip punggung dan ekornya bergaris hitam.', '✨ Sisiknya berkilau seperti kertas timah. Dalam bahasa Inggris namanya "tinfoil barb".', '🌿 Lampam makan tumbuhan air, biji, dan serangga kecil.'],
+  tembakang: ['💋 Bibirnya tebal, seperti sedang mencium. Orang menyebutnya ikan pencium.', '🪨 Bibir itu dipakai untuk mengikis lumut di batu dan kayu.', '🌾 Tembakang suka air rawa yang tenang.'],
+  baung: ['🧔 Baung punya 8 kumis. Kumis di bagian atas panjang sekali.', '🌙 Baung mencari makan di dasar sungai waktu malam.', '⚠️ Hati-hati! Sirip punggung dan sirip dadanya berduri tajam.'],
+  lais: ['🔍 Badannya bening, tulangnya bisa kelihatan dari luar!', '🧔 Lais masih keluarga lele. Ia punya dua kumis panjang.', '🔥 Lais sering diasap sampai kering. Namanya ikan salai.'],
+  jelawat: ['🍎 Jelawat suka makan buah dan biji yang jatuh dari pohon di tepi sungai.', '🌊 Waktu air sungai naik, jelawat masuk ke hutan rawa mencari makanan.', '🔴 Siripnya kemerahan dan ada garis gelap di badannya.'],
+  toman: ['💪 Toman adalah keluarga gabus yang paling besar. Bisa lebih dari 1 meter!', '👪 Anak toman bergaris merah oranye. Induknya galak menjaga anak-anaknya.', '🌬️ Seperti gabus, toman naik ke permukaan untuk menghirup udara.'],
+  udanggalah: ['🦐 Udang galah bukan ikan, tapi udang. Ia udang air tawar paling besar di Indonesia.', '🔵 Capit udang galah jantan berwarna biru dan bisa lebih panjang dari badannya!', '🌊 Udang galah bertelur di dekat muara. Setelah besar, anaknya kembali ke sungai.'],
+  betutu: ['😴 Betutu suka diam di dasar sungai, menunggu mangsa lewat. Ia dijuluki ikan malas.', '🪨 Badannya belang seperti batu, jadi sulit dilihat ikan lain.', '💰 Betutu termasuk ikan air tawar yang mahal harganya.'],
+  botia: ['🏞️ Botia asli sungai di Sumatra dan Kalimantan. Ia terkenal sebagai ikan hias di seluruh dunia.', '🗡️ Botia punya duri kecil di bawah matanya untuk melindungi diri.', '😴 Botia kadang berbaring miring seperti tidur. Itu biasa, ia baik-baik saja!'],
+  belida: ['🍥 Dulu belida adalah bahan asli pempek Palembang.', '🛡️ Sekarang belida langka dan dilindungi. Pempek dibuat dari ikan lain, misalnya tenggiri.', '〰️ Sirip bawahnya panjang sampai ke ekor. Ia bisa berenang maju dan mundur!'],
+  tapah: ['📖 Kisah nelayan: Tapah tua yang besar sekali menjaga muara anak sungai di malam hari.', '📏 Fakta: tapah adalah lele sungai raksasa. Panjangnya bisa sampai 1,5 meter!', '🦷 Fakta: mulutnya lebar dan penuh gigi kecil. Ia berburu ikan lain di malam hari.'],
 };

@@ -692,3 +692,21 @@ export const TOBA_CARI = {
   batak:    { bin: 5, zona: '🏞️ Muara sungai jernih', waktu: '🌅 Pagi', umpan: '🌿 Lumut', cuaca: '🌦️ Setelah hujan', ekstra: 'Sangat langka: foto, lalu lepaskan.' },
   masemas:  { bin: 6, zona: '🪨 Batu Gantung', waktu: '🌕 Malam purnama', umpan: '🍙 Nasi daun pisang', cuaca: '—', ekstra: 'Terbuka setelah 10 ikan Toba ditemukan & Ayah bercerita dongeng Danau Toba.' },
 };
+
+// ---- Sungai Musi (gambar dari pengguna) ----
+const IKAN_MUSI = {
+  seluang: { nama: 'Seluang', latin: 'Rasbora argyrotaenia', lokal: 'Seluang (Palembang), Wader', tempat: 'Tengah Sungai Musi', air: 'Tawar', status: 'biasa', panjang: '7–12 cm', fakta: '' },
+  patin: { nama: 'Patin', latin: 'Pangasius sp.', lokal: 'Patin', tempat: 'Keramba rumah rakit', air: 'Tawar', status: 'biasa', panjang: '30–60 cm', fakta: '' },
+  lampam: { nama: 'Lampam', latin: 'Barbonymus schwanenfeldii', lokal: 'Lampam, Kepiat', tempat: 'Anak sungai berbatu', air: 'Tawar', status: 'biasa', panjang: '15–30 cm', fakta: '' },
+  tembakang: { nama: 'Tembakang', latin: 'Helostoma temminckii', lokal: 'Tembakang, Ikan Pencium', tempat: 'Rawa lebak', air: 'Tawar', status: 'biasa', panjang: '12–25 cm', fakta: '' },
+  baung: { nama: 'Baung', latin: 'Hemibagrus nemurus', lokal: 'Baung', tempat: 'Dermaga Benteng Kuto Besak', air: 'Tawar', status: 'biasa', panjang: '25–50 cm', fakta: '' },
+  lais: { nama: 'Lais', latin: 'Kryptopterus sp.', lokal: 'Lais, Ikan Kaca', tempat: 'Sekitar Pulau Kemaro', air: 'Tawar', status: 'biasa', panjang: '12–25 cm', fakta: '' },
+  jelawat: { nama: 'Jelawat', latin: 'Leptobarbus hoevenii', lokal: 'Jelawat', tempat: 'Tepi Pulau Kemaro', air: 'Tawar', status: 'biasa', panjang: '30–60 cm', fakta: '' },
+  toman: { nama: 'Toman', latin: 'Channa micropeltes', lokal: 'Toman, Gabus Raksasa', tempat: 'Rawa lebak', air: 'Tawar', status: 'biasa', panjang: '50–100 cm', fakta: '' },
+  udanggalah: { nama: 'Udang Galah', latin: 'Macrobrachium rosenbergii', lokal: 'Udang galah', tempat: 'Tiang Jembatan Ampera, malam', air: 'Tawar & payau', status: 'biasa', panjang: '15–30 cm', fakta: '' },
+  betutu: { nama: 'Betutu', latin: 'Oxyeleotris marmorata', lokal: 'Betutu, Ikan Malas', tempat: 'Bawah rumah rakit', air: 'Tawar', status: 'biasa', panjang: '20–40 cm', fakta: '' },
+  botia: { nama: 'Botia', latin: 'Chromobotia macracanthus', lokal: 'Botia, Ikan Macan', tempat: 'Anak sungai jernih', air: 'Tawar', status: 'biasa', panjang: '12–25 cm', fakta: '' },
+  belida: { nama: 'Belida', latin: 'Chitala lopis', lokal: 'Belido (Palembang)', tempat: 'Tiang Jembatan Ampera, subuh', air: 'Tawar', status: 'dilindungi', panjang: '50–90 cm', fakta: '' },
+  tapah: { nama: 'Tapah Raksasa', latin: 'Wallago leerii', lokal: 'Tapah', tempat: 'Muara anak sungai, malam', air: 'Tawar', status: 'legenda', panjang: '120–160 cm', fakta: '' },
+};
+for (const [k, v] of Object.entries(IKAN_MUSI)) { IKAN[k] = { ...(IKAN[k] || {}), ...v }; PNG.add(k); }

@@ -400,13 +400,26 @@ perairan Indonesia, untuk anak 6 tahun. Mockup lama di `mancing/mockup/` (`adega
   label Ihan Batak "Dilindungi" → **🌱 Ikan Langka** (status perlindungan hukumnya belum dipastikan; tetap foto & lepas).
 - **Fakta ikan** (v2, `FAKTA` di `js/data.js`, 3 kalimat pendek per ikan, sesuai fakta): kartu tangkapan menampilkan 1 fakta
   bergiliran ("💡 Tahukah kamu?", ganti tiap tangkapan), Buku Ikan menampilkan ketiganya. Fakta Ikan Mas Emas diberi label Dongeng/Fakta.
-- **Rencana disetujui (pratinjau-v46, mockup `mancing/mockup/musi.html` + `musi-*.png`):** tombol 🗺️ **Peta Perjalanan**, urutan
+- **Sungai Musi + Peta Perjalanan (dibuat di `pratinjau-v46`, belum digabung):** data tempat `D.TEMPAT` (toba, musi, solo & brantas
+  `segera`), `D.pakaiTempat(id)` mengganti `D.ZONA` / `D.IKANL` / `D.TENGAH` (zona tengah: `tengah` / `arus`); `buatDunia(renderer, tempat)`
+  membangun dunia per tempat (`musiDarat`, `musiBenda`; pindah tempat = buang scene lama `W.buang()` lalu bangun baru, `pindahTempat` di main);
+  `W.rintang`, `W.batas`. Simpanan: `S.tempat`, `S.pos[tempat]`, `S.datang`, `S.kabar`, `S.kisah`, `S.tamatMusi`, `S.arusTahu`; `S.tangkap`
+  tetap satu (kunci ikan unik). Kunci `buka(k)`: dongeng / kisah / musi. Dunia Musi: sungai mengalir ke z+ (hilir), kamera menghadap hulu
+  dan sedikit lebih mendatar supaya Jembatan Ampera (menara merah + kabel + lampu malam) terlihat; Benteng Kuto Besak + dermaga (tepi kiri),
+  rumah rakit + keramba patin (tepi kanan), rawa lebak, anak sungai berbatu berair jernih (celah tepi kanan z≈−78), pohon tumbang di muara
+  anak sungai, Pulau Kemaro (pagoda 9 tingkat), kota rumah limas & palem, perahu ketek lewat. Arus (`ARUS` per zona) mendorong perahu;
+  air cokelat → titik ikan berupa **kecipak** (bayangan disembunyikan). Umpan baru 🦐 udang kecil (`kunci: 'musi'`). Ikan Musi (`D.MUSI`) &
+  syaratnya ada di `data.js`, identitas di akhir `ikan.js` (`IKAN_MUSI`), gambar `img/ikan/<k>.png` dipotong dari lembar pengguna.
+  Belida `lindung: 'hukum'` → label 🛡️ Dilindungi. **Kisah nelayan tua** (`kisahNelayan`) setelah kenal 8 ikan Musi (`D.KISAH_SETELAH`) →
+  zona muara anak sungai + Tapah Raksasa (malam setelah hujan, potongan ikan, Senar Kuat). Buku Ikan bertab per tempat. Pemain lama yang
+  sudah kenal ≥8 ikan Toba mendapat kabar "Sungai Musi terbuka!" saat mulai. Debug: `CK.debug.peta()`, `tempat(id)`, `kisah()`, `T()`.
+- **Rencana disetujui (mockup `mancing/mockup/musi.html` + `musi-*.png`):** tombol 🗺️ **Peta Perjalanan**, urutan
   **Toba → Sungai Musi → Bengawan Solo → Brantas**, tiap tempat terbuka setelah kenal **8 ikan** di tempat sebelumnya; Buku Ikan per tempat.
   **Musi** (Palembang, air cokelat, arus mendorong perahu, cari kecipak, umpan baru udang kecil): zona tiang Jembatan Ampera, dermaga
   Benteng Kuto Besak, rumah rakit & keramba patin, tengah sungai (arus), rawa lebak, anak sungai berbatu jernih, muara anak sungai,
   Pulau Kemaro. 13 ikan: seluang (×3), patin, lampam, tembakang ★; baung, lais, jelawat ★★; toman, udang galah, betutu ★★★; botia ★★★★;
   **belida ★★★★★ = 🛡️ Dilindungi** (foto & lepas); legenda **Tapah Raksasa** = kisah nelayan tua (bukan dongeng resmi). Prompt gambar
-  gabungan: `mancing/PROMPT-MUSI.txt` (juga di `PROMPT-ASET.md`), menunggu gambar dari pengguna.
+  gabungan: `mancing/PROMPT-MUSI.txt` (juga di `PROMPT-ASET.md`); gambar sudah diterima & dipasang.
   **Bengawan Solo**: tawes, wader pari (×3), keting, sapu-sapu 🌍 (invasif: tidak dilepas, lencana 🛡️ Penjaga Sungai) ★; jendil, baung,
   sili, bloso ★★; hampala, udang galah ★★★; jambal ★★★★; legenda Jambal Raksasa. Zona Waduk Gajah Mungkur, tepian Solo, getek,
   sawah, danau tapal kuda, muara Gresik (buaya berjemur → menjauh). Adegan dongeng Joko Tingkir & 40 buaya (pesan memaafkan, buaya

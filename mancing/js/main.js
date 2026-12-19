@@ -1,4 +1,4 @@
-// Caka dan Kailnya — permainan memancing di Danau Toba
+// Caka dan Kailnya — permainan memancing di perairan Indonesia (Danau Toba, Sungai Musi)
 import * as THREE from 'three';
 import { IKAN, fotoIkan } from './ikan.js?v=3';
 import * as D from './data.js?v=3';
@@ -11,7 +11,7 @@ const KUNCI = 'caka-kail-v1';
 const AYAH_IMG = 'img/tokoh/ayah-wajah.png';
 
 // ---------- simpanan ----------
-const BARU = () => ({ hari: 1, jam: 6.2, tangkap: {}, lepas: 0, senar: false, dongeng: false, umpan: 'pelet', mesin: true, intro: false, zonaKenal: {}, muted: false, x: -12, z: -14, tamat: false });
+const BARU = () => ({ hari: 1, jam: 6.2, tangkap: {}, lepas: 0, senar: false, dongeng: false, umpan: 'pelet', mesin: true, intro: false, zonaKenal: {}, muted: false, x: -12, z: -14, tamat: false, tempat: 'toba', pos: {}, kisah: false, tamatMusi: false, datang: {} });
 let S;
 try { S = Object.assign(BARU(), JSON.parse(localStorage.getItem(KUNCI) || 'null') || {}); } catch (e) { S = BARU(); }
 const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(S)); } catch (e) { } };
@@ -24,10 +24,12 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = !LITE;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.prepend(renderer.domElement);
-const W = buatDunia(renderer);
-const { scene, cam, boat } = W;
+let T = D.pakaiTempat(S.tempat);
+let W = buatDunia(renderer, T.id);
+let { scene, cam, boat } = W;
 
 function ukur() {
+  if (!cam) return;
   renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
   document.documentElement.style.setProperty('--s', Math.min(innerWidth / 1180, innerHeight / 820, 1.25).toFixed(3));
 }
@@ -40,7 +42,14 @@ const G = {
   joy: { on: false, id: null, x0: 0, y0: 0, x: 0, y: 0 },
   tahan: false, ff: null, pesan: [], pesanT: 0, jedaHint: 0, zonaKini: null,
 };
-const jenisDitangkap = () => Object.keys(S.tangkap).filter(k => k !== 'masemas').length;
+const LEGENDA = new Set(D.TEMPAT.filter(t => t.legenda).map(t => t.legenda));
+const jenisDitangkap = () => Object.keys(S.tangkap).filter(k => !LEGENDA.has(k)).length;
+// ikan yang sudah dikenal di satu tempat (legenda tidak dihitung)
+const kenal = (id) => (D.tempatById[id].ikan || []).filter(f => S.tangkap[f.k] && !f.legenda).length;
+const kenalSemua = (id) => (D.tempatById[id].ikan || []).filter(f => S.tangkap[f.k]).length;
+const tempatBuka = (id) => { const t = D.tempatById[id]; return !!t && !t.segera && (!t.syarat || kenal(t.syarat.dari) >= t.syarat.n); };
+// kunci: dongeng (Toba) · kisah (Musi) · musi (umpan udang)
+const buka = (k) => !k || (k === 'dongeng' ? S.dongeng : k === 'kisah' ? S.kisah : k === 'musi' ? tempatBuka('musi') : true);
 const bagian = () => D.bagianDari(S.jam);
 function keadaan(x, z) {
   const cu = D.cuaca(S.hari, S.jam);
@@ -52,8 +61,9 @@ const hh = (h) => { const j = Math.floor(h), m = Math.floor((h - j) * 60 / 10) *
 const hud = document.getElementById('hud');
 hud.innerHTML = `
 <div id="zonaL"></div>
-<div class="pill win k" id="jam"><div class="ic" id="jamIc">☀️</div><div><b>Danau Toba <span class="cuaca" id="cuacaIc"></span></b><small id="jamTx">06.00 · Pagi</small><div class="jam" id="jamBar"><span></span><span></span><span></span><span></span></div><small id="zonaTx">📍</small></div></div>
+<div class="pill win k" id="jam"><div class="ic" id="jamIc">☀️</div><div><b><span id="tempatNm">${T.nama}</span> <span class="cuaca" id="cuacaIc"></span></b><small id="jamTx">06.00 · Pagi</small><div class="jam" id="jamBar"><span></span><span></span><span></span><span></span></div><small id="zonaTx">📍</small></div></div>
 <div class="kanan">
+  <div class="rbtn win k" id="bPeta">🗺️<i>Peta</i></div>
   <div class="rbtn win k" id="bMesin">🔊<i>Mesin</i></div>
   <div class="rbtn win k" id="bTas">🎒<i>Tas</i></div>
   <div class="rbtn win k" id="bBuku">📖<em id="jumlah">0/14</em><i>Buku Ikan</i></div>
@@ -74,17 +84,19 @@ const $ = (id) => document.getElementById(id);
 const tap = (el, fn) => el.addEventListener('pointerdown', (e) => { e.stopPropagation(); mulaiSuara(); fn(e); });
 
 // zona: label melayang
-const zonaEl = {};
-for (const zn of D.ZONA) {
-  const d = document.createElement('div'); d.className = 'zone win'; $('zonaL').appendChild(d); zonaEl[zn.id] = d;
+let zonaEl = {};
+function buatLabelZona() {
+  $('zonaL').innerHTML = ''; zonaEl = {};
+  for (const zn of D.ZONA) { const d = document.createElement('div'); d.className = 'zone win'; $('zonaL').appendChild(d); zonaEl[zn.id] = d; }
 }
-const POS_LABEL = { tengah: [14, 2, 6] };
+buatLabelZona();
+const POS_LABEL = { tengah: [14, 2, 6], arus: [-6, 2, 22], ampera: [0, 7, -38], bkb: [-26, 4, -8], rakit: [20, 5, 2], kemaro: [4, 3, 68], anak: [56, 3, -78], muaraanak: [28, 3, -72], rawa: [-18, 3, 36] };
 function isiZona() {
   for (const zn of D.ZONA) {
-    const ikan = D.TOBA.filter(f => f.zona.includes(zn.id) && (!f.kunci || S.dongeng));
+    const ikan = D.IKANL.filter(f => f.zona.includes(zn.id) && buka(f.kunci));
     const chip = ikan.map(f => S.tangkap[f.k] ? '<span class="ok">🐟</span>' : `<span class="${f.bin >= 4 ? 'r' : ''}">?</span>`).join('');
     zonaEl[zn.id].innerHTML = `${zn.ic} ${zn.nama}<span class="q">${chip}</span>`;
-    zonaEl[zn.id].dataset.kunci = zn.kunci && !S.dongeng ? 1 : '';
+    zonaEl[zn.id].dataset.kunci = !buka(zn.kunci) ? 1 : '';
   }
 }
 const _v = new THREE.Vector3();
@@ -137,9 +149,11 @@ function aturTombol() {
   $('bUmpan').innerHTML = `${D.umpanById[S.umpan].ic}<i>${D.umpanById[S.umpan].nama}</i>`;
   $('bMesin').innerHTML = S.mesin ? '🔊<i>Mesin</i>' : '🛶<i>Dayung</i>';
   $('bMesin').classList.toggle('mati', !S.mesin);
-  $('jumlah').textContent = `${Object.keys(S.tangkap).length}/14`;
+  $('jumlah').textContent = `${kenalSemua(T.id)}/${T.ikan.length}`;
+  $('tempatNm').textContent = T.nama;
   const main = m !== 'judul';
-  for (const id of ['jam', 'bMesin', 'bTas', 'bBuku']) $(id).classList.toggle('sembunyi', !main);
+  $('bPeta').classList.toggle('baru', main && D.TEMPAT.some(t => tempatBuka(t.id) && !S.datang[t.id] && t.id !== 'toba'));
+  for (const id of ['jam', 'bPeta', 'bMesin', 'bTas', 'bBuku']) $(id).classList.toggle('sembunyi', !main);
   $('petStik').classList.toggle('sembunyi', !(m === 'jelajah' && !G.pernahGerak));
 }
 tap($('bAksi'), () => {
@@ -158,6 +172,7 @@ tap($('bMesin'), () => {
 });
 tap($('bTas'), () => { if (G.mode === 'jelajah' || G.mode === 'tunggu') bukaTas(); });
 tap($('bUmpan'), () => bukaTas());
+tap($('bPeta'), () => { if (G.mode === 'jelajah' || G.mode === 'tunggu') bukaPeta(); });
 tap($('bBuku'), () => { if (!['duel', 'gigit'].includes(G.mode)) bukaBuku(); });
 tap($('jam'), () => { if (G.mode === 'jelajah') bukaTunggu(); });
 
@@ -185,7 +200,8 @@ addEventListener('keydown', (e) => { tombol[e.key] = true; if (e.key === ' ') { 
 addEventListener('keyup', (e) => { tombol[e.key] = false; if (e.key === ' ') G.tahan = false; });
 
 // ---------- gerak perahu ----------
-const RINTANG = [{ x: 9, z: -30.5, r: 6.5 }, { x: -22, z: -41, r: 2.6 }];
+// arus Sungai Musi: mendorong perahu ke hilir (z+); tenang di rawa, anak sungai & dekat rumah rakit
+const ARUS = { arus: 1.8, ampera: 1.4, kemaro: 1, bkb: .6 };
 function gerakPerahu(dt) {
   const K = G.kapal;
   let jx = G.joy.x, jy = G.joy.y;
@@ -203,12 +219,19 @@ function gerakPerahu(dt) {
     K.ang += d * Math.min(1, dt * 3);
   }
   let nx = K.x + K.vx * dt, nz = K.z + K.vz * dt;
+  if (T.id === 'musi' && aktif) {
+    const a = ARUS[D.zonaDi(K.x, K.z).id] || 0;
+    nz += a * dt;
+    if (a && !S.arusTahu && G.pernahGerak) { S.arusTahu = 1; ayah('Rasakan, Caka! Arus sungai mendorong perahu kita ke hilir. Kalau mau melawan arus, nyalakan mesin.'); }
+    if (a > 1) { G.arusT = (G.arusT || 0) - dt; if (G.arusT < 0) { G.arusT = .5; W.riakSekali(new THREE.Vector3(K.x + (Math.random() - .5) * 8, 0, K.z - 3 - Math.random() * 6), .5); } }
+  }
   for (const l of W.LAND) {
     const rx = l.rx + 3, rz = l.rz + 3, ex = (nx - l.x) / rx, ez = (nz - l.z) / rz, d = Math.hypot(ex, ez);
     if (d < 1) { nx = l.x + ex / d * rx; nz = l.z + ez / d * rz; }
   }
-  for (const r of RINTANG) { const dx = nx - r.x, dz = nz - r.z, d = Math.hypot(dx, dz); if (d < r.r) { nx = r.x + dx / d * r.r; nz = r.z + dz / d * r.r; } }
-  K.x = THREE.MathUtils.clamp(nx, -95, 100); K.z = THREE.MathUtils.clamp(nz, -78, 46);
+  for (const r of W.rintang) { const dx = nx - r.x, dz = nz - r.z, d = Math.hypot(dx, dz); if (d < r.r) { nx = r.x + dx / d * r.r; nz = r.z + dz / d * r.r; } }
+  const [bx0, bx1, bz0, bz1] = W.batas;
+  K.x = THREE.MathUtils.clamp(nx, bx0, bx1); K.z = THREE.MathUtils.clamp(nz, bz0, bz1);
   boat.position.set(K.x, Math.sin(G.t * 1.7) * .06, K.z);
   boat.rotation.set(Math.sin(G.t * 1.3) * .025, K.ang, Math.sin(G.t * 1.1) * .03 - Math.min(laju, 10) * .004);
   // mesin & dayung
@@ -230,10 +253,18 @@ const SAPA_ZONA = {
   sawah: 'Pinggir sawah. Airnya keruh, tempat ikan berkumis dan belut.',
   batu: 'Itu Batu Gantung! Lihat batu yang menggantung di tebing itu.',
   tengah: 'Tengah danau. Airnya dalam dan luas sekali.',
+  ampera: 'Itu Jembatan Ampera, lambang kota Palembang! Ikan dan udang suka berkumpul di dekat tiangnya.',
+  bkb: 'Ini dermaga Benteng Kuto Besak, benteng tua Kesultanan Palembang. Malam hari ramai ikan berkumis.',
+  rakit: 'Rumah rakit! Rumahnya terapung di atas kayu. Di bawahnya ada keramba ikan patin.',
+  rawa: 'Rawa lebak: airnya tenang, banyak rumput dan teratai. Ikan pemburu suka bersembunyi di sini.',
+  anak: 'Anak sungai berbatu. Lihat, airnya jernih! Ikan-ikan cantik suka tinggal di sini.',
+  muaraanak: 'Muara anak sungai, tempat pohon tua tumbang. Kata nelayan tua, Tapah Raksasa tinggal di sini…',
+  kemaro: 'Pulau Kemaro! Ada pagoda merah sembilan tingkat. Ikan suka berenang di sekeliling pulau.',
+  arus: 'Tengah Sungai Musi. Airnya cokelat dan arusnya deras!',
 };
 function masukZona(zn) {
   $('zonaTx').textContent = `📍 ${zn.nama}`;
-  if (zn.kunci && !S.dongeng) return;
+  if (!buka(zn.kunci)) return;
   if (!S.zonaKenal[zn.id]) { S.zonaKenal[zn.id] = 1; ayah(SAPA_ZONA[zn.id]); simpan(); }
 }
 
@@ -251,18 +282,18 @@ function lempar() {
   sfx.lempar(); aturTombol();
 }
 function pilihIkan(st, riak) {
-  const boleh = f => !f.kunci || S.dongeng;
-  const cocok = D.TOBA.filter(f => boleh(f) && D.syarat(f, st).every(s => s.ok || s.label === 'Senar'));
+  const boleh = f => buka(f.kunci);
+  const cocok = D.IKANL.filter(f => boleh(f) && D.syarat(f, st).every(s => s.ok || s.label === 'Senar'));
   const BOBOT = [0, 4, 3, 3, 3, 3, 6];
   const acak = (L) => { const w = L.map(f => BOBOT[f.bin] * (S.tangkap[f.k] ? 1 : 2.5)); let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < L.length; i++) { r -= w[i]; if (r <= 0) return L[i]; } return L[0]; };
   if (cocok.length) return acak(cocok);
-  const umum = D.TOBA.filter(f => f.bin === 1 && f.zona.includes(st.zona));
+  const umum = D.IKANL.filter(f => f.bin === 1 && f.zona.includes(st.zona));
   if (umum.length && Math.random() < (riak ? .6 : .4)) return acak(umum);
   return null;
 }
 // petunjuk "hampir": ikan di zona ini yang kurang satu syarat
 function petunjukHampir(st, f0) {
-  const L = D.TOBA.filter(f => f.zona.includes(st.zona) && (!f.kunci || S.dongeng) && f !== f0)
+  const L = D.IKANL.filter(f => f.zona.includes(st.zona) && buka(f.kunci) && f !== f0)
     .sort((a, b) => (S.tangkap[a.k] ? 1 : 0) - (S.tangkap[b.k] ? 1 : 0) || b.bin - a.bin);
   for (const f of L) {
     const kurang = D.syarat(f, st).filter(s => !s.ok && s.label !== 'Senar');
@@ -283,7 +314,7 @@ function mendarat() {
   W.pelampung.position.set(p.x, .25, p.z); W.pelampung.visible = true;
   W.cipratan(p, 10, .6); W.riakSekali(p, 1); sfx.plung();
   const st = keadaan(p.x, p.z);
-  if (st.zona === 'tengah') st.zona = D.zonaDi(G.kapal.x, G.kapal.z).id;
+  if (st.zona === D.TENGAH) st.zona = D.zonaDi(G.kapal.x, G.kapal.z).id;
   const riak = W.riakSpot.find(s => s.g.visible && s.g.position.distanceTo(p) < 4);
   const f = pilihIkan(st, riak);
   G.mode = 'tunggu'; G.st = st;
@@ -438,8 +469,11 @@ function kartuTangkap(f, cm) {
   simpan(); isiZona();
   const berat = f.kg * 1e-2 * cm * cm * cm;
   const waktu = `${D.BAGIAN[bagian()].ic} ${D.BAGIAN[bagian()].nama}, ${D.ZONA.find(z => z.id === G.st.zona).nama}`;
-  const ucap = f.legenda ? 'Ikan Mas Emas dari dongeng… sungguh ada! Kita lepaskan kembali ya. Ingat pesan dongengnya: selalu tepati janji.'
-    : f.lindung ? `Wah, ${I.lokal}! Ayah saja jarang sekali melihatnya. Ikan ini hampir habis — kita foto, lalu kembalikan ke danau ya, Caka.`
+  const air = T.id === 'toba' ? 'danau' : 'sungai';
+  const ucap = f.k === 'tapah' ? 'Tapah Raksasa dari kisah nelayan tua… ternyata benar ada! Ikan sebesar ini pasti sudah tua sekali. Kita lepaskan ya, biar ia terus menjaga sungai.'
+    : f.legenda ? 'Ikan Mas Emas dari dongeng… sungguh ada! Kita lepaskan kembali ya. Ingat pesan dongengnya: selalu tepati janji.'
+    : f.lindung === 'hukum' ? 'Belida! Ikan ini dilindungi karena hampir habis, jadi tidak boleh dibawa pulang. Kita foto, lalu lepaskan ya, Caka.'
+    : f.lindung ? `Wah, ${I.lokal}! Ayah saja jarang sekali melihatnya. Ikan ini hampir habis — kita foto, lalu kembalikan ke ${air} ya, Caka.`
       : (n > 1 ? `Wah, sekali tarik dapat ${n} ekor! ` : '') + (baru ? `Hebat, Caka! Ini ${I.nama} pertamamu. Baca keterangannya, yuk!` : rekor ? 'Wah, ini yang paling besar sejauh ini!' : ['Tarikanmu makin jago!', 'Bagus! Ayah bangga sama kamu.', 'Sudah tahu belum fakta yang ini?'][S.tangkap[f.k].n % 3]);
   const tombol = f.legenda ? `<div class="btn b3" data-a="lepas">✨ Lepaskan kembali</div>`
     : f.lindung ? `<div class="btn b1" data-a="lepas">📸 Foto, lalu 🌊 Lepaskan <small>Sahabat Air</small></div>`
@@ -447,7 +481,7 @@ function kartuTangkap(f, cm) {
   layar.innerHTML = `<div class="layar tangkap"><div class="card ${f.legenda ? 'legenda' : ''}">
     <div class="top"><div class="rays"></div><img class="ikan" src="${fotoIkan(f.k)}" alt="">
       ${baru ? '<div class="rekor">⭐ Tangkapan pertama!</div>' : rekor ? '<div class="rekor">🏆 Rekor baru!</div>' : ''}
-      ${f.lindung ? '<div class="lindung">🌱 Ikan Langka</div>' : f.legenda ? '<div class="lindung leg">👑 Legenda</div>' : ''}
+      ${f.lindung === 'hukum' ? '<div class="lindung">🛡️ Dilindungi</div>' : f.lindung ? '<div class="lindung">🌱 Ikan Langka</div>' : f.legenda ? '<div class="lindung leg">👑 Legenda</div>' : ''}
       <div class="stars">${D.BIN[f.bin]}<small>${D.BIN_NAMA[f.bin]}</small></div>
       <div class="ukur"><div>Panjang<b>${cm} cm</b></div><div>Berat<b>${formatBerat(berat)}</b></div>${n > 1 ? `<div>Jumlah<b>×${n}</b></div>` : ''}</div>
     </div>
@@ -469,8 +503,14 @@ function cekHadiah() {
     S.senar = true; simpan();
     return hadiah('🧵', 'Senar Kuat!', `Kamu sudah kenal ${n} jenis ikan. Ayah beri Senar Kuat — sekarang ikan besar seperti jurung tidak akan memutuskannya!`);
   }
-  if (n >= D.DONGENG_SETELAH && !S.dongeng) return dongeng();
-  if (Object.keys(S.tangkap).length >= 14 && !S.tamat) { S.tamat = true; simpan(); return hadiah('🏆', 'Semua ikan Danau Toba!', 'Hebat, Caka! Kamu sudah bertemu 14 ikan Danau Toba, termasuk Ikan Mas Emas dari dongeng. Ayah bangga sekali!'); }
+  if (kenal('toba') >= D.DONGENG_SETELAH && !S.dongeng && T.id === 'toba') return dongeng();
+  if (kenal('musi') >= D.KISAH_SETELAH && !S.kisah && T.id === 'musi') return kisahNelayan();
+  if (kenalSemua('toba') >= D.TOBA.length && !S.tamat) { S.tamat = true; simpan(); return hadiah('🏆', 'Semua ikan Danau Toba!', `Hebat, Caka! Kamu sudah bertemu ${D.TOBA.length} ikan Danau Toba, termasuk Ikan Mas Emas dari dongeng. Ayah bangga sekali!`); }
+  if (kenalSemua('musi') >= D.MUSI.length && !S.tamatMusi) { S.tamatMusi = true; simpan(); return hadiah('🏆', 'Semua ikan Sungai Musi!', `Luar biasa, Caka! Kamu sudah bertemu ${D.MUSI.length} ikan Sungai Musi, termasuk Tapah Raksasa. Ayah bangga sekali!`); }
+  for (const t of D.TEMPAT) if (!t.segera && t.syarat && tempatBuka(t.id) && !S.datang[t.id] && !(S.kabar || {})[t.id]) {
+    (S.kabar = S.kabar || {})[t.id] = 1; simpan(); aturTombol();
+    return hadiah('🗺️', `${t.ic} ${t.nama} terbuka!`, `Kamu sudah kenal ${t.syarat.n} ikan ${D.tempatById[t.syarat.dari].nama}. Ketuk tombol 🗺️ Peta untuk berangkat ke ${t.nama} bersama Ayah!`);
+  }
 }
 function hadiah(ic, judul, teks, lanjut) {
   G.jeda = true; sfx.hadiah();
@@ -498,18 +538,110 @@ function dongeng() {
   sfx.halaman(); hal();
 }
 
+// ---------- Peta Perjalanan & pindah tempat ----------
+const PETA_TITIK = { toba: [150, 160], musi: [410, 440], solo: [880, 622], brantas: [1030, 640] };
+const WARNA_TITIK = { toba: '#2fa86a', musi: '#d8572a', solo: '#7a5ab0', brantas: '#3a8ac8' };
+function bukaPeta(pilih) {
+  G.jeda = true; sfx.halaman(); lepasJoy();
+  let sel = pilih || D.TEMPAT.find(t => tempatBuka(t.id) && !S.datang[t.id] && t.id !== 'toba')?.id || T.id;
+  const isi = () => {
+    const titik = D.TEMPAT.map((t, i) => {
+      const [x, y] = PETA_TITIK[t.id], ok = tempatBuka(t.id), on = t.id === sel;
+      return `<g class="titik" data-t="${t.id}" transform="translate(${x},${y})">${on ? '<circle r="40" fill="none" stroke="#ffd24a" stroke-width="5" stroke-dasharray="10 8"/>' : ''}
+        <circle r="28" fill="#fff"/><circle r="23" fill="${ok ? WARNA_TITIK[t.id] : '#8a96a8'}"/><text y="9" text-anchor="middle" font-size="24">${ok ? t.ic : '🔒'}</text>
+        <g transform="translate(0,${t.id === 'brantas' ? 66 : -46})"><rect x="-86" y="-18" width="172" height="32" rx="10" fill="#0b1a36" opacity=".88"/>
+        <text y="5" text-anchor="middle" font-family="Fredoka" font-size="17" fill="${on ? '#ffd24a' : ok ? '#fff' : '#c8d4e8'}">${i + 1}. ${t.nama}${t.id === T.id ? ' 🚤' : ''}</text></g></g>`;
+    }).join('');
+    const t = D.tempatById[sel], ok = tempatBuka(sel);
+    const grid = t.ikan ? `<div class="pgrid">${t.ikan.map(f => `<div class="${S.tangkap[f.k] ? 'ok' : f.bin >= 6 ? 'l6' : f.bin >= 4 ? 'l4' : ''}">${S.tangkap[f.k] ? `<img src="${fotoIkan(f.k)}" alt="">` : f.bin >= 6 ? '👑' : '?'}</div>`).join('')}</div>` : '';
+    const sy = t.syarat ? `<div class="psyarat ${ok ? 'ok' : ''}">${ok ? '✔' : '🔒'} Syarat: kenal ${t.syarat.n} ikan ${D.tempatById[t.syarat.dari].nama} (${Math.min(kenal(t.syarat.dari), t.syarat.n)}/${t.syarat.n})</div>` : '';
+    const tombol = t.segera ? `<div class="btn b0">🚧 Segera hadir</div>` : !ok ? '' : t.id === T.id ? `<div class="btn b2" id="pTutup2">🎣 Lanjut memancing di sini</div>` : `<div class="btn b3" id="pBerangkat">🚤 Berangkat!</div>`;
+    layar.innerHTML = `<div class="layar peta"><svg class="petasvg" viewBox="0 0 1180 820" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="plaut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8cc8"/><stop offset="1" stop-color="#1f5f9a"/></linearGradient>
+      <pattern id="pombak" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 15 q15 -8 30 0 t30 0" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/></pattern></defs>
+      <rect width="1180" height="820" fill="url(#plaut)"/><rect width="1180" height="820" fill="url(#pombak)"/>
+      <g fill="#8cc46a" stroke="#f4e7b4" stroke-width="6">
+      <path d="M40 90 C90 60 140 80 175 115 C210 150 240 180 275 210 C315 245 350 280 380 315 C410 350 438 392 462 428 C482 458 494 490 478 515 C462 538 428 534 400 520 C366 502 338 478 308 450 C274 418 244 390 214 355 C182 318 152 282 126 245 C98 205 70 168 52 135 C38 112 26 98 40 90 Z"/>
+      <path d="M470 600 C520 580 580 585 640 590 C700 596 760 596 820 600 C880 604 940 610 1000 622 C1050 632 1100 645 1140 660 C1160 668 1160 690 1140 696 C1090 708 1030 704 970 700 C900 696 830 694 760 690 C690 686 620 684 560 676 C515 670 480 660 462 640 C452 626 455 608 470 600 Z"/></g>
+      <path d="M820 690 C810 660 826 640 850 630 C880 620 900 640 930 628 C960 616 985 600 1012 598" fill="none" stroke="#a98a52" stroke-width="8" stroke-linecap="round"/>
+      <path d="M1040 660 C1020 680 990 682 985 662 C980 645 1000 632 1020 630 C1040 628 1050 612 1052 604" fill="none" stroke="#a98a52" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="150" cy="190" rx="26" ry="15" fill="#3f9ad6" stroke="#f4e7b4" stroke-width="3"/>
+      <path d="M330 440 C360 430 390 455 420 450 C445 446 462 460 488 462" fill="none" stroke="#a98a52" stroke-width="7" stroke-linecap="round"/>
+      <path d="M150 175 C220 280 300 380 400 430 C520 500 700 560 880 610 C930 622 980 630 1030 630" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>
+      <text x="120" y="400" font-family="Fredoka" font-size="22" fill="#fff" opacity=".4">Sumatra</text><text x="640" y="650" font-family="Fredoka" font-size="22" fill="#2a5a2a" opacity=".45">Jawa</text>
+      <text x="560" y="300" font-family="Fredoka" font-size="20" fill="#fff" opacity=".35">Laut Jawa</text><text x="560" y="780" font-family="Fredoka" font-size="20" fill="#fff" opacity=".35">Samudra Hindia</text>
+      ${titik}</svg>
+      <div class="pjudul win"><h1>🗺️ Peta Perjalanan</h1><small>Ketuk tempat untuk melihatnya</small></div>
+      <div class="tutup" id="pTutup">✕</div>
+      <div class="pkartu win"><h2>${t.ic} ${t.nama}</h2><div class="sub">${t.daerah}</div>${t.ket ? `<p>${t.ket}</p>` : '<p>Tempat ini sedang disiapkan Ayah. Nanti kita ke sana!</p>'}
+        ${grid}${sy}<div class="btns">${tombol}</div></div></div>`;
+    tap($('pTutup'), () => { tutupLayar(); aturTombol(); });
+    if ($('pTutup2')) tap($('pTutup2'), () => { tutupLayar(); aturTombol(); });
+    if ($('pBerangkat')) tap($('pBerangkat'), () => { sfx.hadiah(); tutupLayar(); pindahTempat(sel); });
+    layar.querySelectorAll('[data-t]').forEach(g => tap(g, () => { sel = g.dataset.t; sfx.klik(); isi(); }));
+  };
+  isi();
+}
+function pindahTempat(id) {
+  S.pos[T.id] = { x: G.kapal.x, z: G.kapal.z, ang: G.kapal.ang };
+  W.buang(); renderer.renderLists.dispose();
+  S.tempat = id; T = D.pakaiTempat(id);
+  W = buatDunia(renderer, id); ({ scene, cam, boat } = W); window.CK.W = W;
+  ukur();
+  const p = S.pos[id] || { ...T.mulai, ang: Math.PI / 2 };
+  Object.assign(G.kapal, { x: p.x, z: p.z, ang: p.ang, vx: 0, vz: 0 }); S.x = p.x; S.z = p.z;
+  boat.position.set(p.x, 0, p.z); boat.visible = true;
+  if (!D.UMPAN.some(u => u.id === S.umpan && buka(u.kunci))) S.umpan = 'pelet';
+  G.mode = 'jelajah'; G.jeda = false; G.zonaKini = null; G.riakSpawn = 0; G.pesan = []; tampilPesan();
+  buatLabelZona(); isiZona(); aturTombol(); aturJam(); aturKamera(0, true);
+  simpan();
+  toast(`${T.ic} ${T.nama}`, 2);
+  sapaTempat();
+}
+// sapaan Ayah saat pertama kali tiba di suatu tempat
+function sapaTempat() {
+  if (S.datang[T.id]) return false;
+  S.datang[T.id] = 1; simpan(); aturTombol();
+  if (T.id === 'musi') {
+    ayah('Kita sampai di Palembang! Ini Sungai Musi, sungai terpanjang di Sumatra.');
+    ayah('Lihat di depan, Jembatan Ampera yang merah! Airnya cokelat, jadi bayangan ikan tidak kelihatan.');
+    ayah('Cari kecipak air: di situ ikan sedang ramai. Oh ya, Ayah bawa umpan baru: 🦐 udang kecil!');
+  }
+  return T.id !== 'toba';
+}
+
+// ---------- kisah nelayan tua (Sungai Musi) ----------
+const KISAH = [
+  ['👴🏽🛶', 'Di dermaga, seorang nelayan tua tersenyum. "Kalian pemancing yang hebat! Mau dengar kisah Tapah Raksasa?"'],
+  [`<img src="${fotoIkan('tapah')}" style="height:200px">`, '"Waktu Kakek masih muda, Kakek melihat ikan tapah sebesar perahu ketek! Kumisnya panjang, matanya bersinar di malam hari."'],
+  ['🌧️🌙🌳', '"Ia tinggal di muara anak sungai, dekat pohon tua yang tumbang. Ia keluar pada malam hari, setelah hujan reda."'],
+  ['🐟🧵', '"Tapah suka potongan ikan. Tarikannya kuat sekali, jadi pakai Senar Kuat. Kalau dapat, lepaskan lagi ya. Ia penjaga sungai ini."'],
+  [`<img src="img/tokoh/ayah.png" style="height:290px;filter:none">`, '"Itu kisah dari nelayan, Caka. Belum tentu benar… tapi ikan tapah memang ada, dan bisa tumbuh sangat besar. Mau coba mencarinya?"'],
+];
+function kisahNelayan() {
+  G.jeda = true; let i = 0;
+  const hal = () => {
+    const [g, t] = KISAH[i];
+    layar.innerHTML = `<div class="layar dongeng"><div class="hal"><div class="gbr">${g}</div><div class="teks win">${t}</div>
+      <div class="titik">${KISAH.map((_, k) => `<span class="${k === i ? 'on' : ''}"></span>`).join('')}</div>
+      <div class="btn b3 lanjut" id="dLanjut">${i < KISAH.length - 1 ? 'Lanjut ▶' : 'Oke 👍'}</div></div></div>`;
+    tap($('dLanjut'), () => { sfx.halaman(); if (++i < KISAH.length) hal(); else { S.kisah = true; simpan(); isiZona(); hadiah('🌀', 'Muara anak sungai', 'Tempat baru muncul di peta sungai: muara anak sungai, dekat pohon tua tumbang. Cari Tapah Raksasa di sana!'); } });
+  };
+  sfx.halaman(); hal();
+}
+
 // ---------- Tas ----------
 function bukaTas() {
   G.jeda = true; sfx.klik();
   const isi = () => {
     layar.innerHTML = `<div class="layar gelap tas"><div class="tutup" id="tTutup">✕</div><div class="panel win">
       <h2>🎒 Tas Pancing</h2><p>Pilih umpan. Tiap ikan suka umpan yang berbeda — lihat petunjuknya di 📖 Buku Ikan.</p>
-      <div class="umpanGrid">${D.UMPAN.map(u => { const k = u.kunci && !S.dongeng; return `<div class="ub ${u.id === S.umpan ? 'on' : ''} ${k ? 'kunci' : ''}" data-u="${u.id}"><span>${k ? '🔒' : u.ic}</span><b>${k ? '???' : u.nama}</b></div>`; }).join('')}</div>
+      <div class="umpanGrid">${D.UMPAN.map(u => { const k = !buka(u.kunci); return `<div class="ub ${u.id === S.umpan ? 'on' : ''} ${k ? 'kunci' : ''}" data-u="${u.id}"><span>${k ? '🔒' : u.ic}</span><b>${k ? '???' : u.nama}</b></div>`; }).join('')}</div>
       <div class="alat"><div><span>🧵</span><div><b>${S.senar ? 'Senar Kuat' : 'Senar biasa'}</b><br>${S.senar ? 'Kuat untuk ikan besar!' : `Senar Kuat dari Ayah setelah kenal ${D.SENAR_KUAT_SETELAH} ikan (${Math.min(jenisDitangkap(), 6)}/${D.SENAR_KUAT_SETELAH})`}</div></div>
       <div><span>${S.mesin ? '🔊' : '🛶'}</span><div><b>${S.mesin ? 'Mesin menyala' : 'Mendayung'}</b><br>Ganti dengan tombol di kanan atas.</div></div></div>
     </div></div>`;
     tap($('tTutup'), () => { tutupLayar(); aturTombol(); });
-    layar.querySelectorAll('[data-u]').forEach(b => tap(b, () => { const u = D.umpanById[b.dataset.u]; if (u.kunci && !S.dongeng) return; S.umpan = u.id; sfx.klik(); simpan(); isi(); }));
+    layar.querySelectorAll('[data-u]').forEach(b => tap(b, () => { const u = D.umpanById[b.dataset.u]; if (!buka(u.kunci)) return; S.umpan = u.id; sfx.klik(); simpan(); isi(); }));
   };
   isi();
 }
@@ -533,33 +665,37 @@ function bukaTunggu() {
 function bukaBuku(pilih) {
   G.jeda = true; sfx.halaman();
   const st = keadaan(G.kapal.x, G.kapal.z);
-  let sel = pilih || D.TOBA.find(f => !S.tangkap[f.k] && (!f.kunci || S.dongeng))?.k || 'nila';
+  let tab = T.id;
+  const awal = () => { const L = D.tempatById[tab].ikan; return L.find(f => !S.tangkap[f.k] && buka(f.kunci))?.k || L[0].k; };
+  let sel = pilih || awal();
   const isi = () => {
-    const cells = D.TOBA.map(f => {
+    const TB = D.tempatById[tab], disini = tab === T.id;
+    const cells = TB.ikan.map(f => {
       const ok = S.tangkap[f.k], k = f.k;
       return `<div class="cell ${k === sel ? 'sel' : ''} ${ok ? '' : 'lock'}" data-k="${k}" style="${ok ? '' : `background:${D.BIN_WARNA[f.bin]}`}">
         <img class="ikan ${ok ? '' : 'siluet'}" src="${fotoIkan(k)}" alt=""><b>${ok ? IKAN[k].nama : (f.bin === 6 ? '👑 ???' : '???')}</b>
         <i style="color:${f.bin >= 4 ? '#c0541a' : '#7a6a50'}">${D.BIN[f.bin]}</i>${ok ? '<span class="st">✔</span>' : ''}</div>`;
     }).join('');
-    const f = D.tobaByK[sel], I = IKAN[sel], ok = S.tangkap[sel], kunci = f.kunci && !S.dongeng;
-    const sy = kunci ? '' : `<div class="syarat">${D.syarat(f, st).map(s => `<div class="${s.ok ? 'ok' : ''}"><b>${s.label}</b>${s.nilai}<em>${s.ok ? '✔' : '✘'}</em></div>`).join('')}</div>`;
+    const f = D.tobaByK[sel], I = IKAN[sel], ok = S.tangkap[sel], kunci = !buka(f.kunci);
+    const sy = kunci ? '' : !disini ? `<div class="fakta">📍 Ikan ini ada di ${TB.ic} ${TB.nama}. Berangkat ke sana lewat 🗺️ Peta.</div>` : `<div class="syarat">${D.syarat(f, st).map(s => `<div class="${s.ok ? 'ok' : ''}"><b>${s.label}</b>${s.nilai}<em>${s.ok ? '✔' : '✘'}</em></div>`).join('')}</div>`;
     const det = ok ? `
       <h3>${I.nama} <small style="font-size:18px;color:#c0541a">${D.BIN[f.bin]}</small></h3><div style="color:#6a6a6a;font-size:15px;font-style:italic">${I.latin} · ${I.lokal}</div>
       <div class="big2"><img class="ikan" src="${fotoIkan(sel)}" alt=""></div>
-      <div class="info"><div><b>Ditangkap</b>${ok.n} ekor</div><div><b>Terbesar</b>${ok.max} cm</div><div><b>Status</b>${f.lindung ? '🌱 Langka, lepaskan' : f.legenda ? '👑 Legenda' : I.asing ? '🌍 Ikan pendatang' : '🏞️ Ikan asli'}</div><div><b>Panjang</b>${I.panjang}</div></div>
+      <div class="info"><div><b>Ditangkap</b>${ok.n} ekor</div><div><b>Terbesar</b>${ok.max} cm</div><div><b>Status</b>${f.lindung === 'hukum' ? '🛡️ Dilindungi, lepaskan' : f.lindung ? '🌱 Langka, lepaskan' : f.legenda ? '👑 Legenda' : I.asing ? '🌍 Ikan pendatang' : '🏞️ Ikan asli'}</div><div><b>Panjang</b>${I.panjang}</div></div>
       <div class="fakta"><b>💡 Tahukah kamu?</b><ul>${(D.FAKTA[sel] || [I.fakta]).map(t => `<li>${t}</li>`).join('')}</ul></div>${sy}`
       : `<h3>??? <small style="font-size:18px;color:#c0541a">${D.BIN[f.bin]} ${D.BIN_NAMA[f.bin]}</small></h3><div style="color:#6a6a6a;font-size:15px">Belum pernah ditangkap</div>
       <div class="big2"><img class="ikan siluet" src="${fotoIkan(sel)}" alt=""><div class="tanya">?</div></div>
-      <div class="ayahbox">${avAyah}<div><b>Ayah:</b> "${kunci ? `Ayah punya dongeng tentang ikan ini… Ayah ceritakan kalau kamu sudah kenal ${D.DONGENG_SETELAH} ikan (${jenisDitangkap()}/${D.DONGENG_SETELAH}).` : f.hint}"</div></div>
+      <div class="ayahbox">${avAyah}<div><b>Ayah:</b> "${kunci ? (f.kunci === 'kisah' ? `Nelayan tua di Palembang punya kisah tentang ikan ini… Ia mau bercerita kalau kamu sudah kenal ${D.KISAH_SETELAH} ikan Sungai Musi (${kenal('musi')}/${D.KISAH_SETELAH}).` : `Ayah punya dongeng tentang ikan ini… Ayah ceritakan kalau kamu sudah kenal ${D.DONGENG_SETELAH} ikan Danau Toba (${kenal('toba')}/${D.DONGENG_SETELAH}).`) : f.hint}"</div></div>
       ${sy}${!kunci && f.senar && !S.senar ? '<div class="fakta">💪 Tarikannya sangat kuat — perlu <b>Senar Kuat</b> dari Ayah.</div>' : ''}`;
     layar.innerHTML = `<div class="layar buku"><div class="tutup" id="kTutup">✕</div><div class="pages">
-      <div><div class="tabs"><div class="on">🏞️ Danau Toba · ${Object.keys(S.tangkap).length}/14</div><div>🔒 Sungai Musi</div><div>🔒 Laut</div></div>
+      <div><div class="tabs">${D.TEMPAT.map(t => tempatBuka(t.id) ? `<div class="${t.id === tab ? 'on' : ''}" data-tab="${t.id}">${t.ic} ${t.nama.replace(/^(Danau|Sungai) /, '')} · ${kenalSemua(t.id)}/${t.ikan.length}</div>` : `<div class="kunci">🔒 ${t.nama.replace(/^(Danau|Sungai) /, '')}</div>`).join('')}</div>
         <div class="grid">${cells}</div>
         <div class="legend">${[1, 2, 3, 4, 5, 6].map(i => `<span style="background:${D.BIN_WARNA[i]}">${D.BIN[i]} ${D.BIN_NAMA[i]}</span>`).join('')}</div>
         <div style="margin-top:10px;font-size:14px;color:#6a5a40;font-weight:800">✔ = cocok dengan keadaanmu sekarang · ✘ = belum. 🌊 Sahabat Air: ${S.lepas} ikan dilepas</div></div>
       <div class="det">${det}</div></div></div>`;
     tap($('kTutup'), () => { tutupLayar(); aturTombol(); });
     layar.querySelectorAll('[data-k]').forEach(c => tap(c, () => { sel = c.dataset.k; sfx.klik(); isi(); }));
+    layar.querySelectorAll('[data-tab]').forEach(c => tap(c, () => { if (tab === c.dataset.tab) return; tab = c.dataset.tab; sel = awal(); sfx.halaman(); isi(); }));
   };
   isi();
 }
@@ -594,7 +730,8 @@ function mulaiMain() {
     ayah('Selamat pagi, Caka! Hari ini kita memancing di Danau Toba.');
     ayah('Geser jarimu di sisi kiri layar untuk menjalankan perahu.');
     ayah('Ayo ke keramba apung di depan itu, lalu tekan 🎣 Lempar! Ikan nila suka pelet.');
-  } else ayah(`Ayo lanjut memancing! Kamu sudah kenal ${Object.keys(S.tangkap).length} dari 14 ikan Danau Toba.`);
+  } else if (!sapaTempat()) ayah(`Ayo lanjut memancing! Kamu sudah kenal ${kenalSemua(T.id)} dari ${T.ikan.length} ikan ${T.nama}.`);
+  if (S.intro) cekHadiah(); // pemain lama: kabar tempat baru yang sudah terbuka
 }
 
 // ---------- jam & cuaca ----------
@@ -613,9 +750,10 @@ function gantiBagian(b) {
   const cu = D.cuaca(S.hari, S.jam);
   if (b === 'pagi') ayah(cu.setelah ? `Hari ke-${S.hari}. Hujan baru reda… udara segar sekali! Lihat, ada pelangi!` : cu.nanti ? `Hari ke-${S.hari}. Ayah lihat awan gelap di gunung. Sore nanti sepertinya hujan.` : `Selamat pagi! Hari ke-${S.hari}. Langit cerah!`);
   if (b === 'siang') ayah('Sudah siang. Matahari tinggi, ikan-ikan kecil suka berenang dekat permukaan.');
-  if (b === 'sore') ayah(cu.hujan ? 'Hujan turun! Ikan betok suka keluar waktu hujan.' : 'Sudah sore. Sebentar lagi matahari terbenam.');
-  if (b === 'malam') ayah(D.purnama(S.hari, S.jam) ? 'Malam tiba… lihat, bulan purnama! Bulat dan terang sekali.' : 'Malam tiba. Ikan berkumis dan belut mulai keluar mencari makan.');
-  if (b === 'subuh') ayah(cu.hujan ? 'Subuh… hujan turun rintik-rintik. Nanti pagi setelah hujan reda, ikan langka keluar!' : 'Sudah subuh. Langit mulai terang. Ikan jurung suka makan lumut waktu subuh.');
+  const musi = T.id === 'musi';
+  if (b === 'sore') ayah(cu.hujan ? (musi ? 'Hujan turun! Nanti malam setelah hujan reda, ikan besar suka keluar…' : 'Hujan turun! Ikan betok suka keluar waktu hujan.') : 'Sudah sore. Sebentar lagi matahari terbenam.');
+  if (b === 'malam') ayah(musi ? 'Malam tiba. Lihat lampu-lampu Jembatan Ampera! Ikan berkumis dan udang galah mulai keluar.' : D.purnama(S.hari, S.jam) ? 'Malam tiba… lihat, bulan purnama! Bulat dan terang sekali.' : 'Malam tiba. Ikan berkumis dan belut mulai keluar mencari makan.');
+  if (b === 'subuh') ayah(cu.hujan ? 'Subuh… hujan turun rintik-rintik. Nanti pagi setelah hujan reda, ikan langka keluar!' : musi ? 'Sudah subuh. Sungai masih sepi… ikan pemalu suka keluar waktu subuh.' : 'Sudah subuh. Langit mulai terang. Ikan jurung suka makan lumut waktu subuh.');
   simpan();
 }
 function aturJam() {
@@ -632,7 +770,7 @@ function aturRiak(dt) {
   G.riakSpawn = (G.riakSpawn || 0) - dt;
   if (G.riakSpawn > 0) return;
   G.riakSpawn = 20;
-  const zn = D.ZONA.filter(z => z.id !== 'tengah' && (!z.kunci || S.dongeng));
+  const zn = D.ZONA.filter(z => z.id !== D.TENGAH && buka(z.kunci));
   W.riakSpot.forEach((s, i) => {
     if (s.g.visible && Math.random() < .5) return;
     const z = zn[(Math.random() * zn.length) | 0], a = Math.random() * Math.PI * 2, r = Math.random() * z.r * .6;
@@ -657,7 +795,9 @@ function aturKamera(dt, segera) {
       const k0 = segera ? 1 : 1 - Math.exp(-dt * 2);
       cam.position.lerp(camPos, k0); cam.userData.look = (cam.userData.look || camLook.clone()).lerp(camLook, k0); cam.lookAt(cam.userData.look); return;
     } else { px = K.x; pz = K.z; off = [0, 10.5, 17]; }
-    camPos.set(px + off[0], off[1], pz + off[2]); camLook.set(px, 1.5, pz - 4);
+    // di Sungai Musi kamera sedikit lebih mendatar supaya Jembatan Ampera terlihat
+    const datar = T.id === 'musi';
+    camPos.set(px + off[0], off[1] + (datar ? 1 : 0), pz + off[2]); camLook.set(px, datar ? 2.6 : 1.5, pz - (datar ? 6.5 : 4));
   }
   const k = segera ? 1 : 1 - Math.exp(-dt * 2.5);
   cam.position.lerp(camPos, k);
@@ -712,8 +852,8 @@ window.CK = {
     mulai: mulaiMain, jam(h) { S.jam = h; bagLama = bagian(); }, hari(n) { S.hari = n; },
     ke(x, z, ang) { G.kapal.x = x; G.kapal.z = z; if (ang != null) G.kapal.ang = ang; G.zonaKini = null; },
     umpan(u) { S.umpan = u; aturTombol(); }, mesin(on) { S.mesin = on; aturTombol(); },
-    lempar, sentak: () => mulaiDuel(), kartu: (k, cm = 30) => { G.st = keadaan(G.kapal.x, G.kapal.z); kartuTangkap(D.tobaByK[k], cm); },
-    buku: bukaBuku, tas: bukaTas, tunggu: bukaTunggu, dongeng, judul, tutup: tutupLayar,
+    lempar, sentak: () => mulaiDuel(), kartu: (k, cm = 30) => { G.st = keadaan(G.kapal.x, G.kapal.z); kartuTangkap(D.tobaByK[k], cm); }, T: () => T,
+    buku: bukaBuku, tas: bukaTas, tunggu: bukaTunggu, dongeng, kisah: kisahNelayan, peta: bukaPeta, tempat: pindahTempat, judul, tutup: tutupLayar,
     dapat(list) { for (const k of list) S.tangkap[k] = { n: 1, max: 20 }; isiZona(); aturTombol(); },
     reset() { localStorage.removeItem(KUNCI); location.reload(); },
   },
