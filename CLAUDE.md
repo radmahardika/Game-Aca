@@ -402,7 +402,10 @@ perairan Indonesia, untuk anak 6 tahun. Mockup lama di `mancing/mockup/` (`adega
 
 ## Status & yang sedang dibahas
 
-- Rilis terakhir di `main`: **versi 43** = **Caka dan Kailnya versi 1** (game kesembilan, `mancing/`, Danau Toba 14 ikan). Game lain tidak berubah.
+- Rilis terakhir di `main`: **versi 44** = **Caka dan Kailnya versi 2** (musik latar + fakta ikan). Game lain tidak berubah.
+  Belum diputuskan: ganti nama "Pora-pora" (*Barbodes binotatus*) jadi "Wader Bintik" (di Toba "pora-pora" = bilih) dan label
+  Ihan Batak "Dilindungi" → "Langka" (status perlindungan hukumnya belum dipastikan).
+- Versi 43 = **Caka dan Kailnya versi 1** (game kesembilan, `mancing/`, Danau Toba 14 ikan).
 - Versi 42 = Titip Doa: **satu kartu per penitip** (judul "Titipan dari"). Game tidak berubah.
 - Versi 41 = Titip Doa: Pulihkan juga memperbarui titipan yang dikoreksi. Game tidak berubah.
 - Versi 40 = Titip Doa tanpa label kategori. Game tidak berubah.
