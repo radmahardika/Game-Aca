@@ -1,0 +1,50 @@
+Create ONE sprite sheet image, landscape 3:2, plain solid #00FF00 green background everywhere.
+Layout: a neat grid of 5 columns x 3 rows (15 cells, the last 2 cells empty), generous green gap between cells,
+one animal per cell, each animal centered in its cell and filling about 80% of the cell width, nothing touching
+another cell. No text, no numbers, no labels, no borders, no watermark, no ground shadow.
+
+STYLE for every animal: bright cel-shaded anime JRPG illustration, clean confident dark-brown ink outlines,
+2-3 tone flat shading with a soft rim light, vivid saturated colors, warm sunny lighting from the upper left,
+cheerful storybook adventure feel for young children, ACCURATE real-world anatomy (not cartoonish proportions),
+detailed but clean scales, strict side view FACING LEFT, whole body visible (all fins and tail), not cropped.
+
+Freshwater animals of the Musi River, Palembang, Sumatra, Indonesia, in this exact order:
+
+ROW 1
+1. Silver rasbora "Seluang" (Rasbora argyrotaenia): small slender silvery fish, one thin dark stripe from gill to
+   tail base, large eye, clear fins, deeply forked tail.
+2. Djambal catfish "Patin" (Pangasius djambal): smooth scaleless silvery-grey body, white belly, broad flattened
+   head with a wide whitish snout, small eye low on the head, two pairs of SHORT barbels, tall pointed dorsal fin,
+   tiny adipose fin, long anal fin, deeply forked grey tail.
+3. Tinfoil barb "Lampam" (Barbonymus schwanenfeldii): deep, tall, compressed silver-gold body, bright RED-ORANGE
+   fins, red dorsal fin with a BLACK tip, red-orange forked tail with a black stripe along each lobe edge,
+   two pairs of tiny barbels.
+4. Kissing gourami "Tembakang" (Helostoma temminckii): oval compressed body, greenish-silver with a light pink tint,
+   THICK protruding "kissing" lips, faint dark lengthwise stripes, long dorsal and anal fins, slightly notched tail.
+5. Asian redtail-type catfish "Baung" (Hemibagrus nemurus): scaleless bluish-grey to brown body, pale belly,
+   FOUR pairs of barbels with the upper pair VERY LONG (reaching past the pectoral fin), spiny dorsal fin,
+   LONG adipose fin, forked tail with the upper lobe slightly longer.
+
+ROW 2
+6. Glass catfish "Lais" (Kryptopterus / Phalacronotus): long, very flat, translucent pale-silver body, faint
+   visible bones, TINY dorsal fin, ONE pair of long thin barbels, VERY LONG anal fin running along most of the belly,
+   forked tail.
+7. Mad barb "Jelawat" (Leptobarbus hoevenii): long torpedo-shaped silver-gold body, faint dark line along the side,
+   orange-red fins, two pairs of small barbels, forked reddish tail.
+8. Giant snakehead "Toman" (Channa micropeltes), adult: long cylindrical body, dark blue-black back with a bluish
+   sheen, pale belly, a dark band along the side, big mouth with small teeth, long dorsal and anal fins,
+   rounded tail, flat snake-like head.
+9. Giant freshwater prawn "Udang Galah" (Macrobrachium rosenbergii), male: blue-green and brown banded body,
+   long toothed rostrum, very long antennae, TWO VERY LONG BLUE CLAWS (second legs), fan tail; side view facing left.
+10. Marble goby "Betutu" (Oxyeleotris marmorata): thick body with brown and cream MARBLED blotches, large flat
+   head, big mouth with protruding lower jaw, eyes high on the head, TWO separate dorsal fins, rounded tail.
+
+ROW 3
+11. Clown loach "Botia" (Chromobotia macracanthus): bright orange body with THREE thick black vertical bands
+   (the first through the eye), RED pelvic fins and red forked tail, down-turned mouth with small barbels.
+12. Clown knifefish "Belida" (Chitala lopis): strongly compressed knife-shaped body with a HUMPED back, small
+   feather-like dorsal fin on the hump, VERY LONG anal fin joined to the small tail along the whole belly,
+   silvery-grey with fine dark speckles, large mouth reaching past the eye.
+13. LEGENDARY giant wallago catfish "Tapah Raksasa" (Wallago leeri): HUGE long scaleless catfish, dark olive-grey
+   back, silver-white belly, ENORMOUS wide mouth with rows of small teeth, one pair of long barbels, tiny dorsal fin,
+   very long anal fin, forked tail; ancient and majestic, old scars and a soft golden mystical glow around it.

@@ -400,6 +400,17 @@ perairan Indonesia, untuk anak 6 tahun. Mockup lama di `mancing/mockup/` (`adega
   label Ihan Batak "Dilindungi" → **🌱 Ikan Langka** (status perlindungan hukumnya belum dipastikan; tetap foto & lepas).
 - **Fakta ikan** (v2, `FAKTA` di `js/data.js`, 3 kalimat pendek per ikan, sesuai fakta): kartu tangkapan menampilkan 1 fakta
   bergiliran ("💡 Tahukah kamu?", ganti tiap tangkapan), Buku Ikan menampilkan ketiganya. Fakta Ikan Mas Emas diberi label Dongeng/Fakta.
+- **Rencana disetujui (pratinjau-v46, mockup `mancing/mockup/musi.html` + `musi-*.png`):** tombol 🗺️ **Peta Perjalanan**, urutan
+  **Toba → Sungai Musi → Bengawan Solo → Brantas**, tiap tempat terbuka setelah kenal **8 ikan** di tempat sebelumnya; Buku Ikan per tempat.
+  **Musi** (Palembang, air cokelat, arus mendorong perahu, cari kecipak, umpan baru udang kecil): zona tiang Jembatan Ampera, dermaga
+  Benteng Kuto Besak, rumah rakit & keramba patin, tengah sungai (arus), rawa lebak, anak sungai berbatu jernih, muara anak sungai,
+  Pulau Kemaro. 13 ikan: seluang (×3), patin, lampam, tembakang ★; baung, lais, jelawat ★★; toman, udang galah, betutu ★★★; botia ★★★★;
+  **belida ★★★★★ = 🛡️ Dilindungi** (foto & lepas); legenda **Tapah Raksasa** = kisah nelayan tua (bukan dongeng resmi). Prompt gambar
+  gabungan: `mancing/PROMPT-MUSI.txt` (juga di `PROMPT-ASET.md`), menunggu gambar dari pengguna.
+  **Bengawan Solo**: tawes, wader pari (×3), keting, sapu-sapu 🌍 (invasif: tidak dilepas, lencana 🛡️ Penjaga Sungai) ★; jendil, baung,
+  sili, bloso ★★; hampala, udang galah ★★★; jambal ★★★★; legenda Jambal Raksasa. Zona Waduk Gajah Mungkur, tepian Solo, getek,
+  sawah, danau tapal kuda, muara Gresik (buaya berjemur → menjauh). Adegan dongeng Joko Tingkir & 40 buaya (pesan memaafkan, buaya
+  tidak dipancing). **Brantas** menyusul (hulu jernih Batu, uceng, Waduk Karangkates) karena banyak ikan sama dengan Bengawan Solo.
 - Simpanan `localStorage` kunci `caka-kail-v1`. Tes: `mancing/?lite` (tanpa bayangan) + `CK.debug` (mulai, jam, hari, ke(x,z,ang),
   umpan, mesin, lempar, sentak, kartu(k), buku, tas, tunggu, dongeng, dapat([k]), reset), `CK.S`, `CK.G`.
 
