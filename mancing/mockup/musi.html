@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Mockup Sungai Musi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1180px;height:820px;overflow:hidden;font-family:Nunito,sans-serif;color:#fff;background:#173a5c}
+h1,h2,h3,b,.f{font-family:Fredoka,sans-serif}
+.win{background:linear-gradient(#22427a,#142a52);border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 3px #0b1a36,0 6px 14px rgba(0,0,0,.4)}
+.layar{position:absolute;inset:0;display:none}
+.layar.on{display:block}
+svg{position:absolute;inset:0}
+.judul{position:absolute;left:24px;top:18px;padding:10px 20px}
+.judul h1{font-size:30px}.judul small{display:block;font-size:15px;color:#bcd4ff;font-weight:800}
+.tutup{position:absolute;right:22px;top:18px;width:62px;height:62px;display:grid;place-items:center;font-size:30px}
+.kartu{position:absolute;right:26px;top:110px;width:430px;padding:20px 22px;background:#fbf3df;color:#2a2a2a;border-radius:20px;border:4px solid #e9c97a;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.kartu h2{font-size:30px;color:#1d4a6a}.kartu .sub{color:#7a6a50;font-weight:800;font-size:15px;margin:2px 0 10px}
+.kartu p{font-size:17px;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+.grid div{height:46px;border-radius:10px;background:#e7dcc2;display:grid;place-items:center;font-family:Fredoka;color:#8a7a5a;font-size:18px}
+.grid div.l4{background:#ffdccc}.grid div.l5{background:#ffd3dd}.grid div.l6{background:#ffe7a0}
+.syarat{display:flex;gap:10px;align-items:center;background:#e2f2e4;border:2px solid #8fd19c;border-radius:12px;padding:8px 12px;font-weight:900;font-size:16px;color:#2a6a3a}
+.btn{margin-top:14px;font-family:Fredoka;font-size:26px;text-align:center;padding:12px;border-radius:16px;background:#f08a1a;color:#fff;box-shadow:0 5px 0 #a85a08}
+.bubble{position:absolute;left:24px;bottom:36px;width:560px;display:flex;gap:12px;align-items:center;padding:10px 14px}
+.bubble .av{width:70px;height:70px;border-radius:12px;background:#f3d9b0;display:grid;place-items:center;font-size:40px;flex:none}
+.bubble .tx{font-size:18px;font-weight:800;line-height:1.35}.bubble .tx b{color:#ffd24a;display:block;font-size:15px}
+.zone{position:absolute;transform:translate(-50%,-100%);padding:5px 10px 5px 8px;display:flex;align-items:center;gap:6px;font-family:Fredoka;font-size:16px;white-space:nowrap}
+.zone i{font-style:normal;font-size:13px;background:rgba(255,255,255,.14);border-radius:8px;padding:1px 6px;color:#ffe9a8}
+.info{position:absolute;right:24px;bottom:36px;width:330px;padding:14px 16px;font-size:15px;font-weight:800;line-height:1.4}
+.info h3{font-size:18px;color:#ffd24a;margin-bottom:4px}
+.tag{position:absolute;left:24px;bottom:6px;background:#0b1a36;padding:4px 14px;border-radius:8px;font-size:13px;font-weight:800;opacity:.85}
+</style></head><body>
+
+<!-- ============ LAYAR 1: PETA ============ -->
+<div class="layar" id="peta">
+<svg viewBox="0 0 1180 820">
+  <defs>
+    <linearGradient id="laut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8cc8"/><stop offset="1" stop-color="#1f5f9a"/></linearGradient>
+    <pattern id="ombak" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 15 q15 -8 30 0 t30 0" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/></pattern>
+    <filter id="bay"><feDropShadow dx="0" dy="6" stdDeviation="0" flood-color="#0b2a4a" flood-opacity=".5"/></filter>
+  </defs>
+  <rect width="1180" height="820" fill="url(#laut)"/><rect width="1180" height="820" fill="url(#ombak)"/>
+  <!-- Sumatra (gaya, bukan peta tepat) -->
+  <path filter="url(#bay)" d="M60 130 C130 95 200 120 250 170 C300 220 340 260 390 300 C450 350 500 400 545 450 C590 500 630 560 668 610 C700 655 720 700 700 740 C680 772 630 770 590 750 C540 725 500 690 455 650 C405 606 360 565 315 520 C268 472 225 425 185 375 C145 325 105 275 75 225 C52 188 38 150 60 130 Z" fill="#8cc46a" stroke="#f4e7b4" stroke-width="7"/>
+  <path d="M110 170 C170 230 230 300 300 370 C360 430 420 490 470 550" fill="none" stroke="#6fa452" stroke-width="30" stroke-linecap="round" opacity=".45"/>
+  <!-- gunung -->
+  <g fill="#5f8f45" opacity=".8"><path d="M150 230 l22 -34 22 34z"/><path d="M230 300 l20 -30 20 30z"/><path d="M330 390 l22 -32 22 32z"/><path d="M420 470 l20 -30 20 30z"/></g>
+  <!-- Danau Toba -->
+  <ellipse cx="205" cy="250" rx="34" ry="20" fill="#3f9ad6" stroke="#f4e7b4" stroke-width="3"/><ellipse cx="200" cy="250" rx="12" ry="7" fill="#8cc46a"/>
+  <!-- Sungai Musi -->
+  <path d="M410 575 C450 560 480 590 520 585 C555 580 580 600 612 610 C640 620 660 612 690 600" fill="none" stroke="#a98a52" stroke-width="10" stroke-linecap="round"/>
+  <path d="M410 575 C450 560 480 590 520 585 C555 580 580 600 612 610 C640 620 660 612 690 600" fill="none" stroke="#c9a96a" stroke-width="5" stroke-linecap="round"/>
+  <!-- Jawa & Kalimantan (sebagian, terkunci) -->
+  <path d="M640 790 C720 770 820 772 930 780 C990 785 1040 790 1080 805 L1080 830 L640 830 Z" fill="#8cc46a" stroke="#f4e7b4" stroke-width="6" opacity=".55"/>
+  <path d="M700 150 C780 110 880 130 930 190 C960 240 940 320 900 370 C850 420 780 410 740 370 C700 330 670 250 700 150 Z" fill="#8cc46a" stroke="#f4e7b4" stroke-width="6" opacity=".55"/>
+  <!-- jalur -->
+  <path d="M205 262 C260 360 360 470 548 585" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>
+  <!-- pin Toba -->
+  <g transform="translate(205,215)"><circle r="30" fill="#fff"/><circle r="25" fill="#2fa86a"/><text y="10" text-anchor="middle" font-size="28">🏞️</text></g>
+  <g transform="translate(205,175)"><rect x="-80" y="-20" width="160" height="34" rx="12" fill="#0b1a36" opacity=".85"/><text y="4" text-anchor="middle" font-family="Fredoka" font-size="18" fill="#fff">Danau Toba ✔ 11/14</text></g>
+  <!-- pin Musi (baru, bersinar) -->
+  <g transform="translate(548,560)"><circle r="44" fill="none" stroke="#ffd24a" stroke-width="5" stroke-dasharray="10 8"/><circle r="30" fill="#fff"/><circle r="25" fill="#d8572a"/><text y="10" text-anchor="middle" font-size="28">🌉</text></g>
+  <g transform="translate(548,632)"><rect x="-76" y="-20" width="152" height="34" rx="12" fill="#0b1a36" opacity=".9"/><text y="4" text-anchor="middle" font-family="Fredoka" font-size="18" fill="#ffd24a">Sungai Musi ✨</text></g>
+  <!-- pin terkunci -->
+  <g transform="translate(820,250)" opacity=".85"><circle r="26" fill="#fff"/><circle r="21" fill="#8a96a8"/><text y="8" text-anchor="middle" font-size="22">🔒</text></g>
+  <g transform="translate(820,300)"><rect x="-70" y="-18" width="140" height="30" rx="10" fill="#0b1a36" opacity=".7"/><text y="3" text-anchor="middle" font-family="Fredoka" font-size="16" fill="#c8d4e8">Segera hadir</text></g>
+  <g transform="translate(880,770)" opacity=".85"><circle r="26" fill="#fff"/><circle r="21" fill="#8a96a8"/><text y="8" text-anchor="middle" font-size="22">🔒</text></g>
+  <text x="300" y="720" font-family="Fredoka" font-size="22" fill="#fff" opacity=".35">Samudra Hindia</text>
+  <text x="640" y="470" font-family="Fredoka" font-size="20" fill="#fff" opacity=".35">Selat Karimata</text>
+</svg>
+<div class="judul win"><h1>🗺️ Peta Perjalanan</h1><small>Pilih tempat memancing bersama Ayah</small></div>
+<div class="tutup win">✕</div>
+<div class="kartu">
+  <h2>🌉 Sungai Musi</h2><div class="sub">Palembang, Sumatra Selatan · sungai terpanjang di Sumatra</div>
+  <p>Sungai besar berair cokelat dengan <b>Jembatan Ampera</b> yang merah, <b>rumah rakit</b> terapung, dan perahu <b>ketek</b>. Arusnya mendorong perahu!</p>
+  <div class="grid"><div>?</div><div>?</div><div>?</div><div>?</div><div>?</div><div>?</div><div>?</div><div>?</div><div>?</div><div class="l4">?</div><div class="l5">?</div><div class="l6">👑</div></div>
+  <div class="syarat">✔ Syarat: kenal 8 ikan Danau Toba (11/8)</div>
+  <div class="btn">🚤 Berangkat!</div>
+</div>
+<div class="bubble win"><div class="av">👨🏽‍🌾</div><div class="tx"><b>Ayah</b>Caka sudah jago di Danau Toba! Ayo kita ke Palembang. Di Sungai Musi ada ikan belida, bahan asli pempek!</div></div>
+<div class="tag">MOCKUP 1 — Peta: tombol 🗺️ di jelajah · Sungai Musi terbuka setelah kenal 8 ikan Toba</div>
+</div>
+
+<!-- ============ LAYAR 2: DENAH SUNGAI MUSI ============ -->
+<div class="layar" id="zona">
+<svg viewBox="0 0 1180 820">
+  <defs>
+    <linearGradient id="air" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b48a52"/><stop offset="1" stop-color="#8f6a3a"/></linearGradient>
+    <linearGradient id="jernih" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc0c8"/><stop offset="1" stop-color="#4aa0a8"/></linearGradient>
+    <pattern id="rumput" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#7cb85a"/><path d="M5 18 l2 -6 2 6 M16 10 l2 -6 2 6" stroke="#6aa64a" stroke-width="2" fill="none"/></pattern>
+    <pattern id="rawa" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#6a9a62"/><path d="M4 20 v-10 M8 20 v-14 M14 20 v-9 M18 20 v-13" stroke="#9ac27a" stroke-width="2"/></pattern>
+    <filter id="bay2"><feDropShadow dx="0" dy="4" stdDeviation="0" flood-color="#000" flood-opacity=".25"/></filter>
+  </defs>
+  <rect width="1180" height="820" fill="url(#rumput)"/>
+  <!-- rawa lebak (kiri bawah) -->
+  <path d="M0 560 C90 530 190 540 260 600 C300 640 290 720 250 820 L0 820 Z" fill="url(#rawa)"/>
+  <path d="M30 620 C80 600 150 610 200 650 C230 680 220 740 190 800 L30 800 Z" fill="#7a8a52" opacity=".55"/>
+  <!-- anak sungai berbatu (atas) -->
+  <path d="M700 0 C690 80 720 140 700 210 C690 250 700 280 720 300" fill="none" stroke="url(#jernih)" stroke-width="46" stroke-linecap="round"/>
+  <g fill="#9a9a90" stroke="#6a6a60" stroke-width="2"><ellipse cx="690" cy="60" rx="14" ry="9"/><ellipse cx="718" cy="120" rx="12" ry="8"/><ellipse cx="694" cy="175" rx="15" ry="9"/><ellipse cx="712" cy="230" rx="11" ry="7"/></g>
+  <!-- sungai utama -->
+  <path d="M-20 330 C150 300 300 380 470 360 C640 340 760 300 900 360 C1000 400 1100 420 1200 400 L1200 560 C1100 580 1000 560 900 520 C760 470 640 510 470 520 C300 530 150 470 -20 500 Z" fill="url(#air)" stroke="#e2cf9a" stroke-width="6"/>
+  <!-- arus -->
+  <g stroke="#e9d6a8" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round">
+    <path d="M90 420 q40 -10 80 0" marker-end=""/><path d="M380 440 q40 -8 80 0"/><path d="M820 420 q40 -6 80 8"/><path d="M1040 470 q40 -2 80 2"/>
+  </g>
+  <g fill="#e9d6a8" opacity=".8"><path d="M170 420 l-12 -8 0 16z"/><path d="M460 440 l-12 -8 0 16z"/><path d="M900 428 l-12 -6 2 16z"/><path d="M1120 472 l-12 -8 0 16z"/></g>
+  <!-- muara anak sungai -->
+  <circle cx="722" cy="318" r="40" fill="#9aa070" opacity=".5"/>
+  <!-- Jembatan Ampera -->
+  <g filter="url(#bay2)">
+    <rect x="340" y="250" width="40" height="330" fill="#c8302a" opacity=".25"/>
+    <rect x="300" y="300" width="120" height="16" fill="#c8302a"/><rect x="300" y="476" width="120" height="16" fill="#c8302a"/>
+    <rect x="330" y="290" width="16" height="210" fill="#d83a2e"/><rect x="374" y="290" width="16" height="210" fill="#d83a2e"/>
+    <rect x="322" y="282" width="76" height="26" rx="4" fill="#e04432"/><rect x="322" y="484" width="76" height="26" rx="4" fill="#e04432"/>
+    <rect x="300" y="250" width="120" height="30" fill="#8a7a6a"/><rect x="300" y="510" width="120" height="30" fill="#8a7a6a"/>
+  </g>
+  <!-- Benteng Kuto Besak / dermaga (kiri atas tepi) -->
+  <g filter="url(#bay2)"><rect x="150" y="250" width="130" height="50" fill="#e8dcc0" stroke="#b8a888" stroke-width="3"/><rect x="150" y="242" width="130" height="10" fill="#c8b890"/>
+  <g fill="#b8a888"><rect x="158" y="236" width="12" height="10"/><rect x="186" y="236" width="12" height="10"/><rect x="214" y="236" width="12" height="10"/><rect x="242" y="236" width="12" height="10"/><rect x="266" y="236" width="12" height="10"/></g>
+  <rect x="190" y="300" width="60" height="26" fill="#8a6a4a"/></g>
+  <!-- rumah rakit (tepi bawah) -->
+  <g filter="url(#bay2)">
+    <g transform="translate(520,515)"><rect width="70" height="14" fill="#7a5a3a"/><rect x="6" y="-30" width="58" height="32" fill="#e8c27a"/><path d="M0 -30 L35 -52 L70 -30Z" fill="#b8482a"/></g>
+    <g transform="translate(600,522)"><rect width="66" height="14" fill="#7a5a3a"/><rect x="6" y="-28" width="54" height="30" fill="#7ab8d8"/><path d="M0 -28 L33 -48 L66 -28Z" fill="#3a6a9a"/></g>
+    <g transform="translate(676,518)"><rect width="70" height="14" fill="#7a5a3a"/><rect x="6" y="-30" width="58" height="32" fill="#f0e0b0"/><path d="M0 -30 L35 -52 L70 -30Z" fill="#2a8a5a"/></g>
+    <rect x="600" y="470" width="90" height="34" fill="none" stroke="#5a4a3a" stroke-width="4"/><rect x="604" y="474" width="82" height="26" fill="#9a7a4a" opacity=".35"/>
+  </g>
+  <!-- Pulau Kemaro + pagoda -->
+  <ellipse cx="1000" cy="470" rx="80" ry="32" fill="#7cb85a" stroke="#e2cf9a" stroke-width="5"/>
+  <g transform="translate(1000,470)" filter="url(#bay2)">
+    <rect x="-10" y="-70" width="20" height="70" fill="#d83a2e"/>
+    <path d="M-24 -14 h48 l-8 -8 h-32z M-21 -32 h42 l-8 -8 h-26z M-18 -50 h36 l-7 -8 h-22z M-15 -68 h30 l-6 -8 h-18z" fill="#f0b030"/>
+    <path d="M0 -92 l8 16 h-16z" fill="#f0b030"/>
+  </g>
+  <circle cx="1060" cy="462" r="14" fill="#4a8a3a"/><circle cx="944" cy="466" r="12" fill="#4a8a3a"/>
+  <!-- perahu Caka (ketek) -->
+  <g transform="translate(520,420) rotate(-6)" filter="url(#bay2)">
+    <path d="M-50 0 C-40 14 40 14 56 0 L46 -10 L-44 -10 Z" fill="#2a6ab0"/><rect x="-36" y="-16" width="20" height="10" fill="#f08a1a"/><rect x="0" y="-18" width="16" height="12" fill="#2a8a5a"/>
+    <text x="-30" y="-20" font-size="18">🧒🏽</text><text x="2" y="-22" font-size="18">👨🏽‍🌾</text>
+  </g>
+  <!-- perahu ketek lain -->
+  <g transform="translate(860,370)"><path d="M-34 0 C-26 10 26 10 38 0 L30 -7 L-30 -7 Z" fill="#c8482a"/><rect x="-10" y="-16" width="24" height="10" fill="#f0e0b0"/></g>
+  <g transform="translate(180,470)"><path d="M-30 0 C-22 9 22 9 34 0 L26 -6 L-26 -6 Z" fill="#e8b02a"/></g>
+</svg>
+<div class="judul win"><h1>🌉 Sungai Musi · Palembang</h1><small>Denah tempat memancing (konsep)</small></div>
+<div class="zone win" style="left:420px;top:240px">🌉 Tiang Jembatan Ampera <i>? ? ?</i></div>
+<div class="zone win" style="left:190px;top:200px">🏯 Dermaga Benteng Kuto Besak <i>? ?</i></div>
+<div class="zone win" style="left:640px;top:458px">🏠 Rumah Rakit &amp; keramba patin <i>? ?</i></div>
+<div class="zone win" style="left:1000px;top:370px">🏮 Pulau Kemaro <i>? ?</i></div>
+<div class="zone win" style="left:820px;top:120px">🪨 Anak sungai berbatu (jernih) <i>?</i></div>
+<div class="zone win" style="left:800px;top:300px">🌀 Muara anak sungai <i>👑</i></div>
+<div class="zone win" style="left:140px;top:600px">🌾 Rawa lebak <i>? ?</i></div>
+<div class="zone win" style="left:560px;top:380px">〰️ Tengah sungai (arus) <i>? ?</i></div>
+<div class="info win"><h3>Yang baru di Sungai Musi</h3>
+🌊 <b>Arus</b> mendorong perahu ke hilir — lawan arus pakai mesin.<br>
+🟤 Air cokelat: bayangan ikan tidak terlihat, cari <b>kecipak</b> di permukaan.<br>
+🦐 Umpan baru: <b>udang kecil</b>.</div>
+<div class="tag">MOCKUP 2 — Denah zona Sungai Musi (di game dibuat 3D cel-shaded seperti Danau Toba)</div>
+</div>
+<script>document.getElementById(location.hash.slice(1) || 'peta').classList.add('on')</script>
+</body></html>
