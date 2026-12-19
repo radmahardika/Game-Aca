@@ -405,7 +405,8 @@ perairan Indonesia, untuk anak 6 tahun. Mockup lama di `mancing/mockup/` (`adega
 
 ## Status & yang sedang dibahas
 
-- Rilis terakhir di `main`: **versi 44** = **Caka dan Kailnya versi 2** (musik latar + fakta ikan). Game lain tidak berubah.
+- Rilis terakhir di `main`: **versi 45** = **Caka dan Kailnya versi 3** (Wader Bintik, label Ihan Batak "Langka", perbaikan cache iPad). Game lain tidak berubah.
+- Versi 44 = **Caka dan Kailnya versi 2** (musik latar + fakta ikan).
 - Versi 43 = **Caka dan Kailnya versi 1** (game kesembilan, `mancing/`, Danau Toba 14 ikan).
 - Versi 42 = Titip Doa: **satu kartu per penitip** (judul "Titipan dari"). Game tidak berubah.
 - Versi 41 = Titip Doa: Pulihkan juga memperbarui titipan yang dikoreksi. Game tidak berubah.
