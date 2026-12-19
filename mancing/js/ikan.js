@@ -452,7 +452,7 @@ Object.assign(IKAN, {
   mujair: {
     nama: 'Mujair', latin: 'Oreochromis mossambicus', lokal: 'Mujair', asing: 1,
     tempat: 'Tepi dangkal berpasir', air: 'Tawar', status: 'biasa', panjang: '15–30 cm', langka: 1, seed: 32,
-    umpan: 'Cacing, lumut roti', fakta: 'Namanya dari Pak Mudjair, orang Blitar yang menemukannya di pantai tahun 1939. Ayahnya menjaga telur di mulut!',
+    umpan: 'Cacing, lumut roti', fakta: 'Namanya dari Pak Mudjair, orang Blitar yang menemukannya di pantai tahun 1939. Ibunya menjaga telur di dalam mulut!',
     top: [[10, 100], [22, 74], [60, 50], [130, 42], [200, 46], [270, 64], [326, 90]],
     bottom: [[10, 100], [30, 126], [90, 148], [170, 152], [240, 140], [296, 120], [326, 108]],
     tail: [[322, 86], [352, 66], [382, 72], [388, 100], [382, 128], [352, 134], [322, 112]],

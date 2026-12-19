@@ -110,3 +110,21 @@ export function syarat(f, st) {
   if (f.senar) L.push({ ic: '🧵', label: 'Senar', nilai: '🧵 Senar Kuat', ok: st.senar });
   return L;
 }
+
+// Fakta ikan untuk anak (kalimat pendek, sesuai fakta). Kartu tangkapan menampilkan 1 fakta bergiliran, Buku Ikan semuanya.
+export const FAKTA = {
+  nila: ['🌍 Nila berasal dari Sungai Nil di Afrika. Namanya juga dari sana!', '🦓 Ciri khasnya: ekornya bergaris-garis hitam.', '👄 Induk nila menyimpan telur di dalam mulutnya sampai menetas.'],
+  mujair: ['👨‍🌾 Namanya dari Pak Mujair, orang Blitar yang menemukannya di pantai tahun 1939.', '🧂 Mujair bisa hidup di air tawar, juga di air payau (campuran air laut).', '👄 Ibu mujair melindungi anaknya di dalam mulut. Kalau ada bahaya, anaknya masuk ke mulut ibu!'],
+  bilih: ['🏞️ Bilih asalnya dari Danau Singkarak, Sumatra Barat. Sekitar tahun 2003 dibawa ke Danau Toba.', '🐟 Bilih selalu berenang bergerombol, ratusan ekor sekaligus.', '🍳 Bilih goreng kering jadi lauk kesukaan orang Sumatra.'],
+  porapora: ['⚫ Lihat dua titik hitamnya: satu di bawah sirip punggung, satu di pangkal ekor.', '🐟 Ikan kecil ini suka berenang bergerombol di air yang jernih.', '🐛 Makanannya serangga kecil, lumut, dan biji yang jatuh ke air.'],
+  mas: ['🥘 Ikan mas arsik adalah masakan khas Batak, disajikan di acara adat.', '🧔 Ikan mas punya 4 kumis kecil di dekat mulutnya.', '🌏 Aslinya dari daratan Asia dan Eropa. Sekarang dipelihara di seluruh Indonesia.'],
+  lele: ['🧔 Lele punya 8 kumis untuk meraba makanan di air yang keruh.', '🌬️ Lele bisa mengambil napas dari udara, jadi tahan hidup di lumpur.', '⚠️ Hati-hati! Sirip dadanya punya duri tajam bernama patil.'],
+  sepat: ['🧵 Sirip perutnya panjang seperti benang, dipakai untuk meraba-raba.', '🫧 Sepat jantan membuat sarang dari gelembung udara di permukaan air.', '⚫ Ada dua titik hitam di badannya. Matanya jadi seperti titik ketiga!'],
+  betok: ['🚶 Betok bisa "berjalan" di darat memakai tutup insangnya yang berduri.', '🌬️ Betok bisa bernapas dari udara, jadi tahan lama di luar air.', '🌧️ Kalau hujan, betok suka naik ke pinggir sawah dan kolam.'],
+  gabus: ['🌬️ Gabus naik ke permukaan air untuk menghirup udara.', '👪 Ayah dan ibu gabus menjaga anak-anaknya. Anak gabus berwarna merah oranye!', '🩹 Ikan gabus sering dimasak untuk orang yang baru sembuh dari sakit atau luka.'],
+  belut: ['🐍 Belut bukan ular, tapi ikan! Badannya licin dan tidak bersisik.', '🕳️ Belut tinggal di lubang lumpur sawah dan keluar di malam hari.', '🔄 Belut muda semuanya betina. Setelah besar, banyak yang berubah jadi jantan!'],
+  lobster: ['🦞 Lobster bukan ikan! Ia keluarga udang dan punya 10 kaki, termasuk capitnya.', '🔴 Lobster jantan punya tanda merah di capitnya.', '🌏 Asalnya dari Australia. Ia berganti kulit berkali-kali supaya bisa tumbuh besar.'],
+  jurung: ['🪨 Bibirnya tebal untuk mengikis lumut di batu.', '💧 Jurung suka sungai yang airnya dingin, jernih, dan mengalir deras.', '🙏 Di Kuningan, Jawa Barat, ikan ini disebut "ikan dewa" dan tidak boleh ditangkap.'],
+  batak: ['🏞️ Ihan Batak hanya ada di Danau Toba dan sungai di sekitarnya. Tidak ada di tempat lain di dunia!', '🎎 Dulu ihan disajikan dalam upacara adat Batak sebagai tanda doa dan berkah.', '🌱 Sekarang ihan sangat langka. Kalau menemukannya, lepaskan supaya tetap ada.'],
+  masemas: ['📖 Dongeng: pemuda bernama Toba memancing ikan mas emas yang berubah menjadi seorang putri.', '🏝️ Dongeng: Pulau Samosir di tengah danau dinamai dari Samosir, anak dalam dongeng itu.', '🌋 Fakta: Danau Toba terbentuk dari letusan gunung api raksasa sekitar 74.000 tahun lalu. Ini danau gunung api terbesar di dunia!'],
+};

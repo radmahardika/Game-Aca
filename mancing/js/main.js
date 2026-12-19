@@ -440,7 +440,7 @@ function kartuTangkap(f, cm) {
   const waktu = `${D.BAGIAN[bagian()].ic} ${D.BAGIAN[bagian()].nama}, ${D.ZONA.find(z => z.id === G.st.zona).nama}`;
   const ucap = f.legenda ? 'Ikan Mas Emas dari dongeng… sungguh ada! Kita lepaskan kembali ya. Ingat pesan dongengnya: selalu tepati janji.'
     : f.lindung ? `Wah, ${I.lokal}! Ayah saja jarang sekali melihatnya. Ikan ini hampir habis — kita foto, lalu kembalikan ke danau ya, Caka.`
-      : (n > 1 ? `Wah, sekali tarik dapat ${n} ekor! ` : '') + I.fakta;
+      : (n > 1 ? `Wah, sekali tarik dapat ${n} ekor! ` : '') + (baru ? `Hebat, Caka! Ini ${I.nama} pertamamu. Baca keterangannya, yuk!` : rekor ? 'Wah, ini yang paling besar sejauh ini!' : ['Tarikanmu makin jago!', 'Bagus! Ayah bangga sama kamu.', 'Sudah tahu belum fakta yang ini?'][S.tangkap[f.k].n % 3]);
   const tombol = f.legenda ? `<div class="btn b3" data-a="lepas">✨ Lepaskan kembali</div>`
     : f.lindung ? `<div class="btn b1" data-a="lepas">📸 Foto, lalu 🌊 Lepaskan <small>Sahabat Air</small></div>`
       : `<div class="btn b1" data-a="simpan">🪣 Simpan di ember</div><div class="btn b2" data-a="lepas">🌊 Lepaskan <small>Sahabat Air</small></div>`;
@@ -453,6 +453,7 @@ function kartuTangkap(f, cm) {
     </div>
     <div class="bot">
       <div><h2>${I.nama}</h2><div class="lat">${I.latin} · ${I.lokal}</div><div class="lok">📍 ${I.tempat}</div>
+        <div class="tahu"><b>💡 Tahukah kamu?</b>${(D.FAKTA[f.k] || [I.fakta])[(S.tangkap[f.k].n - 1) % (D.FAKTA[f.k] || [I.fakta]).length]}</div>
         <div class="rows"><div><span>💧</span>${I.air}</div><div><span>🎣</span>Umpan: ${D.umpanById[S.umpan].ic} ${D.umpanById[S.umpan].nama}</div><div><span>🕐</span>${waktu}</div></div>
       </div>
       <div><div class="ayahbox">${avAyah}<div><b>Ayah:</b> "${ucap}"</div></div><div class="btns">${tombol}</div></div>
@@ -546,7 +547,7 @@ function bukaBuku(pilih) {
       <h3>${I.nama} <small style="font-size:18px;color:#c0541a">${D.BIN[f.bin]}</small></h3><div style="color:#6a6a6a;font-size:15px;font-style:italic">${I.latin} · ${I.lokal}</div>
       <div class="big2"><img class="ikan" src="${fotoIkan(sel)}" alt=""></div>
       <div class="info"><div><b>Ditangkap</b>${ok.n} ekor</div><div><b>Terbesar</b>${ok.max} cm</div><div><b>Status</b>${f.lindung ? '🛡️ Dilindungi' : f.legenda ? '👑 Legenda' : I.asing ? '🌍 Ikan pendatang' : '🏞️ Ikan asli'}</div><div><b>Panjang</b>${I.panjang}</div></div>
-      <div class="fakta">${I.fakta}</div>${sy}`
+      <div class="fakta"><b>💡 Tahukah kamu?</b><ul>${(D.FAKTA[sel] || [I.fakta]).map(t => `<li>${t}</li>`).join('')}</ul></div>${sy}`
       : `<h3>??? <small style="font-size:18px;color:#c0541a">${D.BIN[f.bin]} ${D.BIN_NAMA[f.bin]}</small></h3><div style="color:#6a6a6a;font-size:15px">Belum pernah ditangkap</div>
       <div class="big2"><img class="ikan siluet" src="${fotoIkan(sel)}" alt=""><div class="tanya">?</div></div>
       <div class="ayahbox">${avAyah}<div><b>Ayah:</b> "${kunci ? `Ayah punya dongeng tentang ikan ini… Ayah ceritakan kalau kamu sudah kenal ${D.DONGENG_SETELAH} ikan (${jenisDitangkap()}/${D.DONGENG_SETELAH}).` : f.hint}"</div></div>

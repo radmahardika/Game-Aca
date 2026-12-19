@@ -395,6 +395,8 @@ perairan Indonesia, untuk anak 6 tahun. Mockup lama di `mancing/mockup/` (`adega
 - **Musik latar** (v2, `musik(nama)` di `js/suara.js`, lagu buatan sendiri WebAudio, `LAGU`): `danau` (pagi–sore, petikan ala hasapi
   + gendang + gong), `malam` (subuh & malam, lonceng pelan + jangkrik), `duel` (cepat); dipilih tiap frame oleh `pilihMusik()`,
   pindah lagu memudar; ikut tombol 🔊/🔇 di layar judul. `_musik.pakaiCtx` untuk merekam pratinjau WAV dengan OfflineAudioContext.
+- **Fakta ikan** (v2, `FAKTA` di `js/data.js`, 3 kalimat pendek per ikan, sesuai fakta): kartu tangkapan menampilkan 1 fakta
+  bergiliran ("💡 Tahukah kamu?", ganti tiap tangkapan), Buku Ikan menampilkan ketiganya. Fakta Ikan Mas Emas diberi label Dongeng/Fakta.
 - Simpanan `localStorage` kunci `caka-kail-v1`. Tes: `mancing/?lite` (tanpa bayangan) + `CK.debug` (mulai, jam, hari, ke(x,z,ang),
   umpan, mesin, lempar, sentak, kartu(k), buku, tas, tunggu, dongeng, dapat([k]), reset), `CK.S`, `CK.G`.
 

@@ -105,6 +105,8 @@ h1,h2,h3,b,.f{font-family:Fredoka,sans-serif}
 .card h2{font-size:40px;line-height:1;color:#2a5a3a}
 .card .lat{font-style:italic;color:#6a6a6a;font-size:16px;margin-top:4px}
 .card .lok{margin-top:4px;font-size:15px;color:#3a5a6a}
+.tahu{margin-top:10px;background:#fff6d8;border:2px solid #f0d27a;border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.35;color:#3a3020}
+.tahu b{display:block;font-size:14px;color:#b06a10;margin-bottom:2px}
 .rows{margin-top:14px;display:grid;gap:8px;font-size:16px}
 .rows div{display:flex;gap:10px}
 .rows span{width:24px;flex:none}
@@ -183,3 +185,6 @@ img.ikan.siluet{filter:brightness(0) opacity(.62)}
 .hadiah .ic{font-size:110px;line-height:1.1}
 .hadiah h2{font-size:36px;margin:8px 0}
 .hadiah p{font-size:20px;line-height:1.4;color:#dce8ff}
+.fakta b{display:block;color:#1d6a8a;font-size:15px}
+.fakta ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.fakta li{font-size:15px;line-height:1.3}
