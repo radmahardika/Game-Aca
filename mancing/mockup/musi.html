@@ -157,5 +157,49 @@ svg{position:absolute;inset:0}
 🦐 Umpan baru: <b>udang kecil</b>.</div>
 <div class="tag">MOCKUP 2 — Denah zona Sungai Musi (di game dibuat 3D cel-shaded seperti Danau Toba)</div>
 </div>
+
+<!-- ============ LAYAR 3: PETA SUMATRA + JAWA ============ -->
+<div class="layar" id="peta2">
+<svg viewBox="0 0 1180 820">
+  <defs>
+    <linearGradient id="laut3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8cc8"/><stop offset="1" stop-color="#1f5f9a"/></linearGradient>
+    <pattern id="ombak3" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 15 q15 -8 30 0 t30 0" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/></pattern>
+    <filter id="bay3"><feDropShadow dx="0" dy="6" stdDeviation="0" flood-color="#0b2a4a" flood-opacity=".5"/></filter>
+  </defs>
+  
+  <rect width="1180" height="820" fill="url(#laut3)"/><rect width="1180" height="820" fill="url(#ombak3)"/>
+  <!-- Sumatra -->
+  <path filter="url(#bay3)" d="M40 90 C90 60 140 80 175 115 C210 150 240 180 275 210 C315 245 350 280 380 315 C410 350 438 392 462 428 C482 458 494 490 478 515 C462 538 428 534 400 520 C366 502 338 478 308 450 C274 418 244 390 214 355 C182 318 152 282 126 245 C98 205 70 168 52 135 C38 112 26 98 40 90 Z" fill="#8cc46a" stroke="#f4e7b4" stroke-width="6"/>
+  <!-- Jawa -->
+  <path filter="url(#bay3)" d="M470 600 C520 580 580 585 640 590 C700 596 760 596 820 600 C880 604 940 610 1000 622 C1050 632 1100 645 1140 660 C1160 668 1160 690 1140 696 C1090 708 1030 704 970 700 C900 696 830 694 760 690 C690 686 620 684 560 676 C515 670 480 660 462 640 C452 626 455 608 470 600 Z" fill="#8cc46a" stroke="#f4e7b4" stroke-width="6"/>
+  <!-- Bengawan Solo: Wonogiri -> Solo -> Bojonegoro -> Gresik -->
+  <path d="M820 690 C810 660 826 640 850 630 C880 620 900 640 930 628 C960 616 985 600 1012 598" fill="none" stroke="#a98a52" stroke-width="8" stroke-linecap="round"/>
+  <!-- Brantas: Batu -> Kediri -> Mojokerto -> Surabaya (melingkar) -->
+  <path d="M1040 660 C1020 680 990 682 985 662 C980 645 1000 632 1020 630 C1040 628 1050 612 1052 604" fill="none" stroke="#a98a52" stroke-width="7" stroke-linecap="round"/>
+  <!-- Toba & Musi -->
+  <ellipse cx="150" cy="190" rx="26" ry="15" fill="#3f9ad6" stroke="#f4e7b4" stroke-width="3"/>
+  <path d="M330 440 C360 430 390 455 420 450 C445 446 462 460 488 462" fill="none" stroke="#a98a52" stroke-width="7" stroke-linecap="round"/>
+  <!-- jalur -->
+  <path d="M150 175 C220 280 300 380 400 430 C520 500 700 560 880 610 C930 622 980 630 1030 630" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>
+  <g transform="translate(150,160)"><circle r="26" fill="#fff"/><circle r="21" fill="#2fa86a"/><text y="8" text-anchor="middle" font-size="22">🏞️</text></g>
+  <g transform="translate(150,118)"><rect x="-66" y="-17" width="132" height="30" rx="10" fill="#0b1a36" opacity=".85"/><text y="4" text-anchor="middle" font-family="Fredoka" font-size="16" fill="#fff">① Danau Toba</text></g>
+  <g transform="translate(410,440)"><circle r="26" fill="#fff"/><circle r="21" fill="#d8572a"/><text y="8" text-anchor="middle" font-size="22">🌉</text></g>
+  <g transform="translate(410,398)"><rect x="-68" y="-17" width="136" height="30" rx="10" fill="#0b1a36" opacity=".85"/><text y="4" text-anchor="middle" font-family="Fredoka" font-size="16" fill="#fff">② Sungai Musi</text></g>
+  <g transform="translate(880,622)"><circle r="38" fill="none" stroke="#ffd24a" stroke-width="5" stroke-dasharray="10 8"/><circle r="26" fill="#fff"/><circle r="21" fill="#7a5ab0"/><text y="8" text-anchor="middle" font-size="22">🛶</text></g>
+  <g transform="translate(860,560)"><rect x="-92" y="-17" width="184" height="30" rx="10" fill="#0b1a36" opacity=".9"/><text y="4" text-anchor="middle" font-family="Fredoka" font-size="16" fill="#ffd24a">③ Bengawan Solo ✨</text></g>
+  <g transform="translate(1030,640)" opacity=".9"><circle r="24" fill="#fff"/><circle r="19" fill="#8a96a8"/><text y="7" text-anchor="middle" font-size="20">🔒</text></g>
+  <g transform="translate(1040,740)"><rect x="-80" y="-17" width="160" height="30" rx="10" fill="#0b1a36" opacity=".75"/><text y="4" text-anchor="middle" font-family="Fredoka" font-size="16" fill="#c8d4e8">④ Sungai Brantas</text></g>
+  <text x="560" y="300" font-family="Fredoka" font-size="20" fill="#fff" opacity=".35">Laut Jawa</text>
+  <text x="560" y="780" font-family="Fredoka" font-size="20" fill="#fff" opacity=".35">Samudra Hindia</text>
+</svg>
+<div class="judul win"><h1>🗺️ Peta Perjalanan</h1><small>Sumatra → Jawa, satu per satu terbuka</small></div>
+<div class="kartu" style="top:96px;width:470px">
+  <h2>🛶 Bengawan Solo</h2><div class="sub">Jawa Tengah – Jawa Timur · sungai terpanjang di Pulau Jawa</div>
+  <p>Dari <b>Waduk Gajah Mungkur</b> di Wonogiri, melewati kota <b>Solo</b>, sampai muara di <b>Gresik</b>. Ada <b>getek</b> (rakit bambu) penyeberangan dan lagu terkenal "Bengawan Solo".</p>
+  <div class="grid"><div>?</div><div>?</div><div>?</div><div>?</div><div>?</div><div>?</div><div>?</div><div>?</div><div>?</div><div>?</div><div class="l4">?</div><div class="l6">👑</div></div>
+  <div class="syarat" style="background:#fff1d6;border-color:#f0c070;color:#8a5a10">🔒 Syarat: kenal 8 ikan Sungai Musi (0/8)</div>
+</div>
+<div class="tag">MOCKUP 3 — Peta: Toba → Musi → Bengawan Solo → (nanti) Brantas</div>
+</div>
 <script>document.getElementById(location.hash.slice(1) || 'peta').classList.add('on')</script>
 </body></html>
