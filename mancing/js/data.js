@@ -1,5 +1,5 @@
 // Caka dan Kailnya — data permainan (Danau Toba, Sungai Musi)
-export const VERSION = 3;
+export const VERSION = 4;
 
 // Bagian hari dari jam (0–24)
 export const BAGIAN = {

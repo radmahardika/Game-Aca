@@ -1,9 +1,9 @@
 // Caka dan Kailnya — permainan memancing di perairan Indonesia (Danau Toba, Sungai Musi)
 import * as THREE from 'three';
-import { IKAN, fotoIkan } from './ikan.js?v=3';
-import * as D from './data.js?v=3';
-import { buatDunia } from './dunia.js?v=3';
-import { sfx, mulai as mulaiSuara, setMute, mesin as dengungMesin, musik } from './suara.js?v=3';
+import { IKAN, fotoIkan } from './ikan.js?v=4';
+import * as D from './data.js?v=4';
+import { buatDunia } from './dunia.js?v=4';
+import { sfx, mulai as mulaiSuara, setMute, mesin as dengungMesin, musik } from './suara.js?v=4';
 
 const Q = new URLSearchParams(location.search);
 const LITE = Q.has('lite');

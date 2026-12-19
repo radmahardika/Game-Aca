@@ -400,7 +400,7 @@ perairan Indonesia, untuk anak 6 tahun. Mockup lama di `mancing/mockup/` (`adega
   label Ihan Batak "Dilindungi" → **🌱 Ikan Langka** (status perlindungan hukumnya belum dipastikan; tetap foto & lepas).
 - **Fakta ikan** (v2, `FAKTA` di `js/data.js`, 3 kalimat pendek per ikan, sesuai fakta): kartu tangkapan menampilkan 1 fakta
   bergiliran ("💡 Tahukah kamu?", ganti tiap tangkapan), Buku Ikan menampilkan ketiganya. Fakta Ikan Mas Emas diberi label Dongeng/Fakta.
-- **Sungai Musi + Peta Perjalanan (dibuat di `pratinjau-v46`, belum digabung):** data tempat `D.TEMPAT` (toba, musi, solo & brantas
+- **Sungai Musi + Peta Perjalanan (v4, rilis versi 46):** data tempat `D.TEMPAT` (toba, musi, solo & brantas
   `segera`), `D.pakaiTempat(id)` mengganti `D.ZONA` / `D.IKANL` / `D.TENGAH` (zona tengah: `tengah` / `arus`); `buatDunia(renderer, tempat)`
   membangun dunia per tempat (`musiDarat`, `musiBenda`; pindah tempat = buang scene lama `W.buang()` lalu bangun baru, `pindahTempat` di main);
   `W.rintang`, `W.batas`. Simpanan: `S.tempat`, `S.pos[tempat]`, `S.datang`, `S.kabar`, `S.kisah`, `S.tamatMusi`, `S.arusTahu`; `S.tangkap`
@@ -429,7 +429,8 @@ perairan Indonesia, untuk anak 6 tahun. Mockup lama di `mancing/mockup/` (`adega
 
 ## Status & yang sedang dibahas
 
-- Rilis terakhir di `main`: **versi 45** = **Caka dan Kailnya versi 3** (Wader Bintik, label Ihan Batak "Langka", perbaikan cache iPad). Game lain tidak berubah.
+- Rilis terakhir di `main`: **versi 46** = **Caka dan Kailnya versi 4** (Sungai Musi 13 ikan + Peta Perjalanan + kisah nelayan tua). Game lain tidak berubah.
+- Versi 45 = **Caka dan Kailnya versi 3** (Wader Bintik, label Ihan Batak "Langka", perbaikan cache iPad).
 - Versi 44 = **Caka dan Kailnya versi 2** (musik latar + fakta ikan).
 - Versi 43 = **Caka dan Kailnya versi 1** (game kesembilan, `mancing/`, Danau Toba 14 ikan).
 - Versi 42 = Titip Doa: **satu kartu per penitip** (judul "Titipan dari"). Game tidak berubah.
